@@ -2,6 +2,14 @@
 
 ## Version 1
 
+### 1.2.3 - 2026-12-20
+
+#### UI/UX Improvements
+
+- Updated favicon to a plus and minus icon
+- Restacked game controls: operations stacked vertically beside question, answer, and max number
+- Matched answer and max number input widths
+
 ### 1.2.2 - 2025-12-10
 
 #### Bug Fixes

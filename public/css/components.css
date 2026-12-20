@@ -259,20 +259,116 @@ h1 {
     display: none !important;
 }
 
+/* Play Area: operations stacked beside question + answer + max number */
+.flex-direction-column > .game-mode-fields.play-area {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+    width: 100%;
+    max-width: var(--max-width-fieldset);
+}
+
+.game-mode-fields.play-area > fieldset.operation-fieldset {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-mode-fields.play-area > fieldset.question-fieldset,
+.game-mode-fields.play-area > fieldset.answer-fieldset,
+.game-mode-fields.play-area > fieldset.max-number-fieldset {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-mode-fields.play-area > fieldset.question-fieldset {
+    grid-row: 1;
+}
+
+.game-mode-fields.play-area > fieldset.answer-fieldset {
+    grid-row: 2;
+}
+
+.game-mode-fields.play-area > fieldset.max-number-fieldset {
+    grid-row: 3;
+}
+
+.question-display {
+    font-size: var(--font-size-3xl);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    text-align: center;
+    padding: var(--spacing-sm) 0;
+}
+
+.input-action-row {
+    display: grid;
+    grid-template-columns: var(--play-input-column) var(--play-action-column);
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+}
+
+.input-action-row input[type=number] {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.input-action-row .button-container {
+    margin-top: 0;
+    gap: var(--spacing-sm);
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.play-area .answer-fieldset #answerMessage {
+    min-height: var(--spacing-xl);
+    margin-top: var(--spacing-xs);
+}
+
 /* Operation Buttons */
 .operation-selector {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    flex-wrap: nowrap;
+}
+
+.operation-selector .separator {
+    display: block;
+    width: var(--operation-btn-size);
+    height: var(--spacing-xs);
+    margin: 0;
+    background-color: var(--color-text-quaternary);
+    font-size: 0;
+    border-radius: var(--radius-sm);
 }
 
 .operation-btn {
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
+    width: var(--operation-btn-size) !important;
+    height: var(--operation-btn-size) !important;
+    min-width: var(--operation-btn-size) !important;
+    min-height: var(--operation-btn-size) !important;
     padding: 0 !important;
     margin: 0;
     background-color: var(--color-gray-400);
@@ -301,10 +397,10 @@ h1 {
 .operation-btn.active {
     background-color: var(--color-primary);
     padding: 0 !important;
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
+    width: var(--operation-btn-size) !important;
+    height: var(--operation-btn-size) !important;
+    min-width: var(--operation-btn-size) !important;
+    min-height: var(--operation-btn-size) !important;
 }
 
 .operation-btn.active:hover {

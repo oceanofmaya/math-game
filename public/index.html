@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.2.2" />
+    <meta name="version" content="1.2.3" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -235,8 +235,8 @@
             </div>
           </fieldset>
         </div>
-        <div class="game-mode-fields">
-          <fieldset>
+        <div class="game-mode-fields play-area">
+          <fieldset class="operation-fieldset">
             <legend>Operation</legend>
             <div class="operation-selector" role="group" aria-label="Math operation">
               <input
@@ -275,7 +275,7 @@
                 aria-label="Division"
                 aria-pressed="false"
               />
-              <span class="separator" aria-hidden="true">|</span>
+              <span class="separator" aria-hidden="true"></span>
               <input
                 type="button"
                 class="operation-btn active"
@@ -285,7 +285,7 @@
                 aria-label="Mixed Operations (random)"
                 aria-pressed="true"
               />
-              <span class="separator" aria-hidden="true">|</span>
+              <span class="separator" aria-hidden="true"></span>
               <input
                 type="button"
                 class="operation-btn"
@@ -296,53 +296,57 @@
               />
             </div>
           </fieldset>
-        </div>
-        <div class="game-mode-fields">
-          <fieldset>
-            <legend>
+          <fieldset class="question-fieldset">
+            <legend>Question</legend>
+            <div class="question-display" aria-live="polite">
               <span id="number1" aria-label="First number"></span>
               <span id="operationSymbol" aria-hidden="true">&nbsp;×&nbsp;</span>
               <span id="number2" aria-label="Second number"></span>
-            </legend>
-            <label for="answer" class="sr-only">Enter your answer</label>
-            <input
-              id="answer"
-              type="number"
-              placeholder="Answer"
-              autofocus
-              aria-label="Enter your answer"
-              aria-required="true"
-            />
-            <div class="button-container">
-              <input type="submit" id="submitAnswer" value="✓" title="Submit answer" aria-label="Submit answer" />
-              <input type="button" id="skipQuestion" value="⏭" title="Skip question" aria-label="Skip this question" />
+            </div>
+          </fieldset>
+          <fieldset class="answer-fieldset">
+            <legend>Answer</legend>
+            <div class="input-action-row">
+              <label for="answer" class="sr-only">Enter your answer</label>
+              <input
+                id="answer"
+                type="number"
+                placeholder="Answer"
+                autofocus
+                aria-label="Enter your answer"
+                aria-required="true"
+              />
+              <div class="button-container">
+                <input type="submit" id="submitAnswer" value="✓" title="Submit answer" aria-label="Submit answer" />
+                <input type="button" id="skipQuestion" value="⏭" title="Skip question" aria-label="Skip this question" />
+              </div>
             </div>
             <div id="answerMessage" role="status" aria-live="polite" aria-atomic="true">
               <!-- answer message is going to go here -->
             </div>
           </fieldset>
-        </div>
-        <div class="game-mode-fields">
-          <fieldset>
+          <fieldset class="max-number-fieldset">
             <legend>Max Number</legend>
-            <label for="maxNumber" class="sr-only">Maximum number for problems</label>
-            <input
-              id="maxNumber"
-              type="number"
-              value="20"
-              placeholder="Number"
-              aria-label="Maximum number for problems"
-              min="1"
-              max="999"
-            />
-            <div class="button-container">
+            <div class="input-action-row">
+              <label for="maxNumber" class="sr-only">Maximum number for problems</label>
               <input
-                type="button"
-                id="changeMaxNumber"
-                value="↻"
-                title="Change maximum number"
-                aria-label="Apply maximum number change"
+                id="maxNumber"
+                type="number"
+                value="20"
+                placeholder="Number"
+                aria-label="Maximum number for problems"
+                min="1"
+                max="999"
               />
+              <div class="button-container">
+                <input
+                  type="button"
+                  id="changeMaxNumber"
+                  value="↻"
+                  title="Change maximum number"
+                  aria-label="Apply maximum number change"
+                />
+              </div>
             </div>
           </fieldset>
         </div>
