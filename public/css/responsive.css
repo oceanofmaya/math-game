@@ -10,6 +10,17 @@
     .game-mode-fields > div > fieldset {
         max-width: 95%;
     }
+
+    .flex-direction-column > .game-mode-fields.play-area {
+        max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
+    }
+
+    .game-mode-fields.play-area > fieldset.operation-fieldset,
+    .game-mode-fields.play-area > fieldset.question-fieldset,
+    .game-mode-fields.play-area > fieldset.answer-fieldset,
+    .game-mode-fields.play-area > fieldset.max-number-fieldset {
+        max-width: none;
+    }
     
     .mode-toggle-container {
         flex-wrap: wrap;
@@ -141,6 +152,23 @@
     .game-mode-fields > div > fieldset {
         max-width: 95%;
     }
+
+    .flex-direction-column > .game-mode-fields.play-area {
+        max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
+        gap: var(--spacing-xs);
+    }
+
+    .game-mode-fields.play-area > fieldset.operation-fieldset,
+    .game-mode-fields.play-area > fieldset.question-fieldset,
+    .game-mode-fields.play-area > fieldset.answer-fieldset,
+    .game-mode-fields.play-area > fieldset.max-number-fieldset {
+        max-width: none;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .question-display {
+        font-size: var(--font-size-xl);
+    }
     
     fieldset legend {
         font-size: var(--font-size-sm);
@@ -156,6 +184,10 @@
     input[type=number] {
         margin: var(--spacing-sm) auto;
         padding: var(--spacing-sm);
+    }
+
+    .input-action-row input[type=number] {
+        margin: 0;
     }
     
     input[type=submit],
@@ -204,14 +236,18 @@
     
     .operation-selector {
         gap: var(--spacing-sm);
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+    }
+
+    .operation-selector .separator {
+        width: var(--operation-btn-size-md);
     }
     
     .operation-btn {
-        width: 32px !important;
-        height: 32px !important;
-        min-width: 32px !important;
-        min-height: 32px !important;
+        width: var(--operation-btn-size-md) !important;
+        height: var(--operation-btn-size-md) !important;
+        min-width: var(--operation-btn-size-md) !important;
+        min-height: var(--operation-btn-size-md) !important;
         font-size: var(--font-size-lg);
         border: 2px solid transparent;
         box-sizing: border-box;
@@ -220,10 +256,10 @@
     }
     
     .operation-btn.active {
-        width: 32px !important;
-        height: 32px !important;
-        min-width: 32px !important;
-        min-height: 32px !important;
+        width: var(--operation-btn-size-md) !important;
+        height: var(--operation-btn-size-md) !important;
+        min-width: var(--operation-btn-size-md) !important;
+        min-height: var(--operation-btn-size-md) !important;
         padding: 0 !important;
         flex-shrink: 0;
     }
@@ -359,6 +395,15 @@
         padding: var(--spacing-xs) var(--spacing-sm);
         margin: var(--spacing-xs) auto;
     }
+
+    .game-mode-fields.play-area > fieldset.operation-fieldset,
+    .game-mode-fields.play-area > fieldset.question-fieldset,
+    .game-mode-fields.play-area > fieldset.answer-fieldset,
+    .game-mode-fields.play-area > fieldset.max-number-fieldset {
+        margin: 0;
+        max-width: none;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
     
     fieldset legend {
         font-size: 11px;
@@ -397,11 +442,15 @@
         box-sizing: border-box;
     }
     
+    .operation-selector .separator {
+        width: var(--operation-btn-size-sm);
+    }
+
     .operation-btn {
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        min-height: 28px !important;
+        width: var(--operation-btn-size-sm) !important;
+        height: var(--operation-btn-size-sm) !important;
+        min-width: var(--operation-btn-size-sm) !important;
+        min-height: var(--operation-btn-size-sm) !important;
         padding: 0 !important;
         border: 2px solid transparent;
         flex-shrink: 0;
@@ -409,12 +458,16 @@
     }
     
     .operation-btn.active {
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        min-height: 28px !important;
+        width: var(--operation-btn-size-sm) !important;
+        height: var(--operation-btn-size-sm) !important;
+        min-width: var(--operation-btn-size-sm) !important;
+        min-height: var(--operation-btn-size-sm) !important;
         padding: 0 !important;
         flex-shrink: 0;
+    }
+
+    .question-display {
+        font-size: var(--font-size-lg);
     }
     
     
