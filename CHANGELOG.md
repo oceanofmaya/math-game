@@ -2,6 +2,12 @@
 
 ## Version 1
 
+### 1.2.5 - 2026-12-20
+
+#### UI/UX Improvements
+
+- Matched play input and button heights
+
 ### 1.2.4 - 2026-12-20
 
 #### UI/UX Improvements
