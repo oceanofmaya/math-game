@@ -148,7 +148,8 @@
     }
 
     .game-header-fieldset {
-        margin: var(--spacing-xs) auto;
+        margin-top: var(--spacing-xl);
+        margin-bottom: var(--spacing-xs);
         padding: var(--spacing-sm) var(--spacing-md);
         max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
     }
@@ -415,7 +416,8 @@
 
     .game-header-fieldset {
         padding: var(--spacing-xs) var(--spacing-sm);
-        margin: var(--spacing-xs) auto;
+        margin-top: var(--spacing-lg);
+        margin-bottom: var(--spacing-xs);
         max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
     }
 

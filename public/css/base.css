@@ -14,6 +14,7 @@
     --color-gray-300: #888888;
     --color-gray-400: #666666;
     --color-gray-500: #555555;
+    --color-fieldset-bg: rgba(224, 224, 224, 0.08);
     
     /* Accent Colors - Colorblind Safe */
     --color-primary: #2196F3;
@@ -46,6 +47,7 @@
     
     /* Layout Constraints - Consistent Max Widths */
     --max-width-input: 240px;
+    --max-width-theme-select: 320px;
     --max-width-fieldset: 400px;
     --operation-btn-size: 40px;
     --operation-btn-size-md: 32px;
