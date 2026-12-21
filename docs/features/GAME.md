@@ -50,6 +50,8 @@ Question history is automatically reset when:
 
 ## Answer Validation
 
+- **Theme Required**: Answer, Skip, and the Keypad stay disabled until a visual theme is selected
+- **Keypad Input**: The Keypad panel provides number keys and backspace for entering answers, especially on mobile. It starts hidden; Show/Hide toggles the panel
 - **Floating-Point Tolerance**: Uses `ANSWER_TOLERANCE` (0.0001) to handle floating-point precision issues, especially important for division operations
 - **Real-time Feedback**: Immediate feedback on correct/wrong answers
 - **Skip Functionality**: Allows users to skip questions they don't know
@@ -65,5 +67,5 @@ Question history is automatically reset when:
 
 - **Number Range**: Configurable via the "Max / Min Number" inputs. Min must be less than max.
 - **Operation Selection**: Switch between addition, subtraction, multiplication, and division
-- **Visual Themes**: Choose from multiple visual themes (Jellyfish, Firefly, Pearl)
+- **Visual Themes**: Choose a visual theme before playing (Jellyfish, Firefly, Pearl, Mushroom, Maple)
 - **Sample Mode**: Test visual themes without playing the game

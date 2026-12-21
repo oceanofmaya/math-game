@@ -82,6 +82,7 @@
         
         // Answer Validation
         ANSWER_TOLERANCE: 0.0001,
+        ANSWER_MAX_DIGITS: 10,
         
         // Visual Element Boundary Padding
         // Padding to prevent visual elements from extending beyond viewport and causing scrollbars
@@ -102,7 +103,7 @@
         VISUAL_ELEMENT_MIN_VIEWPORT_WIDTH_FOR_FULL_PADDING: 768,
         
         // Application Version
-        VERSION: '1.2.5'
+        VERSION: '1.2.6'
     };
 
 })(typeof window !== 'undefined' ? window : this);

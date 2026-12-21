@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.2.5" />
+    <meta name="version" content="1.2.6" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -34,7 +34,6 @@
   </head>
 
   <body>
-    <div id="version-display" class="version-display" aria-hidden="true"></div>
     <!-- Live region for screen reader announcements -->
     <div id="ariaLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
     <form id="gameForm" onsubmit="event.preventDefault();" role="main" aria-label="Math Game">
@@ -103,7 +102,15 @@
           <fieldset id="helpContent" class="help-content hidden">
             <legend id="helpLegend">How to Play</legend>
             <div id="helpTextGame" class="help-text">
-              <p><strong>Quick Start:</strong> Select a theme, then start answering math problems!</p>
+              <p>
+                <strong>Quick Start:</strong> Select a theme before playing. Answer, Submit, Skip, and the Keypad stay
+                disabled until a theme is chosen.
+              </p>
+              <p>
+                <strong>Keypad:</strong> Use the Keypad panel at the bottom to enter answers with keys 0–9 and backspace
+                (⌫). This is especially helpful on mobile devices. You can also type in the answer box. The Keypad starts
+                hidden; use Show to open it and Hide to collapse it again.
+              </p>
               <p>
                 <strong>Visual Effects:</strong> Correct answers create visual elements. They start grayscale and become
                 colorful as you progress. More correct answers unlock pulse and wave effects.
@@ -349,21 +356,55 @@
                 id="answer"
                 type="number"
                 placeholder="Answer"
-                autofocus
+                inputmode="none"
+                autocomplete="off"
+                disabled
                 aria-label="Enter your answer"
                 aria-required="true"
               />
               <div class="button-container">
-                <input type="submit" id="submitAnswer" value="✓" title="Submit answer" aria-label="Submit answer" />
-                <input type="button" id="skipQuestion" value="⏭" title="Skip question" aria-label="Skip this question" />
+                <input type="submit" id="submitAnswer" value="✓" title="Submit answer" aria-label="Submit answer" disabled />
+                <input type="button" id="skipQuestion" value="⏭" title="Skip question" aria-label="Skip this question" disabled />
               </div>
             </div>
-            <div id="answerMessage" role="status" aria-live="polite" aria-atomic="true">
-              <!-- answer message is going to go here -->
+            <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true">
+              Choose a theme to start playing.
+            </div>
+          </fieldset>
+          <fieldset class="keypad-fieldset keypad-collapsed" id="keypadPanel">
+            <legend>Keypad</legend>
+            <div class="keypad-toolbar">
+              <button
+                type="button"
+                id="keypadToggle"
+                class="keypad-toggle"
+                title="Show keypad"
+                aria-label="Show keypad"
+                aria-expanded="false"
+                aria-controls="keypadGrid"
+              >
+                Show
+              </button>
+            </div>
+            <div id="keypadGrid" class="keypad-grid hidden" role="group" aria-label="Number keypad">
+              <button type="button" class="keypad-key" data-digit="1" aria-label="Enter 1" disabled>1</button>
+              <button type="button" class="keypad-key" data-digit="2" aria-label="Enter 2" disabled>2</button>
+              <button type="button" class="keypad-key" data-digit="3" aria-label="Enter 3" disabled>3</button>
+              <button type="button" class="keypad-key" data-digit="4" aria-label="Enter 4" disabled>4</button>
+              <button type="button" class="keypad-key" data-digit="5" aria-label="Enter 5" disabled>5</button>
+              <button type="button" class="keypad-key" data-digit="6" aria-label="Enter 6" disabled>6</button>
+              <button type="button" class="keypad-key" data-digit="7" aria-label="Enter 7" disabled>7</button>
+              <button type="button" class="keypad-key" data-digit="8" aria-label="Enter 8" disabled>8</button>
+              <button type="button" class="keypad-key" data-digit="9" aria-label="Enter 9" disabled>9</button>
+              <button type="button" class="keypad-key" data-digit="0" aria-label="Enter 0" disabled>0</button>
+              <button type="button" class="keypad-key keypad-backspace" id="keypadBackspace" aria-label="Delete last digit" disabled>
+                ⌫
+              </button>
             </div>
           </fieldset>
         </div>
       </div>
     </form>
+    <div id="version-display" class="version-display" aria-hidden="true"></div>
   </body>
 </html>

@@ -53,6 +53,7 @@
     --play-action-button-size: 40px;
     --play-input-column: minmax(0, 1fr);
     --play-action-column: max-content;
+    --keypad-key-height: 28px;
     
     /* Transitions - Consistent Timing */
     --transition-fast: 0.2s ease;
@@ -113,7 +114,9 @@ body.suppress-scrollbars {
     input[type=button]:hover,
     button:hover,
     .operation-btn:hover,
-    .mode-button:hover {
+    .mode-button:hover,
+    .keypad-key:hover,
+    .keypad-toggle:hover {
         transform: none;
     }
 }

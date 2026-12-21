@@ -2,6 +2,19 @@
 
 ## Version 1
 
+### 1.2.6 - 2026-12-20
+
+#### Features
+
+- Added a Keypad panel with number keys for answering, especially on mobile
+- Added Show/Hide for the Keypad panel, hidden by default
+
+#### UI/UX Improvements
+
+- Required choosing a theme before playing; Answer and Skip stay disabled until then
+- Made keypad keys smaller with a distinct outlined style
+- Muted the “Choose a theme to start playing” prompt
+
 ### 1.2.5 - 2026-12-20
 
 #### UI/UX Improvements

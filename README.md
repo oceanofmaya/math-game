@@ -86,6 +86,8 @@ Or simply double-click `public/index.html` in your file manager.
 
 - **Operations**: Choose from addition, subtraction, multiplication, division, or **Mixed Operations** mode (±) which randomly selects from all four operations for each question
 - **Timed Mode** (⏱): Answer as many questions as possible within a 5-minute time limit with timer display and session results
+- **Theme First**: Choose a visual theme before playing; Answer and Skip stay disabled until a theme is selected
+- **Keypad**: On-screen number keys at the bottom for entering answers, especially helpful on mobile; hidden by default with Show/Hide
 - **Configurable Difficulty**: Adjust the minimum and maximum number range (1-999)
 - **Duplicate Prevention**: Intelligent question generation ensures variety by avoiding recently asked questions
 - **Visual Feedback**: Five engaging visual themes that respond to your performance:
