@@ -10,8 +10,15 @@
 
     global.OceanOfMaya.Constants = {
         // Game Configuration
-        // Maximum number value used in problems (applies to all operations: addition, subtraction, multiplication, division)
+        // Number range used in problems (applies to all operations: addition, subtraction, multiplication, division)
+        DEFAULT_MIN_NUMBER: 1,
         DEFAULT_MAX_NUMBER: 20,
+        NUMBER_RANGE_MIN: 1,
+        NUMBER_RANGE_MAX: 999,
+        QUESTION_GENERATION_MAX_ATTEMPTS: 100,
+        HISTORY_SIZE_MIN: 5,
+        HISTORY_SIZE_MAX: 100,
+        HISTORY_SIZE_RATIO: 0.75,
         DEFAULT_OPERATION: 'mixed',
         DEFAULT_THRESHOLD_X: 5,
         
@@ -95,7 +102,7 @@
         VISUAL_ELEMENT_MIN_VIEWPORT_WIDTH_FOR_FULL_PADDING: 768,
         
         // Application Version
-        VERSION: '1.2.3'
+        VERSION: '1.2.4'
     };
 
 })(typeof window !== 'undefined' ? window : this);

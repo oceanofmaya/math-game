@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.2.3" />
+    <meta name="version" content="1.2.4" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -112,11 +112,11 @@
                 <strong>Operations:</strong> Choose a specific operation (+, −, ×, ÷) or select <strong>±</strong> for
                 Mixed Operations mode, which randomly selects from all four operations for each question.
               </p>
-              <p><strong>Max Number:</strong> Sets the difficulty range (1-999), but varies by operation:</p>
+              <p><strong>Max / Min Number:</strong> Sets the difficulty range (1-999). Min must be less than max. Change applies both values.</p>
               <ul class="help-list">
-                <li><strong>+</strong> and <strong>×</strong>: Both numbers from 1 to max</li>
-                <li><strong>−</strong>: First number 1 to max, second ≤ first (no negatives)</li>
-                <li><strong>÷</strong>: Divisor 1 to max, dividend up to max² (whole numbers only)</li>
+                <li><strong>+</strong> and <strong>×</strong>: Both numbers from min to max</li>
+                <li><strong>−</strong>: First number from min to max, second from min to the first number (no negatives)</li>
+                <li><strong>÷</strong>: Divisor and quotient from min to max, dividend is their product (whole numbers only)</li>
               </ul>
               <p>
                 <strong>Skip vs Wrong:</strong> Both remove visual elements. Use Skip when you don't know the answer;
@@ -296,6 +296,43 @@
               />
             </div>
           </fieldset>
+          <fieldset class="max-number-fieldset">
+            <legend>Max / Min Number</legend>
+            <div class="range-input-row">
+              <div class="range-field">
+                <label for="minNumber">Min</label>
+                <input
+                  id="minNumber"
+                  type="number"
+                  value="1"
+                  placeholder="Min"
+                  aria-label="Minimum number for problems"
+                  min="1"
+                  max="999"
+                />
+              </div>
+              <div class="range-field">
+                <label for="maxNumber">Max</label>
+                <input
+                  id="maxNumber"
+                  type="number"
+                  value="20"
+                  placeholder="Max"
+                  aria-label="Maximum number for problems"
+                  min="1"
+                  max="999"
+                />
+              </div>
+              <input
+                type="button"
+                id="changeNumberRange"
+                value="Change"
+                title="Change minimum and maximum numbers"
+                aria-label="Apply minimum and maximum number change"
+              />
+            </div>
+            <div id="rangeMessage" class="range-message" role="status" aria-live="polite" aria-atomic="true"></div>
+          </fieldset>
           <fieldset class="question-fieldset">
             <legend>Question</legend>
             <div class="question-display" aria-live="polite">
@@ -323,30 +360,6 @@
             </div>
             <div id="answerMessage" role="status" aria-live="polite" aria-atomic="true">
               <!-- answer message is going to go here -->
-            </div>
-          </fieldset>
-          <fieldset class="max-number-fieldset">
-            <legend>Max Number</legend>
-            <div class="input-action-row">
-              <label for="maxNumber" class="sr-only">Maximum number for problems</label>
-              <input
-                id="maxNumber"
-                type="number"
-                value="20"
-                placeholder="Number"
-                aria-label="Maximum number for problems"
-                min="1"
-                max="999"
-              />
-              <div class="button-container">
-                <input
-                  type="button"
-                  id="changeMaxNumber"
-                  value="↻"
-                  title="Change maximum number"
-                  aria-label="Apply maximum number change"
-                />
-              </div>
             </div>
           </fieldset>
         </div>
