@@ -2,6 +2,12 @@
 
 ## Version 1
 
+### 1.2.7 - 2026-12-21
+
+#### UI/UX Improvements
+
+- Moved keypad backspace to the right, spanning both rows so the keys use two rows
+
 ### 1.2.6 - 2026-12-20
 
 #### Features
