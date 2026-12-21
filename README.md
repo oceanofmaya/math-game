@@ -86,7 +86,7 @@ Or simply double-click `public/index.html` in your file manager.
 
 - **Operations**: Choose from addition, subtraction, multiplication, division, or **Mixed Operations** mode (±) which randomly selects from all four operations for each question
 - **Timed Mode** (⏱): Answer as many questions as possible within a 5-minute time limit with timer display and session results
-- **Configurable Difficulty**: Adjust the maximum number range (1-999)
+- **Configurable Difficulty**: Adjust the minimum and maximum number range (1-999)
 - **Duplicate Prevention**: Intelligent question generation ensures variety by avoiding recently asked questions
 - **Visual Feedback**: Five engaging visual themes that respond to your performance:
   - **Jellyfish**: Organic jellyfish with flowing tentacles and graceful floating motion

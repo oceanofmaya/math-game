@@ -8,10 +8,10 @@ The Math Game provides an interactive math practice experience with engaging vis
 
 The game supports four mathematical operations:
 
-- **Addition** (`+`): Two numbers from 1 to maxNumber
-- **Subtraction** (`−`): number1 from 1 to maxNumber, number2 from 1 to number1 (ensures non-negative results)
-- **Multiplication** (`×`): Two numbers from 1 to maxNumber
-- **Division** (`÷`): Ensures whole number results by generating number2 (divisor) from 1 to maxNumber, then generating a multiplier from 1 to maxNumber, and setting number1 (dividend) = number2 × multiplier. This ensures the result is always a whole number. Note: number1 can be up to maxNumber², but number2 (the divisor) is always ≤ maxNumber.
+- **Addition** (`+`): Two numbers from minNumber to maxNumber
+- **Subtraction** (`−`): number1 from minNumber to maxNumber, number2 from minNumber to number1 (ensures non-negative results)
+- **Multiplication** (`×`): Two numbers from minNumber to maxNumber
+- **Division** (`÷`): Ensures whole number results by generating number2 (divisor) from minNumber to maxNumber, then generating a multiplier from minNumber to maxNumber, and setting number1 (dividend) = number2 × multiplier. This ensures the result is always a whole number. Note: number1 can be up to maxNumber², but number2 (the divisor) stays within the selected range.
 
 ### Duplicate Question Prevention
 
@@ -19,7 +19,7 @@ The game includes intelligent duplicate question prevention to ensure variety an
 
 - **History Tracking**: Maintains a sliding window of recently asked questions
 - **Dynamic History Size**: Automatically calculates history size based on:
-  - Maximum number range (maxNumber)
+  - Number range (minNumber to maxNumber)
   - Current operation type
   - Total possible questions for that operation
 - **Smart Sizing**: Uses 75% of possible questions for history (with bounds: minimum 5, maximum 100)
@@ -30,10 +30,10 @@ The game includes intelligent duplicate question prevention to ensure variety an
 
 The history size is calculated differently for each operation:
 
-- **Addition/Multiplication/Division**: `maxNumber²` possible questions
-  - Example: With maxNumber=20, there are 400 possible questions, history size = 300
-- **Subtraction**: `maxNumber × (maxNumber + 1) / 2` possible questions (triangular number)
-  - Example: With maxNumber=20, there are 210 possible questions, history size = 157
+- **Addition/Multiplication/Division**: `rangeSize²` possible questions, where `rangeSize = maxNumber - minNumber + 1`
+  - Example: With minNumber=1 and maxNumber=20, there are 400 possible questions, history size = 300
+- **Subtraction**: `rangeSize × (rangeSize + 1) / 2` possible questions (triangular number)
+  - Example: With minNumber=1 and maxNumber=20, there are 210 possible questions, history size = 157
 
 #### Question Normalization
 
@@ -45,7 +45,7 @@ The history size is calculated differently for each operation:
 Question history is automatically reset when:
 
 - Operation type changes
-- Maximum number range (maxNumber) changes
+- Number range (minNumber or maxNumber) changes
 - Counts are reset
 
 ## Answer Validation
@@ -63,7 +63,7 @@ Question history is automatically reset when:
 
 ## Configuration
 
-- **Maximum Number Range**: Configurable via the "Max Number" input field
+- **Number Range**: Configurable via the "Max / Min Number" inputs. Min must be less than max.
 - **Operation Selection**: Switch between addition, subtraction, multiplication, and division
 - **Visual Themes**: Choose from multiple visual themes (Jellyfish, Firefly, Pearl)
 - **Sample Mode**: Test visual themes without playing the game

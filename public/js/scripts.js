@@ -22,6 +22,7 @@
         let numberSkip = 0;
         let number1 = 0;
         let number2 = 0;
+        let minNumber = Constants.DEFAULT_MIN_NUMBER || 1;
         let maxNumber = Constants.DEFAULT_MAX_NUMBER || 20;
         let currentOperation = Constants.DEFAULT_OPERATION || 'multiply'; // 'add', 'subtract', 'multiply', 'divide', 'mixed'
         let currentQuestionOperation = null; // The actual operation for the current question (used in mixed mode)
@@ -45,32 +46,43 @@
 
         const availableOperations = ['add', 'subtract', 'multiply', 'divide'];
 
+        function getRangeSize(min, max) {
+            return max - min + 1;
+        }
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
         // Calculate maximum possible questions for current operation
-        function getMaxPossibleQuestions(operation, max) {
+        function getMaxPossibleQuestions(operation, min, max) {
+            const rangeSize = getRangeSize(min, max);
             switch (operation) {
                 case 'add':
                 case 'multiply':
-                    // For addition and multiplication: max * max combinations
-                    return max * max;
+                    // For addition and multiplication: rangeSize * rangeSize combinations
+                    return rangeSize * rangeSize;
                 case 'subtract':
-                    // For subtraction: number1 from 1 to max, number2 from 1 to number1
-                    // Sum of 1 to max = max * (max + 1) / 2
-                    return (max * (max + 1)) / 2;
+                    // For subtraction: number1 from min to max, number2 from min to number1
+                    return (rangeSize * (rangeSize + 1)) / 2;
                 case 'divide':
-                    // For division: number2 from 1 to max, multiplier from 1 to max
-                    // number1 = number2 * multiplier, both from 1 to max
-                    return max * max;
+                    // For division: divisor and quotient both from min to max
+                    return rangeSize * rangeSize;
                 default:
-                    return max * max;
+                    return rangeSize * rangeSize;
             }
         }
 
         // Calculate history size based on possible questions
         // Use 75% of possible questions to ensure we can always find a new question
-        function getHistorySize(operation, max) {
-            const maxPossible = getMaxPossibleQuestions(operation, max);
-            // Use 75% of possible questions, but at least 5 and at most 100
-            return Math.max(5, Math.min(100, Math.floor(maxPossible * 0.75)));
+        function getHistorySize(operation, min, max) {
+            const maxPossible = getMaxPossibleQuestions(operation, min, max);
+            const historyMin = Constants.HISTORY_SIZE_MIN || 5;
+            const historyMax = Constants.HISTORY_SIZE_MAX || 100;
+            const historyRatio = Constants.HISTORY_SIZE_RATIO || 0.75;
+            const sizedHistory = Math.max(historyMin, Math.min(historyMax, Math.floor(maxPossible * historyRatio)));
+            // Keep history smaller than the pool so a new question can always be found
+            return Math.max(0, Math.min(sizedHistory, maxPossible - 1));
         }
 
         // Generate a question key for history tracking
@@ -92,7 +104,7 @@
         // Add question to history
         function addQuestionToHistory(n1, n2, op) {
             const key = getQuestionKey(n1, n2, op);
-            const historySize = getHistorySize(op, maxNumber);
+            const historySize = getHistorySize(op, minNumber, maxNumber);
             
             questionHistory.push(key);
             
@@ -150,7 +162,7 @@
                 }
                 
                 // Generate a new question that's not in recent history
-                const maxAttempts = 100; // Prevent infinite loops
+                const maxAttempts = Constants.QUESTION_GENERATION_MAX_ATTEMPTS || 100; // Prevent infinite loops
                 let attempts = 0;
                 let foundNewQuestion = false;
                 
@@ -159,20 +171,20 @@
                     
                     if (questionOp === 'divide') {
                         // For division, ensure whole number results
-                        // Generate number2 (divisor) from 1 to maxNumber, then generate a multiplier from 1 to maxNumber
+                        // Generate number2 (divisor) and multiplier (quotient) from minNumber to maxNumber
                         // number1 (dividend) = number2 × multiplier, ensuring the result is always a whole number
-                        // Note: number1 can be up to maxNumber², but number2 is always ≤ maxNumber
-                        number2 = Math.floor((Math.random() * maxNumber) + 1);
-                        const multiplier = Math.floor((Math.random() * maxNumber) + 1);
+                        // Note: number1 can be up to maxNumber², but number2 stays within the selected range
+                        number2 = randomInt(minNumber, maxNumber);
+                        const multiplier = randomInt(minNumber, maxNumber);
                         number1 = number2 * multiplier;
                     } else if (questionOp === 'subtract') {
                         // For subtraction, ensure non-negative results
-                        number1 = Math.floor((Math.random() * maxNumber) + 1);
-                        number2 = Math.floor((Math.random() * number1) + 1);
+                        number1 = randomInt(minNumber, maxNumber);
+                        number2 = randomInt(minNumber, number1);
                     } else {
                         // For addition and multiplication
-                        number1 = Math.floor((Math.random() * maxNumber) + 1);
-                        number2 = Math.floor((Math.random() * maxNumber) + 1);
+                        number1 = randomInt(minNumber, maxNumber);
+                        number2 = randomInt(minNumber, maxNumber);
                     }
                     
                     // Check if this question was recently asked
@@ -259,21 +271,51 @@
                 }
             },
 
-            changeMaxNumber: function () {
+            changeNumberRange: function () {
                 // Stop timed mode if running
                 if (isTimedMode && timerInterval) {
                     global.OceanOfMaya.MathGame.toggleTimedMode();
                 }
                 
+                const minNumberInput = document.getElementById("minNumber");
                 const maxNumberInput = document.getElementById("maxNumber");
-                if (!maxNumberInput) {
-                    console.error('Max number input element not found');
+                const rangeMessage = document.getElementById("rangeMessage");
+                const rangeMin = Constants.NUMBER_RANGE_MIN || 1;
+                const rangeMax = Constants.NUMBER_RANGE_MAX || 999;
+                const defaultMin = Constants.DEFAULT_MIN_NUMBER || 1;
+                const defaultMax = Constants.DEFAULT_MAX_NUMBER || 20;
+
+                if (!minNumberInput || !maxNumberInput) {
+                    console.error('Min or max number input element not found');
                     return;
                 }
+
+                const parsedMin = Number.parseInt(minNumberInput.value, 10);
+                const parsedMax = Number.parseInt(maxNumberInput.value, 10);
+                const nextMin = Number.isNaN(parsedMin) ? defaultMin : Math.min(rangeMax, Math.max(rangeMin, parsedMin));
+                const nextMax = Number.isNaN(parsedMax) ? defaultMax : Math.min(rangeMax, Math.max(rangeMin, parsedMax));
+
+                if (nextMin >= nextMax) {
+                    if (rangeMessage) {
+                        rangeMessage.classList.remove("success");
+                        rangeMessage.classList.add("fail");
+                        rangeMessage.textContent = "Min must be less than max.";
+                    }
+                    return;
+                }
+
+                minNumber = nextMin;
+                maxNumber = nextMax;
+                minNumberInput.value = minNumber.toString();
+                maxNumberInput.value = maxNumber.toString();
+
+                if (rangeMessage) {
+                    rangeMessage.classList.remove("fail");
+                    rangeMessage.classList.add("success");
+                    rangeMessage.textContent = "";
+                }
                 
-                maxNumber = Number.parseInt(maxNumberInput.value, 10) || Constants.DEFAULT_MAX_NUMBER || 20;
-                
-                // Reset question history when max number changes
+                // Reset question history when the number range changes
                 questionHistory = [];
                 
                 if (global.OceanOfMaya.VisualThemes && global.OceanOfMaya.VisualThemes.Manager) {

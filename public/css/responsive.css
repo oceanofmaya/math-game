@@ -163,7 +163,7 @@
     .game-mode-fields.play-area > fieldset.answer-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset {
         max-width: none;
-        padding: var(--spacing-sm) var(--spacing-md);
+        padding: var(--spacing-sm) var(--spacing-lg);
     }
 
     .question-display {
@@ -186,7 +186,8 @@
         padding: var(--spacing-sm);
     }
 
-    .input-action-row input[type=number] {
+    .input-action-row input[type=number],
+    .range-field input[type=number] {
         margin: 0;
     }
     
@@ -243,6 +244,10 @@
         width: var(--operation-btn-size-md);
     }
     
+    :root {
+        --play-action-button-size: var(--operation-btn-size-md);
+    }
+
     .operation-btn {
         width: var(--operation-btn-size-md) !important;
         height: var(--operation-btn-size-md) !important;
@@ -402,7 +407,7 @@
     .game-mode-fields.play-area > fieldset.max-number-fieldset {
         margin: 0;
         max-width: none;
-        padding: var(--spacing-xs) var(--spacing-sm);
+        padding: var(--spacing-xs) var(--spacing-lg);
     }
     
     fieldset legend {
@@ -444,6 +449,10 @@
     
     .operation-selector .separator {
         width: var(--operation-btn-size-sm);
+    }
+
+    :root {
+        --play-action-button-size: var(--operation-btn-size-sm);
     }
 
     .operation-btn {

@@ -2,8 +2,12 @@
 document.addEventListener('DOMContentLoaded', function () {
   const Constants = OceanOfMaya.Constants;
 
-  // Reset max number input to default
+  // Reset min and max number inputs to defaults
+  const minNumberInput = document.getElementById('minNumber');
   const maxNumberInput = document.getElementById('maxNumber');
+  if (minNumberInput) {
+    minNumberInput.value = Constants.DEFAULT_MIN_NUMBER.toString();
+  }
   if (maxNumberInput) {
     maxNumberInput.value = Constants.DEFAULT_MAX_NUMBER.toString();
   }
@@ -187,11 +191,18 @@ document.addEventListener('DOMContentLoaded', function () {
   const gameForm = document.getElementById('gameForm');
   const submitAnswer = document.getElementById('submitAnswer');
   const skipQuestion = document.getElementById('skipQuestion');
-  const changeMaxNumber = document.getElementById('changeMaxNumber');
+  const changeNumberRange = document.getElementById('changeNumberRange');
 
   if (gameForm) {
     gameForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      const activeElement = document.activeElement;
+      if (activeElement && (activeElement.id === 'minNumber' || activeElement.id === 'maxNumber')) {
+        if (OceanOfMaya.MathGame) {
+          OceanOfMaya.MathGame.changeNumberRange();
+        }
+        return;
+      }
       if (OceanOfMaya.MathGame) {
         OceanOfMaya.MathGame.validateAnswer();
       }
@@ -229,9 +240,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  if (changeMaxNumber) {
-    changeMaxNumber.addEventListener('click', function () {
-      if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.changeMaxNumber();
+  if (changeNumberRange) {
+    changeNumberRange.addEventListener('click', function () {
+      if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.changeNumberRange();
+    });
+    changeNumberRange.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.changeNumberRange();
+      }
     });
   }
 
@@ -491,8 +508,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Handle max number input focus
+  // Handle min and max number input focus
+  const minNumberInputForScroll = document.getElementById('minNumber');
   const maxNumberInputForScroll = document.getElementById('maxNumber');
+  if (minNumberInputForScroll) {
+    minNumberInputForScroll.addEventListener('focus', function () {
+      scrollInputIntoView(this);
+    });
+  }
   if (maxNumberInputForScroll) {
     maxNumberInputForScroll.addEventListener('focus', function () {
       scrollInputIntoView(this);
@@ -508,7 +531,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (heightDifference > 150) {
       keyboardWasVisible = true;
       const activeElement = document.activeElement;
-      if (activeElement && (activeElement.id === 'answer' || activeElement.id === 'maxNumber')) {
+      if (activeElement && (activeElement.id === 'answer' || activeElement.id === 'minNumber' || activeElement.id === 'maxNumber')) {
         scrollInputIntoView(activeElement);
       }
     }
@@ -544,6 +567,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (answerInput) {
     answerInput.addEventListener('blur', handleInputBlur);
+  }
+
+  if (minNumberInputForScroll) {
+    minNumberInputForScroll.addEventListener('blur', handleInputBlur);
   }
 
   if (maxNumberInputForScroll) {

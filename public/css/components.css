@@ -259,7 +259,7 @@ h1 {
     display: none !important;
 }
 
-/* Play Area: operations stacked beside question + answer + max number */
+/* Play Area: operations stacked beside max number + question + answer */
 .flex-direction-column > .game-mode-fields.play-area {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -297,15 +297,15 @@ h1 {
     justify-content: center;
 }
 
-.game-mode-fields.play-area > fieldset.question-fieldset {
+.game-mode-fields.play-area > fieldset.max-number-fieldset {
     grid-row: 1;
 }
 
-.game-mode-fields.play-area > fieldset.answer-fieldset {
+.game-mode-fields.play-area > fieldset.question-fieldset {
     grid-row: 2;
 }
 
-.game-mode-fields.play-area > fieldset.max-number-fieldset {
+.game-mode-fields.play-area > fieldset.answer-fieldset {
     grid-row: 3;
 }
 
@@ -322,26 +322,81 @@ h1 {
     display: grid;
     grid-template-columns: var(--play-input-column) var(--play-action-column);
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--play-control-gap);
     width: 100%;
 }
 
 .input-action-row input[type=number] {
     width: 100%;
     max-width: none;
+    min-width: 0;
     margin: 0;
 }
 
 .input-action-row .button-container {
     margin-top: 0;
-    gap: var(--spacing-sm);
+    gap: var(--play-control-gap);
     width: 100%;
+    min-width: calc((var(--play-action-button-size) * 2) + var(--play-control-gap));
     justify-content: flex-start;
+}
+
+.play-area .answer-fieldset input[type=submit],
+.play-area .answer-fieldset input[type=button] {
+    width: var(--play-action-button-size);
+    min-width: var(--play-action-button-size);
+    height: var(--play-action-button-size);
+    min-height: var(--play-action-button-size);
+    padding: 0;
+}
+
+.range-input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--play-control-gap);
+    width: 100%;
+}
+
+.range-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.range-field label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.range-field input[type=number] {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+#changeNumberRange {
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-width: 0;
+    width: auto;
+}
+
+.range-message {
+    min-height: var(--spacing-xl);
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    text-align: center;
+    width: 100%;
 }
 
 .play-area .answer-fieldset #answerMessage {
     min-height: var(--spacing-xl);
     margin-top: var(--spacing-xs);
+    width: 100%;
 }
 
 /* Operation Buttons */

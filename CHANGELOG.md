@@ -2,6 +2,13 @@
 
 ## Version 1
 
+### 1.2.4 - 2026-12-20
+
+#### UI/UX Improvements
+
+- Added a Min/Max number range above the question
+- Updated play controls and spacing
+
 ### 1.2.3 - 2026-12-20
 
 #### UI/UX Improvements
