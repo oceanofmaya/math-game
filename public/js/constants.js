@@ -102,7 +102,7 @@
         VISUAL_ELEMENT_MIN_VIEWPORT_WIDTH_FOR_FULL_PADDING: 768,
         
         // Application Version
-        VERSION: '1.2.4'
+        VERSION: '1.2.5'
     };
 
 })(typeof window !== 'undefined' ? window : this);
