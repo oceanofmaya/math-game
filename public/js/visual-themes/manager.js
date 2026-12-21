@@ -344,7 +344,6 @@
             // Show/hide appropriate UI elements using CSS classes only (no inline styles)
             const gameFields = document.querySelectorAll('.game-mode-fields');
             const sampleFields = document.getElementById('sampleModeFields');
-            const countContainer = document.querySelector('.count-container');
             
             if (this.sampleMode) {
                 // Hide game mode fields
@@ -354,14 +353,14 @@
                         field.classList.remove('game-mode-fields-visible');
                     }
                 });
-                // Hide count container
-                if (countContainer) {
-                    countContainer.classList.add('hidden');
-                }
                 // Show sample mode fields
                 if (sampleFields) {
                     sampleFields.classList.remove('hidden');
                     sampleFields.classList.add('visible');
+                }
+                // Reset score so the header fieldset stays filled with zeros
+                if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.resetCounts) {
+                    global.OceanOfMaya.MathGame.resetCounts();
                 }
                 // Disable timed mode (doesn't make sense in sample mode)
                 const timedModeButton = document.getElementById('timedModeButton');
@@ -388,10 +387,6 @@
                         field.classList.add('game-mode-fields-visible');
                     }
                 });
-                // Show count container
-                if (countContainer) {
-                    countContainer.classList.remove('hidden');
-                }
                 // Hide sample mode fields
                 if (sampleFields) {
                     sampleFields.classList.add('hidden');

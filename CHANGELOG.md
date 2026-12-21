@@ -2,6 +2,17 @@
 
 ## Version 1
 
+### 1.2.8 - 2026-12-21
+
+#### UI/UX Improvements
+
+- Wrapped the title and score in a fieldset labeled Math Game
+- Kept the reset score visible in sample mode
+
+#### Documentation
+
+- Updated README screenshots for the current layout
+
 ### 1.2.7 - 2026-12-21
 
 #### UI/UX Improvements

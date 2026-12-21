@@ -169,10 +169,16 @@ fieldset legend {
 
 /* Typography */
 h1 {
-    margin: var(--spacing-sm) 0 var(--spacing-md) 0;
-    font-size: var(--font-size-3xl);
-    font-weight: 500;
-    letter-spacing: -0.3px;
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+}
+
+.game-header-fieldset {
+    width: 100%;
+    max-width: var(--max-width-fieldset);
 }
 
 /* Status Colors */
@@ -257,10 +263,11 @@ h1 {
 /* Count Container */
 .count-container {
     display: flex;
-    margin: var(--spacing-sm) 0 var(--spacing-md) 0;
+    margin: 0;
     font-size: var(--font-size-base);
     gap: var(--spacing-xl);
     font-weight: 400;
+    flex-wrap: wrap;
 }
 
 .count-container.hidden {

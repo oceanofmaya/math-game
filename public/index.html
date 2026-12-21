@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.2.7" />
+    <meta name="version" content="1.2.8" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -37,16 +37,20 @@
     <!-- Live region for screen reader announcements -->
     <div id="ariaLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
     <form id="gameForm" onsubmit="event.preventDefault();" role="main" aria-label="Math Game">
-      <h1>Math Game</h1>
-      <div class="flex-container count-container" role="status" aria-label="Score">
-        <div>Correct:&nbsp;<span id="countCorrect" class="success" aria-label="Correct answers">0</span></div>
-        <div>&nbsp;Wrong:&nbsp;<span id="countWrong" class="fail" aria-label="Wrong answers">0</span></div>
-        <div>&nbsp;Skipped:&nbsp;<span id="countSkip" class="skip" aria-label="Skipped questions">0</span></div>
-        <div id="timerContainer" class="hidden">
-          <span>&nbsp;Time:&nbsp;</span>
-          <span id="timerDisplay" aria-label="Time remaining">0:00</span>
+      <fieldset class="game-header-fieldset">
+        <legend>
+          <h1>Math Game</h1>
+        </legend>
+        <div class="flex-container count-container" role="status" aria-label="Score">
+          <div>Correct:&nbsp;<span id="countCorrect" class="success" aria-label="Correct answers">0</span></div>
+          <div>&nbsp;Wrong:&nbsp;<span id="countWrong" class="fail" aria-label="Wrong answers">0</span></div>
+          <div>&nbsp;Skipped:&nbsp;<span id="countSkip" class="skip" aria-label="Skipped questions">0</span></div>
+          <div id="timerContainer" class="hidden">
+            <span>&nbsp;Time:&nbsp;</span>
+            <span id="timerDisplay" aria-label="Time remaining">0:00</span>
+          </div>
         </div>
-      </div>
+      </fieldset>
       <div class="flex-container flex-direction-column">
         <div>
           <fieldset>
