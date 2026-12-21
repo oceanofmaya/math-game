@@ -2,6 +2,13 @@
 
 ## Version 1
 
+### 1.2.9 - 2026-12-21
+
+#### UI/UX Improvements
+
+- Simplified the start of a game and lightened the fieldset layout
+- Kept the score, and paused timed mode, while in Sample
+
 ### 1.2.8 - 2026-12-21
 
 #### UI/UX Improvements

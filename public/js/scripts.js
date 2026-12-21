@@ -31,6 +31,7 @@
         // Timed mode state
         let isTimedMode = false;
         let timerInterval = null;
+        let timerPaused = false;
         let timeRemaining = 0; // in seconds
         let timedSessionCorrect = 0;
         let timedSessionWrong = 0;
@@ -80,10 +81,9 @@
             if (!playControlsEnabled && answerMessage) {
                 answerMessage.classList.remove('success', 'fail');
                 answerMessage.classList.add('muted');
-                answerMessage.textContent = 'Choose a theme to start playing.';
-            } else if (playControlsEnabled && answerMessage && answerMessage.textContent === 'Choose a theme to start playing.') {
-                answerMessage.classList.remove('muted');
                 answerMessage.textContent = '';
+            } else if (playControlsEnabled && answerMessage && !answerMessage.textContent) {
+                answerMessage.classList.remove('muted');
             }
         }
 
@@ -174,7 +174,7 @@
         return {
             setOperation: function(operation) {
                 // Stop timed mode if running
-                if (isTimedMode && timerInterval) {
+                if (isTimedMode) {
                     global.OceanOfMaya.MathGame.toggleTimedMode();
                 }
                 
@@ -329,7 +329,7 @@
 
             changeNumberRange: function () {
                 // Stop timed mode if running
-                if (isTimedMode && timerInterval) {
+                if (isTimedMode) {
                     global.OceanOfMaya.MathGame.toggleTimedMode();
                 }
                 
@@ -418,7 +418,7 @@
 
             resetCounts: function () {
                 // Stop timed mode if running
-                if (isTimedMode && timerInterval) {
+                if (isTimedMode) {
                     global.OceanOfMaya.MathGame.toggleTimedMode();
                 }
                 
@@ -552,16 +552,8 @@
                         timerContainer.classList.remove('hidden');
                         updateTimerDisplay();
                         
-                        // Start countdown
-                        timerInterval = setInterval(function() {
-                            timeRemaining--;
-                            updateTimerDisplay();
-                            
-                            if (timeRemaining <= 0) {
-                                global.OceanOfMaya.MathGame.stopTimer();
-                                showTimedResults();
-                            }
-                        }, 1000);
+                        timerPaused = false;
+                        startTimerInterval();
                     } else {
                         timedButton.classList.remove('active');
                         timedButton.classList.add('inactive');
@@ -571,6 +563,7 @@
                             clearInterval(timerInterval);
                             timerInterval = null;
                         }
+                        timerPaused = false;
                         
                         // Reset all timed mode variables
                         timeRemaining = 0;
@@ -592,6 +585,7 @@
                     clearInterval(timerInterval);
                     timerInterval = null;
                 }
+                timerPaused = false;
                 
                 const timerContainer = document.getElementById('timerContainer');
                 
@@ -600,6 +594,28 @@
                 }
                 
                 timeRemaining = 0;
+            },
+
+            pauseTimer: function() {
+                if (!isTimedMode || timerPaused || !timerInterval) {
+                    return;
+                }
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerPaused = true;
+            },
+
+            resumeTimer: function() {
+                if (!isTimedMode || !timerPaused) {
+                    return;
+                }
+                timerPaused = false;
+                if (timeRemaining <= 0) {
+                    global.OceanOfMaya.MathGame.stopTimer();
+                    showTimedResults();
+                    return;
+                }
+                startTimerInterval();
             },
 
             isTimedModeActive: function() {
@@ -686,6 +702,21 @@
                     doneButton.disabled = false;
                 }
             }, actualDelay);
+        }
+
+        function startTimerInterval() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            timerInterval = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    global.OceanOfMaya.MathGame.stopTimer();
+                    showTimedResults();
+                }
+            }, 1000);
         }
 
         function updateTimerDisplay() {

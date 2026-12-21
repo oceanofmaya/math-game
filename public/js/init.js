@@ -331,6 +331,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Don't initialize theme automatically - wait for user selection
     // But update sample element dropdown to reflect current capacity
     OceanOfMaya.VisualThemes.Manager.updateSampleElementDropdown();
+    OceanOfMaya.VisualThemes.Manager.updateHint();
   }
 
   // Initialize game

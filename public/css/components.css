@@ -120,6 +120,11 @@ input[type=button]:focus-visible {
 select {
     width: 100%;
     max-width: var(--max-width-input);
+}
+
+#visualThemeSelect,
+#visualThemeSelectSample {
+    max-width: var(--max-width-theme-select);
     padding: var(--spacing-md) var(--spacing-lg);
     margin: var(--spacing-sm);
     border: 2px solid var(--color-gray-200);
@@ -155,6 +160,7 @@ fieldset {
     max-width: var(--max-width-fieldset);
     padding: var(--spacing-lg) var(--spacing-xl);
     box-sizing: border-box;
+    background-color: var(--color-fieldset-bg);
     transition: opacity var(--transition-fast);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
 }
@@ -179,6 +185,7 @@ h1 {
 .game-header-fieldset {
     width: 100%;
     max-width: var(--max-width-fieldset);
+    margin-top: var(--spacing-2xl);
 }
 
 /* Status Colors */

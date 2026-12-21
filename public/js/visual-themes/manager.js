@@ -247,15 +247,18 @@
         },
 
         updateHint: function() {
-            if (!this.currentTheme) return;
-            
             // Don't update hint in sample mode to prevent layout shifts
             if (this.sampleMode) return;
 
             const hintElement = document.getElementById('visualHint');
             if (!hintElement) return;
 
-            const hint = this.currentTheme.getHint(this.countCorrect, this.countWrong, this.countSkip, this.X);
+            // Effects progress is shared across themes, so show it even before a theme is chosen
+            if (!this.hintSource) {
+                this.hintSource = new global.OceanOfMaya.VisualThemes.BaseTheme();
+            }
+            const hintTheme = this.currentTheme || this.hintSource;
+            const hint = hintTheme.getHint(this.countCorrect, this.countWrong, this.countSkip, this.X);
             
             // Get or create hint content container
             let hintContent = hintElement.querySelector('.hint-content');
@@ -319,8 +322,49 @@
         },
 
         // Sample Mode Methods
+        restoreGameVisuals: function() {
+            this.syncCounts();
+
+            if (!this.currentTheme) {
+                this.updateHint();
+                return;
+            }
+
+            if (this.currentTheme.reset) {
+                this.currentTheme.reset();
+            }
+
+            const count = this.countCorrect;
+            const maxCapacity = this.getMaxCapacity();
+            const colorThreshold = Constants.COLOR_THRESHOLD_MULTIPLIER * this.X;
+            const pulseThreshold = Constants.PULSE_THRESHOLD_MULTIPLIER * this.X;
+            const shapesToCreate = Math.min(count, maxCapacity);
+            const firstBirthCount = Math.max(1, count - shapesToCreate + 1);
+
+            this.colorsActivated = count >= colorThreshold;
+
+            for (let i = 0; i < shapesToCreate; i++) {
+                this.currentTheme.birth(1, firstBirthCount + i, maxCapacity);
+            }
+
+            if (shapesToCreate > 0) {
+                this.currentTheme.updateShapeAging(count, this.X);
+                if (count >= colorThreshold) {
+                    this.currentTheme.removeGrayscaleFromAll(count, this.X);
+                }
+                if (count >= pulseThreshold) {
+                    this.currentTheme.pulse(shapesToCreate, count, this.X);
+                }
+            }
+
+            this.updateHint();
+        },
+
         setMode: function(mode) {
             const isSampleMode = mode === 'sample';
+            if (this.sampleMode === isSampleMode) {
+                return;
+            }
             this.sampleMode = isSampleMode;
             
             // Update button styles using CSS classes
@@ -358,24 +402,14 @@
                     sampleFields.classList.remove('hidden');
                     sampleFields.classList.add('visible');
                 }
-                // Reset score so the header fieldset stays filled with zeros
-                if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.resetCounts) {
-                    global.OceanOfMaya.MathGame.resetCounts();
+                // Keep the current score visible while sample mode is active
+                this.syncCounts();
+                if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.refreshCount) {
+                    global.OceanOfMaya.MathGame.refreshCount();
                 }
-                // Disable timed mode (doesn't make sense in sample mode)
-                const timedModeButton = document.getElementById('timedModeButton');
-                // Stop timer if running and reset timed mode (check before changing button state)
-                if (global.OceanOfMaya && global.OceanOfMaya.MathGame) {
-                    // Toggle timed mode off if it was on (this will stop timer and reset everything)
-                    if (timedModeButton && timedModeButton.classList.contains('active')) {
-                        global.OceanOfMaya.MathGame.toggleTimedMode();
-                    }
-                }
-                // Update button state
-                if (timedModeButton) {
-                    timedModeButton.classList.add('inactive');
-                    timedModeButton.classList.remove('active');
-                    timedModeButton.setAttribute('aria-pressed', 'false');
+                // Pause timed mode while sample mode is active
+                if (global.OceanOfMaya && global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.pauseTimer) {
+                    global.OceanOfMaya.MathGame.pauseTimer();
                 }
                 // Reset and create sample element
                 this.sampleReset();
@@ -392,20 +426,14 @@
                     sampleFields.classList.add('hidden');
                     sampleFields.classList.remove('visible');
                 }
-                // Reset MathGame counts when switching back to game mode
-                // This will also reset visual theme and Manager counts through handleFactorChange()
-                if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.resetCounts) {
-                    global.OceanOfMaya.MathGame.resetCounts();
-                } else {
-                    // Fallback: reset manually if MathGame is not available
-                    if (this.currentTheme && this.currentTheme.reset) {
-                        this.currentTheme.reset();
-                    }
-                    this.countCorrect = 0;
-                    this.countWrong = 0;
-                    this.countSkip = 0;
-                    this.colorsActivated = false;
-                    this.updateHint();
+                // Keep score and restore game visuals from the preserved counts
+                if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.refreshCount) {
+                    global.OceanOfMaya.MathGame.refreshCount();
+                }
+                this.restoreGameVisuals();
+                // Resume a paused timed session when returning to game mode
+                if (global.OceanOfMaya && global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.resumeTimer) {
+                    global.OceanOfMaya.MathGame.resumeTimer();
                 }
             }
         },

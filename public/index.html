@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.2.8" />
+    <meta name="version" content="1.2.9" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -136,7 +136,8 @@
               <p>
                 <strong>Timed Mode:</strong> Click the ⏱ button to start a 5-minute timed session. The timer begins
                 immediately and counts down. Answer as many questions as possible before time runs out. Click the ⏱
-                button again to stop the timer and reset. Your timed session results will be shown when the timer ends.
+                button again to stop the timer and reset. Switching to Sample pauses the timer; returning to Game
+                resumes it. Your timed session results will be shown when the timer ends.
               </p>
             </div>
             <div id="helpTextSample" class="help-text hidden">
@@ -155,7 +156,7 @@
               <legend>Theme</legend>
               <label for="visualThemeSelect" class="sr-only">Select visual theme</label>
               <select id="visualThemeSelect" aria-label="Select visual theme">
-                <option value="" selected disabled>Choose...</option>
+                <option value="" selected disabled>Choose theme to start playing</option>
                 <option value="firefly">Firefly</option>
                 <option value="jellyfish">Jellyfish</option>
                 <option value="pearl">Pearl</option>
@@ -166,7 +167,11 @@
           </div>
           <fieldset id="visualHint">
             <legend>Effects</legend>
-            <!-- Visual effects status content will appear here -->
+            <div class="hint-content">
+              <div class="hint-message">Starting</div>
+              <div class="hint-description">New elements appear with each correct answer</div>
+              <div class="hint-progress-container"><div class="hint-progress" style="width: 0%;"></div></div>
+            </div>
           </fieldset>
         </div>
         <div id="sampleModeFields" class="hidden">
@@ -175,7 +180,7 @@
               <legend>Theme</legend>
               <label for="visualThemeSelectSample" class="sr-only">Select visual theme for sample mode</label>
               <select id="visualThemeSelectSample" aria-label="Select visual theme for sample mode">
-                <option value="" selected disabled>Choose...</option>
+                <option value="" selected disabled>Choose theme to start playing</option>
                 <option value="firefly">Firefly</option>
                 <option value="jellyfish">Jellyfish</option>
                 <option value="pearl">Pearl</option>
@@ -371,9 +376,7 @@
                 <input type="button" id="skipQuestion" value="⏭" title="Skip question" aria-label="Skip this question" disabled />
               </div>
             </div>
-            <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true">
-              Choose a theme to start playing.
-            </div>
+            <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true"></div>
           </fieldset>
           <fieldset class="keypad-fieldset keypad-collapsed" id="keypadPanel">
             <legend>Keypad</legend>
