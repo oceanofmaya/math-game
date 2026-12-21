@@ -35,6 +35,8 @@
         let timedSessionCorrect = 0;
         let timedSessionWrong = 0;
         let timedSessionSkip = 0;
+        let playControlsEnabled = false;
+        let answerSubmitLocked = false;
 
         const operationSymbols = {
             'add': '+',
@@ -48,6 +50,53 @@
 
         function getRangeSize(min, max) {
             return max - min + 1;
+        }
+
+        function hasSelectedTheme() {
+            const themeSelect = document.getElementById('visualThemeSelect');
+            return !!(themeSelect && themeSelect.value);
+        }
+
+        function setControlDisabled(element, disabled) {
+            if (!element) return;
+            element.disabled = disabled;
+        }
+
+        function updatePlayControlsEnabled() {
+            playControlsEnabled = hasSelectedTheme();
+            const answerInput = document.getElementById('answer');
+            const submitAnswer = document.getElementById('submitAnswer');
+            const skipQuestion = document.getElementById('skipQuestion');
+            const keypadKeys = document.querySelectorAll('.keypad-key');
+            const answerMessage = document.getElementById('answerMessage');
+
+            setControlDisabled(answerInput, !playControlsEnabled);
+            setControlDisabled(submitAnswer, !playControlsEnabled || answerSubmitLocked);
+            setControlDisabled(skipQuestion, !playControlsEnabled);
+            keypadKeys.forEach(function(key) {
+                setControlDisabled(key, !playControlsEnabled);
+            });
+
+            if (!playControlsEnabled && answerMessage) {
+                answerMessage.classList.remove('success', 'fail');
+                answerMessage.classList.add('muted');
+                answerMessage.textContent = 'Choose a theme to start playing.';
+            } else if (playControlsEnabled && answerMessage && answerMessage.textContent === 'Choose a theme to start playing.') {
+                answerMessage.classList.remove('muted');
+                answerMessage.textContent = '';
+            }
+        }
+
+        function focusAnswerInput() {
+            const answerInput = document.getElementById('answer');
+            if (!answerInput || answerInput.disabled) {
+                return;
+            }
+            // Prefer the on-screen keypad on touch devices so the native keyboard stays hidden
+            if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+                return;
+            }
+            answerInput.focus();
         }
 
         function randomInt(min, max) {
@@ -213,9 +262,7 @@
                 number2Element.innerHTML = number2;
                 
                 // Focus the answer input for new problem
-                if (answerInput) {
-                    answerInput.focus();
-                }
+                focusAnswerInput();
             },
 
             validateAnswer: function () {
@@ -223,12 +270,18 @@
                 const answerInput = document.getElementById("answer");
                 const tolerance = Constants.ANSWER_TOLERANCE || 0.0001;
                 const correctDelay = Constants.CORRECT_ANSWER_DELAY || 1000;
+
+                if (!playControlsEnabled || !hasSelectedTheme()) {
+                    updatePlayControlsEnabled();
+                    return;
+                }
                 
                 if (!answerInput) {
                     console.error('Answer input element not found');
                     return;
                 }
                 
+                answerSubmitLocked = true;
                 if (doneButton) {
                     doneButton.disabled = true;
                 }
@@ -262,12 +315,15 @@
                     nextQuestionAfterDelay(correctDelay, doneButton);
                 } else {
                     changeAnswerMessageAndUpdateCount("Oops! Try again.", false);
+                    answerSubmitLocked = false;
                     if (doneButton) {
                         doneButton.disabled = false;
                     }
                     // Keep focus on answer input for retry
-                    answerInput.focus();
-                    answerInput.select();
+                    focusAnswerInput();
+                    if (!answerInput.disabled) {
+                        answerInput.select();
+                    }
                 }
             },
 
@@ -343,6 +399,10 @@
             },
 
             skipQuestion: function () {
+                if (!playControlsEnabled || !hasSelectedTheme()) {
+                    updatePlayControlsEnabled();
+                    return;
+                }
                 numberSkip++;
                 // Track for timed session
                 if (global.OceanOfMaya.MathGame.isTimedModeActive()) {
@@ -388,6 +448,58 @@
                         }
                     }
                 }
+                updatePlayControlsEnabled();
+                if (playControlsEnabled) {
+                    focusAnswerInput();
+                }
+            },
+
+            setPlayControlsEnabled: function () {
+                updatePlayControlsEnabled();
+            },
+
+            appendAnswerDigit: function (digit) {
+                const answerInput = document.getElementById('answer');
+                const maxDigits = Constants.ANSWER_MAX_DIGITS || 10;
+                const digitValue = String(digit);
+
+                if (!playControlsEnabled || !hasSelectedTheme()) {
+                    updatePlayControlsEnabled();
+                    return;
+                }
+                if (!answerInput || answerInput.disabled) {
+                    return;
+                }
+                if (!/^\d$/.test(digitValue)) {
+                    return;
+                }
+
+                const currentValue = answerInput.value || '';
+                const isFullySelected = answerInput.selectionStart === 0 &&
+                    answerInput.selectionEnd === currentValue.length &&
+                    currentValue.length > 0;
+                const nextValue = isFullySelected ? digitValue : currentValue + digitValue;
+
+                if (nextValue.length > maxDigits) {
+                    return;
+                }
+
+                answerInput.value = nextValue;
+            },
+
+            backspaceAnswer: function () {
+                const answerInput = document.getElementById('answer');
+
+                if (!playControlsEnabled || !hasSelectedTheme()) {
+                    updatePlayControlsEnabled();
+                    return;
+                }
+                if (!answerInput || answerInput.disabled) {
+                    return;
+                }
+
+                const currentValue = answerInput.value || '';
+                answerInput.value = currentValue.slice(0, -1);
             },
 
             clearAnswer: function () {
@@ -395,7 +507,10 @@
                 const answerMessage = document.getElementById("answerMessage");
                 
                 if (answerInput) answerInput.value = "";
-                if (answerMessage) answerMessage.innerHTML = "";
+                if (answerMessage) {
+                    answerMessage.innerHTML = "";
+                    answerMessage.classList.remove("muted");
+                }
             },
 
             toggleTimedMode: function() {
@@ -522,6 +637,7 @@
 
         function changeAnswerMessageAndUpdateCount(answerMessage, isSuccess) {
             let answerMessageElement = document.getElementById("answerMessage");
+            answerMessageElement.classList.remove("muted");
             if (isSuccess) {
                 answerMessageElement.classList.remove("fail");
                 answerMessageElement.classList.add("success");
@@ -565,7 +681,8 @@
             setTimeout(function () { 
                 global.OceanOfMaya.MathGame.clearAnswer(); 
                 global.OceanOfMaya.MathGame.generateNewNumbers(); 
-                if (doneButton) {
+                answerSubmitLocked = false;
+                if (doneButton && playControlsEnabled) {
                     doneButton.disabled = false;
                 }
             }, actualDelay);
@@ -590,7 +707,7 @@
             const total = timedSessionCorrect + timedSessionWrong + timedSessionSkip;
             const message = 'Time\'s up! You got ' + timedSessionCorrect + ' correct out of ' + total + ' questions.';
             
-            answerMessage.classList.remove('fail');
+            answerMessage.classList.remove('fail', 'muted');
             answerMessage.classList.add('success');
             answerMessage.innerHTML = message;
             

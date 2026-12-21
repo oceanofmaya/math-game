@@ -203,6 +203,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         return;
       }
+      if (submitAnswer && submitAnswer.disabled) {
+        return;
+      }
       if (OceanOfMaya.MathGame) {
         OceanOfMaya.MathGame.validateAnswer();
       }
@@ -236,6 +239,54 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.skipQuestion();
+      }
+    });
+  }
+
+  const keypadKeys = document.querySelectorAll('.keypad-key[data-digit]');
+  keypadKeys.forEach(function (key) {
+    key.addEventListener('click', function () {
+      if (OceanOfMaya.MathGame) {
+        OceanOfMaya.MathGame.appendAnswerDigit(key.getAttribute('data-digit'));
+      }
+    });
+  });
+
+  const keypadBackspace = document.getElementById('keypadBackspace');
+  if (keypadBackspace) {
+    keypadBackspace.addEventListener('click', function () {
+      if (OceanOfMaya.MathGame) {
+        OceanOfMaya.MathGame.backspaceAnswer();
+      }
+    });
+  }
+
+  const keypadPanel = document.getElementById('keypadPanel');
+  const keypadGrid = document.getElementById('keypadGrid');
+  const keypadToggle = document.getElementById('keypadToggle');
+
+  function setKeypadVisible(isVisible) {
+    if (!keypadPanel || !keypadGrid || !keypadToggle) {
+      return;
+    }
+    keypadPanel.classList.toggle('keypad-collapsed', !isVisible);
+    keypadGrid.classList.toggle('hidden', !isVisible);
+    keypadToggle.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
+    keypadToggle.textContent = isVisible ? 'Hide' : 'Show';
+    keypadToggle.title = isVisible ? 'Hide keypad' : 'Show keypad';
+    keypadToggle.setAttribute('aria-label', isVisible ? 'Hide keypad' : 'Show keypad');
+  }
+
+  if (keypadToggle) {
+    setKeypadVisible(false);
+    keypadToggle.addEventListener('click', function () {
+      const isVisible = keypadToggle.getAttribute('aria-expanded') !== 'true';
+      setKeypadVisible(isVisible);
+    });
+    keypadToggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        keypadToggle.click();
       }
     });
   }
@@ -284,8 +335,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Initialize game
   if (OceanOfMaya.MathGame) {
+    OceanOfMaya.MathGame.setPlayControlsEnabled();
     OceanOfMaya.MathGame.setOperation(Constants.DEFAULT_OPERATION);
     OceanOfMaya.MathGame.refreshCount();
+    OceanOfMaya.MathGame.setPlayControlsEnabled();
   }
 
   // Display version
