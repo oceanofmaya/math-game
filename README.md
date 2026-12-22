@@ -84,11 +84,11 @@ Or simply double-click `public/index.html` in your file manager.
 
 #### Game Features
 
-- **Operations**: Choose from addition, subtraction, multiplication, division, or **Mixed Operations** mode (±) which randomly selects from all four operations for each question
-- **Timed Mode** (⏱): Answer as many questions as possible within a 5-minute time limit with timer display and session results
+- **Operations**: Choose from addition, subtraction, multiplication, division, or **Mixed Operations** mode (±) on the Operation row under Theme
+- **Timed Mode** (⏱): Start a 5-minute session from the timer button in Mode and answer as many questions as possible before time runs out
 - **Theme First**: Choose a visual theme before playing; Answer and Skip stay disabled until a theme is selected
-- **Keypad**: On-screen number keys at the bottom for entering answers, especially helpful on mobile
-- **Configurable Difficulty**: Adjust the minimum and maximum number range (1-999)
+- **Keypad**: On-screen number keys in the Answer fieldset for entering answers, especially helpful on mobile
+- **Configurable Difficulty**: Use the settings icon on the Operation row to adjust the minimum and maximum number range (1-999)
 - **Duplicate Prevention**: Intelligent question generation ensures variety by avoiding recently asked questions
 - **Visual Feedback**: Five engaging visual themes that respond to your performance. Each theme also shows a scene along the bottom of the Question fieldset:
   - **Jellyfish**: Organic jellyfish with flowing tentacles and graceful floating motion, with an underwater scene of swaying kelp, rising bubbles, and passing fish

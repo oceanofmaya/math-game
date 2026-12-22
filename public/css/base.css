@@ -49,12 +49,15 @@
     --max-width-input: 240px;
     --max-width-theme-select: 320px;
     --max-width-fieldset: 400px;
+    --question-panel-height: 132px;
+    --effects-score-min-height: 187px;
+    --effects-hint-panel-height: 148px;
     --scene-height: 33%;
     --question-scene-min-height: 132px;
     --operation-btn-size: 40px;
     --operation-btn-size-md: 32px;
     --operation-btn-size-sm: 28px;
-    --play-action-button-size: 40px;
+    --play-action-button-size: var(--operation-btn-size);
     --play-input-column: minmax(0, 1fr);
     --play-action-column: max-content;
     --keypad-key-height: 28px;

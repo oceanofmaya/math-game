@@ -11,6 +11,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (maxNumberInput) {
     maxNumberInput.value = Constants.DEFAULT_MAX_NUMBER.toString();
   }
+  if (OceanOfMaya.MathGame && OceanOfMaya.MathGame.updateRangeSummary) {
+    OceanOfMaya.MathGame.updateRangeSummary();
+  }
 
   // Initialize sample element count dropdown based on game capacity
   // This will be updated by VisualThemes.Manager.updateSampleElementDropdown()
@@ -134,20 +137,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Theme selectors
+  // Theme selector
   const themeSelect = document.getElementById('visualThemeSelect');
-  const themeSelectSample = document.getElementById('visualThemeSelectSample');
 
   if (themeSelect) {
     themeSelect.addEventListener('change', function () {
-      if (OceanOfMaya.MathGame) {
-        OceanOfMaya.MathGame.changeVisualTheme();
-      }
-    });
-  }
-
-  if (themeSelectSample) {
-    themeSelectSample.addEventListener('change', function () {
       if (OceanOfMaya.MathGame) {
         OceanOfMaya.MathGame.changeVisualTheme();
       }
@@ -198,8 +192,8 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       const activeElement = document.activeElement;
       if (activeElement && (activeElement.id === 'minNumber' || activeElement.id === 'maxNumber')) {
-        if (OceanOfMaya.MathGame) {
-          OceanOfMaya.MathGame.changeNumberRange();
+        if (OceanOfMaya.MathGame && OceanOfMaya.MathGame.changeNumberRange()) {
+          setRangeEditorOpen(false);
         }
         return;
       }
@@ -261,37 +255,53 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  const rangeFieldset = document.getElementById('rangeFieldset');
+  const opSettings = document.getElementById('op-settings');
+
+  const setRangeEditorOpen = function (isOpen) {
+    if (!rangeFieldset || !opSettings) {
+      return;
+    }
+    rangeFieldset.classList.toggle('hidden', !isOpen);
+    opSettings.classList.toggle('active', isOpen);
+    opSettings.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    opSettings.setAttribute(
+      'aria-label',
+      isOpen ? 'Hide min and max number settings' : 'Show min and max number settings'
+    );
+    if (!isOpen && OceanOfMaya.MathGame && OceanOfMaya.MathGame.syncNumberRangeInputs) {
+      OceanOfMaya.MathGame.syncNumberRangeInputs();
+    }
+    if (isOpen && minNumberInput) {
+      minNumberInput.focus();
+    }
+  };
+
   if (changeNumberRange) {
     changeNumberRange.addEventListener('click', function () {
-      if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.changeNumberRange();
+      if (OceanOfMaya.MathGame && OceanOfMaya.MathGame.changeNumberRange()) {
+        setRangeEditorOpen(false);
+      }
     });
     changeNumberRange.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.changeNumberRange();
+        if (OceanOfMaya.MathGame && OceanOfMaya.MathGame.changeNumberRange()) {
+          setRangeEditorOpen(false);
+        }
       }
     });
   }
 
-  // Sync theme selects
-  if (themeSelect && themeSelectSample) {
-    themeSelectSample.addEventListener('change', function () {
-      themeSelect.value = this.value;
-      if (OceanOfMaya.MathGame) {
-        OceanOfMaya.MathGame.changeVisualTheme();
-      }
-    });
-    themeSelect.addEventListener('change', function () {
-      themeSelectSample.value = this.value;
+  if (opSettings && rangeFieldset) {
+    opSettings.addEventListener('click', function () {
+      setRangeEditorOpen(rangeFieldset.classList.contains('hidden'));
     });
   }
 
   // Ensure placeholder is selected on page load (override any browser restore behavior)
   if (themeSelect) {
     themeSelect.value = '';
-  }
-  if (themeSelectSample) {
-    themeSelectSample.value = '';
   }
 
   // Initialize visual theme system
@@ -315,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Display version
   const versionDisplay = document.getElementById('version-display');
   if (versionDisplay && Constants.VERSION) {
-    versionDisplay.textContent = `v${Constants.VERSION}`;
+    versionDisplay.textContent = `Math Game · v${Constants.VERSION}`;
   }
 
   // Help toggle button
@@ -427,8 +437,7 @@ document.addEventListener('DOMContentLoaded', function () {
           OceanOfMaya.VisualThemes.Manager.currentTheme
         ) {
           // Get current theme name from select element
-          const themeSelect =
-            document.getElementById('visualThemeSelect') || document.getElementById('visualThemeSelectSample');
+          const themeSelect = document.getElementById('visualThemeSelect');
           if (themeSelect) {
             OceanOfMaya.Sound.Manager.playThemeMusic(themeSelect.value);
           }
@@ -449,8 +458,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Only plays if a theme has been selected
     const enableMusicAfterInteraction = function () {
       if (OceanOfMaya.VisualThemes && OceanOfMaya.VisualThemes.Manager) {
-        const themeSelect =
-          document.getElementById('visualThemeSelect') || document.getElementById('visualThemeSelectSample');
+        const themeSelect = document.getElementById('visualThemeSelect');
         if (themeSelect && themeSelect.value) {
           // Only play music if a theme is actually selected
           OceanOfMaya.Sound.Manager.playThemeMusic(themeSelect.value);

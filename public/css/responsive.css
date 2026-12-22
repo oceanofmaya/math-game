@@ -5,9 +5,18 @@
         padding: var(--spacing-md) var(--spacing-lg);
     }
 
-    .game-header-fieldset {
+    .flex-direction-column > .effects-score-row {
         max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
-        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .effects-score-row > fieldset {
+        max-width: none;
+    }
+
+    :root {
+        --effects-hint-panel-height: 148px;
+        --operation-btn-size: var(--operation-btn-size-md);
+        --play-action-button-size: var(--operation-btn-size);
     }
     
     /* Ensure fieldsets inside game-mode-fields also respect parent width */
@@ -22,10 +31,15 @@
 
     .game-mode-fields.play-area > fieldset.operation-fieldset,
     .game-mode-fields.play-area > fieldset.question-fieldset,
-    .game-mode-fields.play-area > fieldset.answer-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset,
-    .game-mode-fields.play-area > fieldset.keypad-fieldset {
+    .game-mode-fields.play-area > fieldset.answer-fieldset {
         max-width: none;
+    }
+
+    #visualThemeSelect {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+        margin: 0;
     }
 
     .question-fieldset,
@@ -34,14 +48,14 @@
     }
     
     .mode-toggle-container {
-        flex-wrap: wrap;
-        gap: var(--spacing-md);
+        flex-wrap: nowrap;
+        gap: var(--spacing-sm);
     }
     
     .mode-button {
         padding: var(--spacing-md) var(--spacing-lg);
         font-size: var(--font-size-sm);
-        min-height: 32px;
+        min-height: var(--operation-btn-size);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -54,67 +68,24 @@
         padding: var(--spacing-md) var(--spacing-lg);
     }
     
-    /* Make music button square but match mode button height at 768px */
-    #musicToggleButton.mode-button {
-        width: 32px;
-        min-width: 32px;
-        height: 32px;
-        padding: 0;
-        font-size: var(--font-size-xl);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    /* Keep Mode icon buttons square and the same size as Operation at 768px */
+    #musicToggleButton.mode-button,
+    #helpToggle.mode-button,
+    #timedModeButton.mode-button,
     #musicToggleButton.mode-button.active,
-    #musicToggleButton.mode-button.inactive {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-    }
-    
-    /* Make help button match music button at 768px */
-    #helpToggle.mode-button {
-        width: 32px;
-        min-width: 32px;
-        height: 32px;
-        padding: 0;
-        font-size: var(--font-size-xl);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    #musicToggleButton.mode-button.inactive,
     #helpToggle.mode-button.active,
-    #helpToggle.mode-button.inactive {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-    }
-    
-    /* Make timed mode toggle button match music/help buttons at 768px */
-    #timedModeButton.mode-button {
-        width: 32px;
-        min-width: 32px;
-        height: 32px;
-        padding: 0;
-        font-size: var(--font-size-xl);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    #helpToggle.mode-button.inactive,
     #timedModeButton.mode-button.active,
     #timedModeButton.mode-button.inactive {
-        width: 32px;
-        height: 32px;
+        width: var(--operation-btn-size);
+        min-width: var(--operation-btn-size);
+        max-width: var(--operation-btn-size);
+        height: var(--operation-btn-size);
+        min-height: var(--operation-btn-size);
+        max-height: var(--operation-btn-size);
         padding: 0;
+        font-size: var(--font-size-xl);
     }
     
     
@@ -152,11 +123,19 @@
         max-width: 95%;
     }
 
-    .game-header-fieldset {
-        margin-top: var(--spacing-xl);
-        margin-bottom: var(--spacing-xs);
-        padding: var(--spacing-sm) var(--spacing-md);
+    :root {
+        --effects-score-min-height: 164px;
+        --effects-hint-panel-height: 136px;
+    }
+
+    .flex-direction-column > .effects-score-row {
         max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
+        margin-bottom: var(--spacing-xs);
+        gap: var(--spacing-xs);
+    }
+
+    .effects-score-row > fieldset {
+        max-width: none;
     }
     
     /* Ensure fieldsets inside game-mode-fields also respect parent width */
@@ -172,9 +151,8 @@
 
     .game-mode-fields.play-area > fieldset.operation-fieldset,
     .game-mode-fields.play-area > fieldset.question-fieldset,
-    .game-mode-fields.play-area > fieldset.answer-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset,
-    .game-mode-fields.play-area > fieldset.keypad-fieldset {
+    .game-mode-fields.play-area > fieldset.answer-fieldset {
         max-width: none;
         padding: var(--spacing-sm) var(--spacing-lg);
     }
@@ -231,10 +209,15 @@
         font-size: var(--font-size-sm);
         margin: var(--spacing-xs);
     }
-    
+
     .hint-content {
         font-size: var(--font-size-xs);
         padding: var(--spacing-xs);
+    }
+
+    .score-fieldset .count-container {
+        padding-top: var(--spacing-xs);
+        padding-bottom: var(--spacing-xs);
     }
     
     .hint-message {
@@ -247,15 +230,19 @@
         margin-top: var(--spacing-xs);
     }
     
+    #visualHint .hint-content {
+        padding-bottom: calc(2px + var(--spacing-sm) + var(--spacing-xs));
+    }
+
     .hint-progress-container {
-        margin-top: var(--spacing-sm);
+        bottom: var(--spacing-sm);
         height: 2px;
     }
     
     #answerMessage {
         font-size: var(--font-size-xs);
         min-height: calc(1em * var(--line-height-base) + var(--spacing-lg) * 2);
-        margin-top: var(--spacing-xl);
+        margin-top: var(--spacing-md);
     }
     
     .operation-selector {
@@ -264,11 +251,12 @@
     }
 
     .operation-selector .separator {
-        width: var(--operation-btn-size-md);
+        width: var(--spacing-xs);
+        height: var(--operation-btn-size-md);
     }
     
     :root {
-        --play-action-button-size: var(--operation-btn-size-md);
+        --play-action-button-size: var(--operation-btn-size);
     }
 
     .operation-btn {
@@ -309,55 +297,24 @@
         padding: var(--spacing-sm) var(--spacing-md);
     }
     
-    /* Make music button match operation buttons size at 480px */
-    #musicToggleButton.mode-button {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        font-size: var(--font-size-lg);
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    /* Keep Mode icon buttons square and the same size as Operation at 480px */
+    #musicToggleButton.mode-button,
+    #helpToggle.mode-button,
+    #timedModeButton.mode-button,
     #musicToggleButton.mode-button.active,
-    #musicToggleButton.mode-button.inactive {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-    }
-    
-    /* Make help button match music button at 480px */
-    #helpToggle.mode-button {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        font-size: var(--font-size-lg);
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    #musicToggleButton.mode-button.inactive,
     #helpToggle.mode-button.active,
-    #helpToggle.mode-button.inactive {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-    }
-    
-    /* Make timed mode toggle button match music/help buttons at 480px */
-    #timedModeButton.mode-button {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        font-size: var(--font-size-lg);
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    #helpToggle.mode-button.inactive,
     #timedModeButton.mode-button.active,
     #timedModeButton.mode-button.inactive {
-        width: 32px;
-        height: 32px;
+        width: var(--operation-btn-size);
+        min-width: var(--operation-btn-size);
+        max-width: var(--operation-btn-size);
+        height: var(--operation-btn-size);
+        min-height: var(--operation-btn-size);
+        max-height: var(--operation-btn-size);
         padding: 0;
+        font-size: var(--font-size-lg);
     }
     
     
@@ -419,18 +376,25 @@
         margin: var(--spacing-xs) auto;
     }
 
-    .game-header-fieldset {
-        padding: var(--spacing-xs) var(--spacing-sm);
-        margin-top: var(--spacing-lg);
-        margin-bottom: var(--spacing-xs);
+    :root {
+        --effects-score-min-height: 145px;
+        --effects-hint-panel-height: 124px;
+    }
+
+    .flex-direction-column > .effects-score-row {
         max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
+        margin-bottom: var(--spacing-xs);
+        gap: var(--spacing-xs);
+    }
+
+    .effects-score-row > fieldset {
+        max-width: none;
     }
 
     .game-mode-fields.play-area > fieldset.operation-fieldset,
     .game-mode-fields.play-area > fieldset.question-fieldset,
-    .game-mode-fields.play-area > fieldset.answer-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset,
-    .game-mode-fields.play-area > fieldset.keypad-fieldset {
+    .game-mode-fields.play-area > fieldset.answer-fieldset {
         margin: 0;
         max-width: none;
         padding: var(--spacing-xs) var(--spacing-lg);
@@ -480,11 +444,13 @@
     }
     
     .operation-selector .separator {
-        width: var(--operation-btn-size-sm);
+        width: var(--spacing-xs);
+        height: var(--operation-btn-size-sm);
     }
 
     :root {
-        --play-action-button-size: var(--operation-btn-size-sm);
+        --operation-btn-size: var(--operation-btn-size-sm);
+        --play-action-button-size: var(--operation-btn-size);
     }
 
     .operation-btn {
@@ -512,58 +478,24 @@
     }
     
     
-    /* Make music button match operation buttons size at 360px */
-    #musicToggleButton.mode-button {
-        width: 28px;
-        height: 28px;
-        padding: 0;
-        font-size: var(--font-size-sm);
-        min-width: 28px;
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    /* Keep Mode icon buttons square and the same size as Operation at 360px */
+    #musicToggleButton.mode-button,
+    #helpToggle.mode-button,
+    #timedModeButton.mode-button,
     #musicToggleButton.mode-button.active,
-    #musicToggleButton.mode-button.inactive {
-        width: 28px;
-        height: 28px;
-        padding: 0;
-    }
-    
-    /* Make help button match music button at 360px */
-    #helpToggle.mode-button {
-        width: 28px;
-        height: 28px;
-        padding: 0;
-        font-size: var(--font-size-sm);
-        min-width: 28px;
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    #musicToggleButton.mode-button.inactive,
     #helpToggle.mode-button.active,
-    #helpToggle.mode-button.inactive {
-        width: 28px;
-        height: 28px;
-        padding: 0;
-    }
-    
-    /* Make timed mode toggle button match music/help buttons at 360px */
-    #timedModeButton.mode-button {
-        width: 28px;
-        height: 28px;
-        padding: 0;
-        font-size: var(--font-size-sm);
-        min-width: 28px;
-        border: 2px solid transparent;
-        box-sizing: border-box;
-    }
-    
+    #helpToggle.mode-button.inactive,
     #timedModeButton.mode-button.active,
     #timedModeButton.mode-button.inactive {
-        width: 28px;
-        height: 28px;
+        width: var(--operation-btn-size);
+        min-width: var(--operation-btn-size);
+        max-width: var(--operation-btn-size);
+        height: var(--operation-btn-size);
+        min-height: var(--operation-btn-size);
+        max-height: var(--operation-btn-size);
         padding: 0;
+        font-size: var(--font-size-sm);
     }
     
 }

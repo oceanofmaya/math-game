@@ -256,6 +256,7 @@
                 
                 number1Element.innerHTML = number1;
                 number2Element.innerHTML = number2;
+                global.OceanOfMaya.MathGame.updateRangeSummary();
                 
                 // Focus the answer input for new problem
                 focusAnswerInput();
@@ -265,7 +266,7 @@
                 const doneButton = document.querySelector('input[type="submit"]');
                 const answerInput = document.getElementById("answer");
                 const tolerance = Constants.ANSWER_TOLERANCE || 0.0001;
-                const correctDelay = Constants.CORRECT_ANSWER_DELAY || 1000;
+                const correctDelay = Constants.CORRECT_ANSWER_DELAY || 2000;
 
                 if (!playControlsEnabled || !hasSelectedTheme()) {
                     updatePlayControlsEnabled();
@@ -366,13 +367,14 @@
                         rangeMessage.classList.add("fail");
                         rangeMessage.textContent = "Min must be less than max.";
                     }
-                    return;
+                    return false;
                 }
 
                 minNumber = nextMin;
                 maxNumber = nextMax;
                 minNumberInput.value = minNumber.toString();
                 maxNumberInput.value = maxNumber.toString();
+                global.OceanOfMaya.MathGame.updateRangeSummary();
 
                 if (rangeMessage) {
                     rangeMessage.classList.remove("fail");
@@ -387,6 +389,36 @@
                     global.OceanOfMaya.VisualThemes.Manager.handleFactorChange();
                 }
                 global.OceanOfMaya.MathGame.generateNewNumbers();
+                return true;
+            },
+
+            updateRangeSummary: function () {
+                const minNumberDisplay = document.getElementById("minNumberDisplay");
+                const maxNumberDisplay = document.getElementById("maxNumberDisplay");
+                if (minNumberDisplay) {
+                    minNumberDisplay.textContent = minNumber.toString();
+                }
+                if (maxNumberDisplay) {
+                    maxNumberDisplay.textContent = maxNumber.toString();
+                }
+            },
+
+            syncNumberRangeInputs: function () {
+                const minNumberInput = document.getElementById("minNumber");
+                const maxNumberInput = document.getElementById("maxNumber");
+                const rangeMessage = document.getElementById("rangeMessage");
+                if (minNumberInput) {
+                    minNumberInput.value = minNumber.toString();
+                }
+                if (maxNumberInput) {
+                    maxNumberInput.value = maxNumber.toString();
+                }
+                if (rangeMessage) {
+                    rangeMessage.classList.remove("fail");
+                    rangeMessage.classList.remove("success");
+                    rangeMessage.textContent = "";
+                }
+                global.OceanOfMaya.MathGame.updateRangeSummary();
             },
 
             refreshCount: function () {
@@ -557,9 +589,7 @@
                             return;
                         }
                         
-                        // Fixed time limit of 5 minutes
-                        const timeLimitMinutes = 5;
-                        timeRemaining = timeLimitMinutes * 60;
+                        timeRemaining = (Constants.TIMED_MODE_MINUTES || 5) * 60;
                         
                         // Reset timed session stats
                         timedSessionCorrect = 0;

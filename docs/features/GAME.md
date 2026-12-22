@@ -51,9 +51,9 @@ Question history is automatically reset when:
 ## Answer Validation
 
 - **Theme Required**: Answer, Skip, and the Keypad stay disabled until a visual theme is selected
-- **Keypad Input**: The Keypad panel provides number keys and backspace for entering answers, especially on mobile
+- **Keypad Input**: The keypad in the Answer fieldset provides number keys and backspace for entering answers, especially on mobile
 - **Floating-Point Tolerance**: Uses `ANSWER_TOLERANCE` (0.0001) to handle floating-point precision issues, especially important for division operations
-- **Real-time Feedback**: The reserved answer line shows “Enter an answer” while the box is empty, and “Press ✓ to submit” after digits are typed. Correct shows “Correct”. A wrong answer shows “Not quite. Try again, or skip.” An empty submit does not count as wrong. Feedback stays in that reserved space so the layout stays still
+- **Real-time Feedback**: The reserved answer line shows “Enter an answer” while the box is empty, and “Press ✓ to submit” after digits are typed. Correct shows “Correct” for 2 seconds. A wrong answer shows “Not quite. Try again, or skip.” An empty submit does not count as wrong. Feedback stays in that reserved space so the layout stays still
 - **Skip Functionality**: Allows users to skip questions they don't know. Skip and wrong answers each remove one visual element. After 5 combined wrong or skipped answers, all visual elements disappear. A correct answer resets that combined count. The scoreboard keeps the session totals
 
 ## Score Tracking
@@ -62,10 +62,12 @@ Question history is automatically reset when:
 - **Wrong Answers**: Counted independently
 - **Skipped Questions**: Tracked separately
 - **Visual Feedback**: Counts are displayed prominently and trigger visual theme effects
+- **Timed Mode**: The ⏱ button sits in the Mode fieldset. It starts a 5-minute session and shows Time in Score while the timer runs
 
 ## Configuration
 
-- **Number Range**: Configurable via the "Min / Max Number" inputs. Min must be less than max.
-- **Operation Selection**: Switch between addition, subtraction, multiplication, and division
-- **Visual Themes**: Choose a visual theme before playing (Jellyfish, Firefly, Pearl, Mushroom, Maple). Each theme shows a scene along the bottom of the Question fieldset
-- **Sample Mode**: Test visual themes without playing the game; switching modes keeps the current score and pauses/resumes an active timed session. Sample Mode includes a Question fieldset to preview the theme scene
+- **Number Range**: The Question fieldset shows the active Min and Max at the top right. The settings icon on the Operation row opens Min / Max Number. Min must be less than max.
+- **Operation Selection**: Switch between addition, subtraction, multiplication, and division from the Operation row under Theme. The settings icon on that row opens Min / Max Number under Operation
+- **Visual Themes**: Choose a visual theme from the Theme fieldset under Mode before playing (Jellyfish, Firefly, Pearl, Mushroom, Maple). Each theme shows a scene along the bottom of the Question fieldset
+- **Layout**: Mode holds Game, Sample, music, help, and the timer. Theme and Operation sit under it, then Effects and Score side by side, then Question and Answer with the keypad. The footer shows Math Game with the version
+- **Sample Mode**: Test visual themes without playing the game; switching modes keeps the current score and pauses/resumes an active timed session. The Theme fieldset stays under Mode. Operation, Effects, and Score are hidden in Sample. Sample Mode includes a Question fieldset to preview the theme scene

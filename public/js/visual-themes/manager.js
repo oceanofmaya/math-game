@@ -313,7 +313,8 @@
             if (!hintContent) {
                 hintContent = document.createElement('div');
                 hintContent.className = 'hint-content';
-                hintElement.appendChild(hintContent);
+                const hintPanel = hintElement.querySelector('.hint-panel') || hintElement;
+                hintPanel.appendChild(hintContent);
             }
 
             // Clear existing content
@@ -448,7 +449,7 @@
                     sampleFields.classList.remove('hidden');
                     sampleFields.classList.add('visible');
                 }
-                // Keep the current score visible while sample mode is active
+                // Keep the current score while sample mode is active
                 if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.refreshCount) {
                     global.OceanOfMaya.MathGame.refreshCount();
                 }
@@ -619,7 +620,7 @@
             if (!this.currentTheme) return false;
             
             // Check if any theme elements exist in the DOM
-            const themeSelect = document.getElementById('visualThemeSelect') || document.getElementById('visualThemeSelectSample');
+            const themeSelect = document.getElementById('visualThemeSelect');
             if (!themeSelect) return false;
             
             const themeName = themeSelect.value;
