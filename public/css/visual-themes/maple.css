@@ -144,20 +144,55 @@
 }
 
 .maple-leaf .leaf-path {
-    fill-opacity: 1;
+    stroke: rgba(58, 24, 10, 0.6);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.maple-leaf .leaf-veins {
+    fill: none;
+    stroke: rgba(58, 24, 10, 0.45);
+    stroke-width: 1;
     stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
 }
 
-.maple-leaf .leaf-texture {
-    pointer-events: none;
-    /* Overlay blend mode creates natural surface texture variation */
-    mix-blend-mode: overlay;
+/* Maple scene: a bed of fallen leaves. Gusts, the leaves they carry off, and the leaves that
+   drift down are animated by the scene script, so no two gusts are alike. */
+.maple-scene {
+    background: linear-gradient(to top, rgba(66, 38, 16, 0.68), rgba(96, 58, 24, 0.18) 64%, transparent);
 }
 
-.maple-leaf .leaf-veins line {
-    stroke: rgba(100,50,20,0.35);
+.maple-scene-soil {
+    fill: #3a2412;
+}
+
+.maple-scene-blade {
+    stroke: rgba(58, 24, 10, 0.6);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.maple-scene-vein {
+    fill: none;
+    stroke: rgba(58, 24, 10, 0.45);
+    stroke-width: 0.5;
     stroke-linecap: round;
-    opacity: 0.5;
+    vector-effect: non-scaling-stroke;
 }
 
+.maple-scene-colour-1 .maple-scene-blade { fill: #c4412b; }
+.maple-scene-colour-2 .maple-scene-blade { fill: #df7a26; }
+.maple-scene-colour-3 .maple-scene-blade { fill: #e6b03c; }
+.maple-scene-colour-4 .maple-scene-blade { fill: #a3562b; }
+.maple-scene-colour-5 .maple-scene-blade { fill: #8c3020; }
 
+.maple-scene-row-back {
+    opacity: 0.6;
+}
+
+.maple-scene-row-mid {
+    opacity: 0.82;
+}

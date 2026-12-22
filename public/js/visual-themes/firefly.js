@@ -114,6 +114,110 @@
 
             return shapeSet;
         };
+
+        // Scene: a layered dusk meadow with wind moving through the grass
+        this.startScene = function(container) {
+            const self = this;
+            const Constants = global.OceanOfMaya.Constants || {};
+            const clumpSpacing = Constants.SCENE_MEADOW_CLUMP_SPACING || 7;
+            const reedSpacing = Constants.SCENE_MEADOW_REED_SPACING || 58;
+
+            this.mountScene(container, 'firefly', function(svg, width, height) {
+                const el = self.sceneEl;
+                const rand = self.sceneRand;
+                const scale = self.sceneScale(height);
+                const uid = Math.random().toString(36).slice(2);
+                const defs = el('defs', {}, svg);
+                const ground = height + 1;
+
+                // Everything the wind can bend: { node, x, flex }
+                const movers = [];
+
+                // Each clump idles at its own pace; gusts lean the wrapper around it
+                const rooted = function(x, className, flex) {
+                    const host = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + ground + ')' }, svg);
+                    const gust = el('g', { 'class': 'theme-scene-pivot' }, host);
+                    const idle = el('g', { 'class': className }, gust);
+                    idle.style.animationDuration = rand(3.2, 5.8).toFixed(2) + 's';
+                    idle.style.animationDelay = (-rand(0, 6)).toFixed(2) + 's';
+                    movers.push({ node: gust, x: x, flex: flex });
+                    return idle;
+                };
+
+                // A tapered blade rooted at (x, 0) that curves toward its tip
+                const bladePath = function(x, length, bladeWidth, lean) {
+                    const half = bladeWidth / 2;
+                    return [
+                        'M', (x - half).toFixed(1), 0,
+                        'Q', (x - half + lean * 0.2).toFixed(1), (-length * 0.55).toFixed(1),
+                        (x + lean).toFixed(1), (-length).toFixed(1),
+                        'Q', (x + half + lean * 0.45).toFixed(1), (-length * 0.5).toFixed(1),
+                        (x + half).toFixed(1), 0, 'Z'
+                    ].join(' ');
+                };
+
+                const drawReeds = function() {
+                    for (let x = rand(0.2, 0.8) * reedSpacing; x < width; x += reedSpacing * rand(0.6, 1.4)) {
+                        const length = height * rand(0.68, 0.92);
+                        const lean = rand(3, 9) * scale;
+                        const reed = rooted(x, 'firefly-scene-reed', 0.7);
+                        el('path', {
+                            'class': 'firefly-scene-reed-stem',
+                            d: 'M 0 0 Q ' + (lean * 0.2).toFixed(1) + ' ' + (-length * 0.6).toFixed(1) + ', ' + lean.toFixed(1) + ' ' + (-length).toFixed(1)
+                        }, reed);
+                        el('ellipse', {
+                            'class': 'firefly-scene-reed-head',
+                            cx: lean.toFixed(1),
+                            cy: (-length + 2 * scale).toFixed(1),
+                            rx: (1.5 * scale).toFixed(1),
+                            ry: (5 * scale).toFixed(1),
+                            transform: 'rotate(14 ' + lean.toFixed(1) + ' ' + (-length).toFixed(1) + ')'
+                        }, reed);
+                    }
+                };
+
+                const layers = [
+                    { name: 'back', reach: 0.78, spacing: clumpSpacing * 1.1, blades: 3, bladeWidth: 2.4, flex: 0.8 },
+                    { name: 'mid', reach: 0.6, spacing: clumpSpacing, blades: 4, bladeWidth: 2.6, flex: 1 },
+                    { name: 'front', reach: 0.42, spacing: clumpSpacing * 0.9, blades: 4, bladeWidth: 2.8, flex: 1.15 }
+                ];
+
+                layers.forEach(function(layer, index) {
+                    const gradientId = 'fireflyMeadow-' + layer.name + '-' + uid;
+                    const gradient = el('linearGradient', { id: gradientId, x1: 0, y1: 1, x2: 0, y2: 0 }, defs);
+                    el('stop', { offset: '0%', 'class': 'firefly-scene-' + layer.name + '-root' }, gradient);
+                    el('stop', { offset: '100%', 'class': 'firefly-scene-' + layer.name + '-tip' }, gradient);
+
+                    if (index === 1) {
+                        drawReeds();
+                    }
+
+                    for (let x = rand(0, layer.spacing); x < width + layer.spacing; x += layer.spacing * rand(0.7, 1.3)) {
+                        const clump = rooted(x, 'firefly-scene-clump firefly-scene-clump-' + layer.name, layer.flex);
+                        for (let i = 0; i < layer.blades; i++) {
+                            const offset = (i - (layer.blades - 1) / 2) * (layer.spacing / layer.blades) + rand(-1, 1);
+                            el('path', {
+                                d: bladePath(
+                                    offset,
+                                    height * layer.reach * rand(0.55, 1),
+                                    layer.bladeWidth * scale * rand(0.8, 1.15),
+                                    rand(-5, 5) * scale
+                                ),
+                                fill: 'url(#' + gradientId + ')'
+                            }, clump);
+                        }
+                    }
+                });
+
+                // Gusts cross the meadow at random, each with its own strength, speed, and reach
+                self.sceneSweepLoop(movers, width, {
+                    strengthMin: 5, strengthMax: 15,
+                    speedMin: 0.22, speedMax: 0.6,
+                    durationMin: 1300, durationMax: 2600,
+                    skew: 1.1, reverseChance: 0.15
+                });
+            });
+        };
     };
     
     Firefly.prototype = Object.create(global.OceanOfMaya.VisualThemes.BaseTheme.prototype);

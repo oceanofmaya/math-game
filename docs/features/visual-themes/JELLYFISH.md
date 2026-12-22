@@ -1,8 +1,18 @@
 # Jellyfish Visual Theme
 
-The "jellyfish" theme is an elegant, ocean-inspired visual effect system that adds floating jellyfish (bell-shaped bodies with flowing tentacles) to the math game.
+The "jellyfish" theme is an elegant, ocean-inspired visual effect system that adds floating jellyfish (bell-shaped bodies with flowing tentacles) to the math game. A deep water scene with swaying kelp sits along the bottom of the Question fieldset.
 
 ## Visual Design
+
+### Scene
+
+- An underwater view fills the bottom third of the Question fieldset: blue water that darkens with depth, light rays falling from the surface, and a sea floor with rocks and shimmering light ripples
+- Clumps of ribbon kelp rise from the sea floor in two layers, with the far layer hazed by the water. Each ribbon bends from the base up, so the sway travels along it
+- Bubbles rise from a different spot each time, and plankton specks drift and glimmer
+- Small schools of fish swim past at random intervals, in either direction
+- Currents pass through at random intervals, each with its own strength, speed, and direction, and lean the kelp as they cross
+- The motion is meant to feel serene and slow
+- The scene appears when the Jellyfish theme is selected and stays independent of jellyfish Birth, End, and Reset
 
 ### Elements
 

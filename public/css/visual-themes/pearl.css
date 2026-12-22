@@ -162,3 +162,97 @@
     background: radial-gradient(ellipse, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 50%, transparent 100%);
 }
 
+/* Pearl scene: a seabed with an oyster that opens on a pearl at random, and rising bubbles.
+   The oyster, its glint, and the bubbles it lets out are animated by the scene script. */
+.pearl-scene {
+    background: linear-gradient(to top, rgba(10, 56, 92, 0.66), rgba(18, 84, 122, 0.24) 65%, transparent);
+}
+
+.pearl-scene-sand-top { stop-color: #d8c08e; }
+.pearl-scene-sand-deep { stop-color: #9c7f50; }
+.pearl-scene-shell-light { stop-color: #f1e4d2; }
+.pearl-scene-shell-shade { stop-color: #b39a86; }
+.pearl-scene-pearl-light { stop-color: #ffffff; }
+.pearl-scene-pearl-mid { stop-color: #e6eaf6; }
+.pearl-scene-pearl-shade { stop-color: #a9b4d2; }
+
+.pearl-scene-ripple {
+    fill: none;
+    stroke: rgba(255, 244, 214, 0.38);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+}
+
+.pearl-scene-pebble {
+    fill: #8d8478;
+}
+
+.pearl-scene-weed {
+    fill: none;
+    stroke: #4f9a78;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    transform-origin: 0 0;
+    animation: pearl-scene-weed-sway 5s ease-in-out infinite;
+}
+
+.pearl-scene-nacre {
+    fill: #f6dfe4;
+}
+
+.pearl-scene-mound {
+    fill: #c9b07e;
+}
+
+.pearl-scene-ridge {
+    fill: none;
+    stroke: rgba(120, 96, 80, 0.5);
+    stroke-width: 0.6;
+    stroke-linecap: round;
+}
+
+.pearl-scene-glint {
+    fill: #ffffff;
+    opacity: 0;
+}
+
+.pearl-scene-bubble {
+    fill: rgba(206, 236, 255, 0.16);
+    stroke: rgba(226, 246, 255, 0.8);
+    stroke-width: 0.6;
+    opacity: 0;
+    transform-origin: 0 0;
+}
+
+.pearl-scene-bubble-drift {
+    animation: pearl-scene-bubble-rise 7s ease-in infinite;
+}
+
+@keyframes pearl-scene-weed-sway {
+    0%, 100% {
+        transform: rotate(-6deg);
+    }
+    50% {
+        transform: rotate(7deg);
+    }
+}
+
+@keyframes pearl-scene-bubble-rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+    12% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate(var(--bubble-sway, 3px), calc(var(--scene-rise) * 0.5)) scale(0.9);
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(0, var(--scene-rise)) scale(1.1);
+    }
+}

@@ -16,6 +16,10 @@
         const Constants = global.OceanOfMaya.Constants || {};
         const self = this;
         this.shapeSets = [];
+        this.sceneContainer = null;
+        this.sceneAnimationFrameId = null;
+        this.sceneTimeoutIds = [];
+        this.sceneResizeObserver = null;
         let animationFrameId = null;
         const DEFAULT_THRESHOLD_X = Constants.DEFAULT_THRESHOLD_X || 5;
         const BASE_BOUNDARY_PADDING = Constants.VISUAL_ELEMENT_BOUNDARY_PADDING || 20;
@@ -448,20 +452,14 @@
             { name: 'lightPink', colors: ['#FCBAD3', '#FFC6FF'] }
         ];
 
-        // Natural autumn color palette for maple leaves
+        // Autumn colour palette for maple leaves: the same five colours as the leaves in the Maple scene,
+        // each blended towards a deeper shade at the leaf edge
         const mapleColorPalette = [
-            { name: 'deepRed', colors: ['#DC143C', '#B22222'] },
-            { name: 'crimson', colors: ['#CD5C5C', '#DC143C'] },
-            { name: 'brightRed', colors: ['#DC143C', '#FF6347'] },
-            { name: 'orange', colors: ['#FF8C00', '#FF7F50'] },
-            { name: 'burntOrange', colors: ['#FF7F50', '#FF6347'] },
-            { name: 'golden', colors: ['#FFD700', '#FFA500'] },
-            { name: 'amber', colors: ['#FFA500', '#FF8C00'] },
-            { name: 'yellow', colors: ['#FFD700', '#FFA500'] },
-            { name: 'brown', colors: ['#8B4513', '#A0522D'] },
-            { name: 'sienna', colors: ['#A0522D', '#CD853F'] },
-            { name: 'rust', colors: ['#B22222', '#8B4513'] },
-            { name: 'copper', colors: ['#CD5C5C', '#A0522D'] }
+            { name: 'red', colors: ['#c4412b', '#a53221'] },
+            { name: 'orange', colors: ['#df7a26', '#c4601c'] },
+            { name: 'gold', colors: ['#e6b03c', '#cf9028'] },
+            { name: 'brown', colors: ['#a3562b', '#86421f'] },
+            { name: 'russet', colors: ['#8c3020', '#702416'] }
         ];
 
         // Get random color from palette (optionally filtered by theme type)
@@ -615,9 +613,9 @@
                 const rgb1 = hexToRgb(leafColor);
                 const rgb2 = hexToRgb(leafColor2);
                 
-                // Lighten base colors by 20% for softer appearance
-                const lightRgb1 = lightenRgb(rgb1, 0.2);
-                const lightRgb2 = lightenRgb(rgb2, 0.2);
+                // Keep the palette colours as they are, so the leaves match the Maple scene
+                const lightRgb1 = lightenRgb(rgb1, 0);
+                const lightRgb2 = lightenRgb(rgb2, 0);
                 const lightLeafColor = `rgb(${lightRgb1.r}, ${lightRgb1.g}, ${lightRgb1.b})`;
                 const lightLeafColor2 = `rgb(${lightRgb2.r}, ${lightRgb2.g}, ${lightRgb2.b})`;
                 
@@ -1214,6 +1212,181 @@
                 }
             });
         });
+
+        this.prefersReducedMotion = function() {
+            return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        };
+
+        this.trackSceneTimeout = function(timeoutId) {
+            this.sceneTimeoutIds.push(timeoutId);
+            return timeoutId;
+        };
+
+        this.clearSceneTimers = function() {
+            if (this.sceneAnimationFrameId) {
+                cancelAnimationFrame(this.sceneAnimationFrameId);
+                this.sceneAnimationFrameId = null;
+            }
+            this.sceneTimeoutIds.forEach(function(timeoutId) {
+                clearTimeout(timeoutId);
+            });
+            this.sceneTimeoutIds = [];
+            if (this.sceneResizeObserver) {
+                this.sceneResizeObserver.disconnect();
+                this.sceneResizeObserver = null;
+            }
+        };
+
+        // Create an SVG element for a scene, set its attributes, and append it to a parent
+        this.sceneEl = function(tag, attrs, parent) {
+            const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+            Object.keys(attrs || {}).forEach(function(name) {
+                node.setAttribute(name, String(attrs[name]));
+            });
+            if (parent) {
+                parent.appendChild(node);
+            }
+            return node;
+        };
+
+        this.sceneRand = function(min, max) {
+            return min + Math.random() * (max - min);
+        };
+
+        // Run a scene step once after a delay. Cleared when the scene stops or is redrawn.
+        this.sceneAfter = function(delayMs, step) {
+            if (this.prefersReducedMotion()) {
+                return;
+            }
+            const timeoutId = setTimeout(function() {
+                self.sceneTimeoutIds = self.sceneTimeoutIds.filter(function(id) {
+                    return id !== timeoutId;
+                });
+                step();
+            }, delayMs);
+            this.sceneTimeoutIds.push(timeoutId);
+        };
+
+        // A random pause between scene events, so events never fall into a rhythm
+        this.scenePause = function() {
+            return self.sceneRand(
+                Constants.SCENE_EVENT_PAUSE_MIN_MS || 1500,
+                Constants.SCENE_EVENT_PAUSE_MAX_MS || 7000
+            );
+        };
+
+        // Play a one-off animation on a scene element
+        this.sceneAnimate = function(node, keyframes, options) {
+            if (!node || !node.animate || this.prefersReducedMotion()) {
+                return null;
+            }
+            return node.animate(keyframes, options);
+        };
+
+        // Keep sending waves of wind or current across the scene at random intervals.
+        // Each wave has its own strength, speed, direction, and reach, and every mover
+        // ({ node, x, flex }) leans as the wave passes it and then settles.
+        this.sceneSweepLoop = function(movers, width, options) {
+            const sweep = function() {
+                const strength = self.sceneRand(options.strengthMin, options.strengthMax);
+                const speed = self.sceneRand(options.speedMin, options.speedMax);
+                const duration = self.sceneRand(options.durationMin, options.durationMax);
+                const direction = (Math.random() < (options.reverseChance || 0)) ? -1 : 1;
+                const from = self.sceneRand(-0.3, 0.45) * width;
+                const to = from + self.sceneRand(0.45, 1.3) * width;
+                const edge = width * 0.12;
+                movers.forEach(function(mover) {
+                    const reach = Math.min(1, (mover.x - from) / edge, (to - mover.x) / edge);
+                    if (reach <= 0) {
+                        return;
+                    }
+                    const angle = direction * strength * reach * mover.flex * self.sceneRand(0.7, 1.15);
+                    const skew = -angle * (options.skew || 0);
+                    const pose = function(amount) {
+                        return 'rotate(' + (angle * amount).toFixed(2) + 'deg) skewX(' + (skew * amount).toFixed(2) + 'deg)';
+                    };
+                    self.sceneAnimate(mover.node, [
+                        { transform: pose(0) },
+                        { transform: pose(1), offset: 0.32 },
+                        { transform: pose(0.5), offset: 0.55 },
+                        { transform: pose(0.78), offset: 0.72 },
+                        { transform: pose(0) }
+                    ], {
+                        duration: duration * self.sceneRand(0.9, 1.15),
+                        delay: (direction > 0 ? mover.x : width - mover.x) / speed,
+                        easing: 'ease-in-out'
+                    });
+                });
+                self.sceneAfter(width / speed + duration * 1.15 + self.scenePause(), sweep);
+            };
+            this.sceneAfter(this.scenePause() * 0.4, sweep);
+        };
+
+        // Scenes are drawn for a reference height and scaled to the host height
+        this.sceneScale = function(height) {
+            const reference = Constants.SCENE_SIZE_REFERENCE || 80;
+            const minScale = Constants.SCENE_SCALE_MIN || 0.6;
+            const maxScale = Constants.SCENE_SCALE_MAX || 1.25;
+            return Math.max(minScale, Math.min(maxScale, height / reference));
+        };
+
+        // Mount a scene drawn in the host's own pixel size, and redraw it when the host resizes.
+        // draw(svg, width, height) builds the scene; motion comes from the theme's CSS.
+        this.mountScene = function(container, name, draw) {
+            this.stopScene();
+            this.sceneContainer = container || null;
+            if (!this.sceneContainer) {
+                return;
+            }
+            container.setAttribute('data-scene', name);
+
+            let lastWidth = 0;
+            let lastHeight = 0;
+            const render = function() {
+                if (self.sceneContainer !== container) {
+                    return;
+                }
+                const width = Math.round(container.clientWidth);
+                const height = Math.round(container.clientHeight);
+                if (!width || !height || (width === lastWidth && height === lastHeight)) {
+                    return;
+                }
+                lastWidth = width;
+                lastHeight = height;
+                self.sceneTimeoutIds.forEach(function(timeoutId) {
+                    clearTimeout(timeoutId);
+                });
+                self.sceneTimeoutIds = [];
+                container.innerHTML = '';
+                const svg = self.sceneEl('svg', {
+                    'class': 'theme-scene-svg ' + name + '-scene',
+                    viewBox: '0 0 ' + width + ' ' + height,
+                    'aria-hidden': 'true'
+                }, container);
+                svg.style.setProperty('--scene-rise', (-height) + 'px');
+                draw(svg, width, height);
+            };
+
+            render();
+            if (global.ResizeObserver) {
+                this.sceneResizeObserver = new global.ResizeObserver(render);
+                this.sceneResizeObserver.observe(container);
+            }
+        };
+
+        this.startScene = function(container) {
+            this.stopScene();
+            this.sceneContainer = container || null;
+        };
+
+        this.stopScene = function() {
+            this.clearSceneTimers();
+            if (this.sceneContainer) {
+                this.sceneContainer.innerHTML = '';
+                this.sceneContainer.removeAttribute('data-scene');
+            }
+            this.sceneContainer = null;
+        };
     };
 
     // Export

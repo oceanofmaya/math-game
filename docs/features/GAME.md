@@ -65,7 +65,7 @@ Question history is automatically reset when:
 
 ## Configuration
 
-- **Number Range**: Configurable via the "Max / Min Number" inputs. Min must be less than max.
+- **Number Range**: Configurable via the "Min / Max Number" inputs. Min must be less than max.
 - **Operation Selection**: Switch between addition, subtraction, multiplication, and division
-- **Visual Themes**: Choose a visual theme before playing (Jellyfish, Firefly, Pearl, Mushroom, Maple)
-- **Sample Mode**: Test visual themes without playing the game; switching modes keeps the current score and pauses/resumes an active timed session
+- **Visual Themes**: Choose a visual theme before playing (Jellyfish, Firefly, Pearl, Mushroom, Maple). Each theme shows a scene along the bottom of the Question fieldset
+- **Sample Mode**: Test visual themes without playing the game; switching modes keeps the current score and pauses/resumes an active timed session. Sample Mode includes a Question fieldset to preview the theme scene

@@ -264,6 +264,220 @@
                 }
             }
         };
+
+        // Scene: underwater, with ribbons of kelp flowing in the current, bubbles, plankton,
+        // light rippling on the sea floor, and now and then a few fish passing
+        this.startScene = function(container) {
+            const self = this;
+            const Constants = global.OceanOfMaya.Constants || {};
+            const kelpSpacing = Constants.SCENE_KELP_SPACING || 30;
+            const segments = Constants.SCENE_KELP_SEGMENTS || 6;
+            const segmentLag = Constants.SCENE_KELP_SEGMENT_LAG_S || 0.5;
+            const planktonSpacing = Constants.SCENE_PLANKTON_SPACING || 12;
+            const bubbleSpacing = Constants.SCENE_KELP_BUBBLE_SPACING || 60;
+
+            this.mountScene(container, 'jellyfish', function(svg, width, height) {
+                const el = self.sceneEl;
+                const rand = self.sceneRand;
+                const scale = self.sceneScale(height);
+                const uid = Math.random().toString(36).slice(2);
+                const defs = el('defs', {}, svg);
+
+                const gradient = function(name, stops) {
+                    const id = 'jellyfishScene-' + name + '-' + uid;
+                    const node = el('linearGradient', { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+                    stops.forEach(function(stop) {
+                        el('stop', { offset: stop[0], 'class': 'jellyfish-scene-' + stop[1] }, node);
+                    });
+                    return 'url(#' + id + ')';
+                };
+                const rayFill = gradient('ray', [['0%', 'ray-end'], ['35%', 'ray-top'], ['100%', 'ray-end']]);
+                const floorFill = gradient('floor', [['0%', 'floor-top'], ['100%', 'floor-deep']]);
+
+                // Soft shafts of light falling through the water
+                const slant = height * 0.6;
+                for (let x = width * rand(0.05, 0.25); x < width + slant; x += width * rand(0.16, 0.3)) {
+                    const rayWidth = rand(18, 40) * scale;
+                    const ray = el('path', {
+                        'class': 'jellyfish-scene-ray',
+                        d: [
+                            'M', x.toFixed(1), 0,
+                            'L', (x + rayWidth).toFixed(1), 0,
+                            'L', (x + rayWidth * 2.2 - slant).toFixed(1), height,
+                            'L', (x - rayWidth * 1.2 - slant).toFixed(1), height, 'Z'
+                        ].join(' '),
+                        fill: rayFill
+                    }, svg);
+                    ray.style.animationDuration = rand(6, 12).toFixed(2) + 's';
+                    ray.style.animationDelay = (-rand(0, 12)).toFixed(2) + 's';
+                }
+
+                // Everything a passing current can lean: { node, x, flex }
+                const movers = [];
+
+                // A ribbon of kelp is a chain of joints. Each joint sways a little later than
+                // the one below it, so the bend travels up the ribbon the way it does in water.
+                const drawRibbon = function(x, length, baseWidth, layerName) {
+                    const segmentLength = length / segments;
+                    const duration = rand(5.5, 8.5).toFixed(2) + 's';
+                    const start = -rand(segments * segmentLag, segments * segmentLag + 8);
+                    const root = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + (height + 1) + ')' }, svg);
+                    let host = el('g', { 'class': 'theme-scene-pivot jellyfish-scene-kelp-' + layerName }, root);
+                    movers.push({ node: host, x: x, flex: layerName === 'front' ? 1 : 0.7 });
+                    for (let s = 0; s < segments; s++) {
+                        const lower = baseWidth * (1 - (s / segments) * 0.75) / 2;
+                        const upper = (s === segments - 1) ? 0 : baseWidth * (1 - ((s + 1) / segments) * 0.75) / 2;
+                        const joint = el('g', { 'class': 'jellyfish-scene-kelp-joint' }, host);
+                        joint.style.animationDuration = duration;
+                        joint.style.animationDelay = (start + s * segmentLag).toFixed(2) + 's';
+                        el('path', {
+                            'class': 'jellyfish-scene-kelp-blade',
+                            d: [
+                                'M', (-lower).toFixed(2), 0.4,
+                                'L', (-upper).toFixed(2), (-segmentLength - 0.4).toFixed(1),
+                                'L', upper.toFixed(2), (-segmentLength - 0.4).toFixed(1),
+                                'L', lower.toFixed(2), 0.4, 'Z'
+                            ].join(' ')
+                        }, joint);
+                        host = el('g', { transform: 'translate(0 ' + (-segmentLength).toFixed(1) + ')' }, joint);
+                    }
+                };
+
+                // Ribbons grow in clumps of two or three
+                const drawClump = function(x, reachMin, reachMax, layerName) {
+                    const ribbons = 2 + Math.floor(Math.random() * 2);
+                    for (let i = 0; i < ribbons; i++) {
+                        drawRibbon(
+                            x + (i - (ribbons - 1) / 2) * rand(2, 4) * scale,
+                            height * rand(reachMin, reachMax),
+                            rand(3.2, 5) * scale,
+                            layerName
+                        );
+                    }
+                };
+
+                for (let x = rand(0, kelpSpacing * 0.8); x < width; x += kelpSpacing * rand(0.6, 1.2)) {
+                    drawClump(x, 0.45, 0.8, 'back');
+                }
+
+                // Sea floor, with rocks and ripples of light
+                const phase = rand(0, Math.PI * 2);
+                const floorY = function(x) {
+                    return height * 0.86 - height * 0.05 * Math.sin((x / width) * Math.PI * 3.4 + phase);
+                };
+                const floorPoints = ['M 0 ' + height];
+                for (let x = 0; x <= width + 8; x += 8) {
+                    floorPoints.push('L ' + x + ' ' + floorY(x).toFixed(1));
+                }
+                floorPoints.push('L ' + width + ' ' + height + ' Z');
+                el('path', { d: floorPoints.join(' '), fill: floorFill }, svg);
+                for (let x = rand(10, 40); x < width; x += rand(40, 90)) {
+                    el('ellipse', {
+                        'class': 'jellyfish-scene-rock',
+                        cx: x.toFixed(1),
+                        cy: (floorY(x) + 1).toFixed(1),
+                        rx: (rand(4, 8) * scale).toFixed(1),
+                        ry: (rand(2.4, 4.4) * scale).toFixed(1)
+                    }, svg);
+                }
+                for (let x = rand(4, 20); x < width - 10; x += rand(14, 30)) {
+                    const rippleWidth = rand(10, 22) * scale;
+                    const y = floorY(x) + (height - floorY(x)) * rand(0.25, 0.8);
+                    const ripple = el('path', {
+                        'class': 'jellyfish-scene-caustic',
+                        d: 'M ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' q ' + (rippleWidth / 2).toFixed(1) + ' ' + (-1.8 * scale).toFixed(1) + ', ' + rippleWidth.toFixed(1) + ' 0'
+                    }, svg);
+                    ripple.style.animationDuration = rand(2.5, 6).toFixed(2) + 's';
+                    ripple.style.animationDelay = (-rand(0, 6)).toFixed(2) + 's';
+                }
+
+                // Fish swim between the two layers of kelp
+                const fishLayer = el('g', {}, svg);
+
+                for (let x = rand(0.3, 1) * kelpSpacing; x < width; x += kelpSpacing * rand(1.1, 2)) {
+                    drawClump(x, 0.62, 0.98, 'front');
+                }
+
+                // Bubbles rise from the sea floor, each time from somewhere new
+                for (let x = rand(0.2, 0.8) * bubbleSpacing; x < width; x += bubbleSpacing * rand(0.6, 1.4)) {
+                    const host = el('g', {}, svg);
+                    const bubble = el('circle', { 'class': 'jellyfish-scene-bubble' }, host);
+                    const release = function() {
+                        const bubbleX = rand(4, width - 4);
+                        host.setAttribute('transform', 'translate(' + bubbleX.toFixed(1) + ' ' + floorY(bubbleX).toFixed(1) + ')');
+                        bubble.setAttribute('r', (rand(1, 2.4) * scale).toFixed(2));
+                        bubble.style.setProperty('--bubble-sway', rand(-5, 5).toFixed(1) + 'px');
+                    };
+                    release();
+                    bubble.style.animationDuration = rand(4, 8).toFixed(2) + 's';
+                    bubble.style.animationDelay = (-rand(0, 8)).toFixed(2) + 's';
+                    bubble.addEventListener('animationiteration', release);
+                }
+
+                // Plankton drifting and glimmering
+                const specks = Math.round(width / planktonSpacing);
+                for (let i = 0; i < specks; i++) {
+                    const host = el('g', {
+                        transform: 'translate(' + rand(0, width).toFixed(1) + ' ' + rand(2, height * 0.88).toFixed(1) + ')'
+                    }, svg);
+                    const speck = el('circle', { 'class': 'jellyfish-scene-plankton', r: (rand(0.7, 1.5) * scale).toFixed(2) }, host);
+                    speck.style.animationDuration = rand(7, 14).toFixed(2) + 's';
+                    speck.style.animationDelay = (-rand(0, 14)).toFixed(2) + 's';
+                    // Each time a speck dims, it moves on to somewhere new
+                    speck.addEventListener('animationiteration', function() {
+                        host.setAttribute('transform', 'translate(' + rand(0, width).toFixed(1) + ' ' + rand(2, height * 0.88).toFixed(1) + ')');
+                    });
+                }
+
+                // Currents pass through at random, from either side, leaning the kelp as they go
+                self.sceneSweepLoop(movers, width, {
+                    strengthMin: 5, strengthMax: 15,
+                    speedMin: 0.07, speedMax: 0.2,
+                    durationMin: 3000, durationMax: 5600,
+                    reverseChance: 0.5
+                });
+
+                // Now and then a few small fish cross, at their own depth, speed, and direction
+                const sendFish = function() {
+                    const direction = Math.random() < 0.5 ? 1 : -1;
+                    const depth = height * rand(0.15, 0.6);
+                    const duration = rand(7000, 14000);
+                    const school = 1 + Math.floor(Math.random() * 5);
+                    const margin = 40 * scale;
+                    let longest = 0;
+                    for (let i = 0; i < school; i++) {
+                        const size = rand(0.7, 1.2) * scale;
+                        const startX = direction > 0 ? -margin : width + margin;
+                        const host = el('g', {
+                            transform: 'translate(' + (startX - direction * rand(0, 26) * scale).toFixed(1) + ' ' + (depth + rand(-5, 5) * scale).toFixed(1) + ')'
+                        }, fishLayer);
+                        const swimmer = el('g', {}, host);
+                        el('path', {
+                            'class': 'jellyfish-scene-fish',
+                            d: 'M 0 0 L -3 -2 L -3 2 Z M -1 0 Q 3.5 -2.6, 8 0 Q 3.5 2.6, -1 0 Z',
+                            transform: 'scale(' + (direction * size).toFixed(2) + ' ' + size.toFixed(2) + ')'
+                        }, swimmer);
+                        const travel = direction * (width + margin * 2 + 30 * scale);
+                        const bob = rand(1.5, 4) * scale;
+                        const swimMs = duration * rand(0.92, 1.08);
+                        longest = Math.max(longest, swimMs);
+                        const swim = self.sceneAnimate(swimmer, [
+                            { transform: 'translate(0px, 0px)' },
+                            { transform: 'translate(' + (travel * 0.33).toFixed(1) + 'px, ' + (-bob).toFixed(1) + 'px)' },
+                            { transform: 'translate(' + (travel * 0.66).toFixed(1) + 'px, ' + bob.toFixed(1) + 'px)' },
+                            { transform: 'translate(' + travel.toFixed(1) + 'px, 0px)' }
+                        ], { duration: swimMs, fill: 'forwards' });
+                        if (swim) {
+                            swim.onfinish = function() {
+                                host.remove();
+                            };
+                        }
+                    }
+                    self.sceneAfter(longest + self.scenePause() * 2, sendFish);
+                };
+                self.sceneAfter(self.scenePause(), sendFish);
+            });
+        };
     };
     
     Jellyfish.prototype = Object.create(global.OceanOfMaya.VisualThemes.BaseTheme.prototype);

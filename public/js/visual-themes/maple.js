@@ -14,7 +14,14 @@
             return;
         }
         global.OceanOfMaya.VisualThemes.BaseTheme.call(this);
-        
+
+        // One maple leaf shape for both the floating leaves and the scene:
+        // the outline and veins sit in a 20 x 20 box centred on the origin
+        const leafOutline = 'M0,-10 L2,-6 L5,-7.5 L4,-3 L9,-4.5 L7.5,-1 L10,0.5 L5.5,3 L6.5,6 L1,5 L0.6,9.5 '
+            + 'L-0.6,9.5 L-1,5 L-6.5,6 L-5.5,3 L-10,0.5 L-7.5,-1 L-9,-4.5 L-4,-3 L-5,-7.5 L-2,-6 Z';
+        const leafVeins = 'M0,9 L0,-7 M0,1 L6,-3 M0,1 L-6,-3';
+        const leafBox = 20;
+
         this.createShapeSet = function(birthCount) {
             const container = document.body;
             const Constants = global.OceanOfMaya.Constants || {};
@@ -24,9 +31,9 @@
 
             const leaf = document.createElement('div');
             leaf.className = 'maple-leaf';
-            // Maple leaves are naturally wider than tall (~1.2:1 ratio)
-            const leafWidth = leafSize * 1.20;
-            const leafHeight = leafSize * 1.00;
+            // The leaf shape is as wide as it is tall
+            const leafWidth = leafSize;
+            const leafHeight = leafSize;
             leaf.style.width = leafWidth + 'px';
             leaf.style.height = leafHeight + 'px';
             leaf.style.position = 'absolute';
@@ -45,118 +52,39 @@
             const svgNS = 'http://www.w3.org/2000/svg';
             const svg = document.createElementNS(svgNS, 'svg');
             svg.setAttribute('class', 'maple-svg');
-            // 1000x1000 viewBox provides high resolution for crisp rendering at any size
-            svg.setAttribute('viewBox', '0 0 1000 1000');
+            // A small margin around the leaf box keeps the outline from being clipped
+            svg.setAttribute('viewBox', '-11 -11 22 22');
             svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
             svg.style.overflow = 'visible';
 
+            // The leaf colours come from the theme colour variables, blended from the centre outwards
             const defs = document.createElementNS(svgNS, 'defs');
-            
-            // Radial gradient centered at 35% height creates natural light distribution
-            // (lighter at top-center, darker at edges) for realistic depth
             const grad = document.createElementNS(svgNS, 'radialGradient');
             grad.setAttribute('id', 'mapleGrad-' + Math.random().toString(36).slice(2));
             grad.setAttribute('cx', '50%');
-            grad.setAttribute('cy', '35%');
-            grad.setAttribute('r', '65%');
+            grad.setAttribute('cy', '45%');
+            grad.setAttribute('r', '70%');
             const stop1 = document.createElementNS(svgNS, 'stop');
             stop1.setAttribute('offset', '0%');
-            stop1.setAttribute('style', 'stop-color: var(--maple-color1, #DC143C); stop-opacity: 1');
+            stop1.setAttribute('style', 'stop-color: var(--maple-color1, #c4412b)');
             const stop2 = document.createElementNS(svgNS, 'stop');
-            stop2.setAttribute('offset', '50%');
-            stop2.setAttribute('style', 'stop-color: var(--maple-color2, #8B4513); stop-opacity: 0.95');
-            const stop3 = document.createElementNS(svgNS, 'stop');
-            stop3.setAttribute('offset', '100%');
-            stop3.setAttribute('style', 'stop-color: var(--maple-color2, #8B4513); stop-opacity: 0.88');
+            stop2.setAttribute('offset', '100%');
+            stop2.setAttribute('style', 'stop-color: var(--maple-color2, #a3562b)');
             grad.appendChild(stop1);
             grad.appendChild(stop2);
-            grad.appendChild(stop3);
             defs.appendChild(grad);
-            
-            // Texture overlay gradient adds subtle depth variation using mix-blend-mode
-            const texGrad = document.createElementNS(svgNS, 'radialGradient');
-            texGrad.setAttribute('id', 'mapleTexture-' + Math.random().toString(36).slice(2));
-            texGrad.setAttribute('cx', '30%');
-            texGrad.setAttribute('cy', '30%');
-            texGrad.setAttribute('r', '80%');
-            const texStop1 = document.createElementNS(svgNS, 'stop');
-            texStop1.setAttribute('offset', '0%');
-            texStop1.setAttribute('style', 'stop-color: rgba(255,255,255,0.3)');
-            const texStop2 = document.createElementNS(svgNS, 'stop');
-            texStop2.setAttribute('offset', '100%');
-            texStop2.setAttribute('style', 'stop-color: rgba(0,0,0,0.1)');
-            texGrad.appendChild(texStop1);
-            texGrad.appendChild(texStop2);
-            defs.appendChild(texGrad);
-            
             svg.appendChild(defs);
 
-            // 5-lobed maple leaf silhouette path (classic maple leaf shape)
             const path = document.createElementNS(svgNS, 'path');
             path.setAttribute('class', 'leaf-path');
             path.setAttribute('fill', `url(#${grad.getAttribute('id')})`);
-            path.setAttribute('stroke', 'rgba(100,50,20,0.7)');
-            path.setAttribute('stroke-width', '10');
-            path.setAttribute('stroke-linejoin', 'round');
-            path.setAttribute('d', [
-                'M 500 100',
-                'C 540 140, 580 175, 630 215',
-                'C 690 265, 750 325, 810 395',
-                'C 860 455, 900 510, 920 560',
-                'C 880 555, 830 545, 780 535',
-                'C 740 528, 700 525, 660 525',
-                'C 680 565, 710 610, 730 660',
-                'C 740 700, 735 740, 715 775',
-                'C 685 760, 650 740, 615 720',
-                'C 585 705, 560 695, 535 690',
-                'C 525 730, 518 780, 510 840',
-                'C 505 860, 502 880, 500 900',
-                'C 498 880, 495 860, 490 840',
-                'C 482 780, 475 730, 465 690',
-                'C 440 695, 415 705, 385 720',
-                'C 350 740, 315 760, 285 775',
-                'C 265 740, 260 700, 270 660',
-                'C 290 610, 320 565, 340 525',
-                'C 300 525, 260 528, 220 535',
-                'C 170 545, 120 555, 80 560',
-                'C 100 510, 140 455, 190 395',
-                'C 250 325, 310 265, 370 215',
-                'C 420 175, 460 140, 500 100',
-                'Z'
-            ].join(' '));
-            
-            // Texture overlay uses same path with blend mode for natural surface variation
-            const texturePath = document.createElementNS(svgNS, 'path');
-            texturePath.setAttribute('class', 'leaf-texture');
-            texturePath.setAttribute('d', path.getAttribute('d'));
-            texturePath.setAttribute('fill', `url(#${texGrad.getAttribute('id')})`);
-            texturePath.setAttribute('opacity', '0.4');
+            path.setAttribute('d', leafOutline);
 
-            // Vein structure: primary midrib + major veins to each lobe + secondary branches
-            const veins = document.createElementNS(svgNS, 'g');
+            const veins = document.createElementNS(svgNS, 'path');
             veins.setAttribute('class', 'leaf-veins');
-            const vein = (x1,y1,x2,y2,width) => {
-                const v = document.createElementNS(svgNS, 'line');
-                v.setAttribute('x1', String(x1));
-                v.setAttribute('y1', String(y1));
-                v.setAttribute('x2', String(x2));
-                v.setAttribute('y2', String(y2));
-                v.setAttribute('stroke-width', String(width || 8));
-                v.setAttribute('vector-effect', 'non-scaling-stroke');
-                return v;
-            };
-            veins.appendChild(vein(500, 900, 500, 100, 12)); // Primary midrib
-            veins.appendChild(vein(500, 400, 820, 520, 10)); // Right upper lobe
-            veins.appendChild(vein(500, 400, 180, 520, 10)); // Left upper lobe
-            veins.appendChild(vein(500, 650, 720, 720, 9));  // Right mid lobe
-            veins.appendChild(vein(500, 650, 280, 720, 9));  // Left mid lobe
-            veins.appendChild(vein(650, 460, 850, 480, 6)); // Right upper branch
-            veins.appendChild(vein(350, 460, 150, 480, 6)); // Left upper branch
-            veins.appendChild(vein(600, 680, 700, 740, 6)); // Right mid branch
-            veins.appendChild(vein(400, 680, 300, 740, 6));  // Left mid branch
+            veins.setAttribute('d', leafVeins);
 
             svg.appendChild(path);
-            svg.appendChild(texturePath);
             svg.appendChild(veins);
             leaf.appendChild(svg);
             // Remove container styling so SVG defines all visual appearance
@@ -201,6 +129,164 @@
             });
 
             return shapeSet;
+        };
+
+        // Scene: a bed of fallen leaves. Gusts arrive at random, rustle part of the pile, and carry
+        // off some of the loose leaves; new leaves drift down in their own time.
+        this.startScene = function(container) {
+            const self = this;
+            const Constants = global.OceanOfMaya.Constants || {};
+            const leafSpacing = Constants.SCENE_LITTER_LEAF_SPACING || 7;
+            const flyerSpacing = Constants.SCENE_LITTER_FLYER_SPACING || 70;
+            const leafSize = leafBox;
+            const leafColours = 5;
+
+            this.mountScene(container, 'maple', function(svg, width, height) {
+                const el = self.sceneEl;
+                const rand = self.sceneRand;
+
+                const drawLeaf = function(parent, className) {
+                    const leaf = el('g', {
+                        'class': className + ' maple-scene-colour-' + (1 + Math.floor(Math.random() * leafColours))
+                    }, parent);
+                    el('path', { 'class': 'maple-scene-blade', d: leafOutline }, leaf);
+                    el('path', { 'class': 'maple-scene-vein', d: leafVeins }, leaf);
+                    return leaf;
+                };
+
+                el('path', {
+                    'class': 'maple-scene-soil',
+                    d: 'M 0 ' + height + ' L 0 ' + (height * 0.9).toFixed(1) + ' L ' + width + ' ' + (height * 0.9).toFixed(1) + ' L ' + width + ' ' + height + ' Z'
+                }, svg);
+
+                // The pile rises and dips along its length
+                const phase = rand(0, Math.PI * 2);
+                const pileLift = function(x) {
+                    return height * 0.07 * (1 + Math.sin((x / width) * Math.PI * 3.2 + phase));
+                };
+
+                const rows = [
+                    { name: 'back', base: 0.8, size: [0.3, 0.46] },
+                    { name: 'mid', base: 0.88, size: [0.3, 0.44] },
+                    { name: 'front', base: 0.96, size: [0.26, 0.4] }
+                ];
+                const litter = [];
+                rows.forEach(function(row) {
+                    const group = el('g', { 'class': 'maple-scene-row-' + row.name }, svg);
+                    for (let x = rand(-2, 3); x < width + 4; x += leafSpacing * rand(0.7, 1.3)) {
+                        const size = height * rand(row.size[0], row.size[1]) / leafSize;
+                        const y = height * row.base - pileLift(x) * (1 - (row.base - 0.8) * 4) + rand(-1, 1);
+                        const host = el('g', {
+                            transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rand(-70, 70).toFixed(0) + ') scale('
+                                + size.toFixed(2) + ' ' + (size * rand(0.45, 0.8)).toFixed(2) + ')'
+                        }, group);
+                        litter.push({ node: drawLeaf(host, 'theme-scene-pivot'), x: x });
+                    }
+                });
+
+                // Loose leaves rest on the pile until a gust takes them, then a new one drifts down elsewhere
+                const loose = [];
+                const place = function(leaf) {
+                    leaf.x = rand(8, width - 8);
+                    leaf.y = height * 0.76 - pileLift(leaf.x);
+                    leaf.host.setAttribute('transform', 'translate(' + leaf.x.toFixed(1) + ' ' + leaf.y.toFixed(1) + ')');
+                };
+                const drift = function(leaf) {
+                    const previous = leaf.motion;
+                    place(leaf);
+                    const sway = rand(10, 26) * (Math.random() < 0.5 ? -1 : 1);
+                    const spin = rand(90, 260) * (Math.random() < 0.5 ? -1 : 1);
+                    const from = -(leaf.y + 12);
+                    const at = function(x, fall, turn) {
+                        return 'translate(' + x.toFixed(1) + 'px, ' + (from * fall).toFixed(1) + 'px) rotate(' + (spin * turn).toFixed(0) + 'deg)';
+                    };
+                    leaf.motion = self.sceneAnimate(leaf.node, [
+                        { opacity: 0, transform: at(sway, 1, 1) },
+                        { opacity: 1, transform: at(sway * 0.2, 0.68, 0.7), offset: 0.3 },
+                        { opacity: 1, transform: at(sway * 0.75, 0.32, 0.35), offset: 0.65 },
+                        { opacity: 1, transform: at(0, 0, 0) }
+                    ], { duration: rand(2600, 4600), easing: 'ease-in-out' });
+                    if (previous) {
+                        previous.cancel();
+                    }
+                    if (leaf.motion) {
+                        leaf.motion.onfinish = function() {
+                            leaf.resting = true;
+                        };
+                    }
+                };
+                const carryOff = function(leaf, delay, strength) {
+                    leaf.resting = false;
+                    const reach = rand(50, 120) * strength;
+                    const peak = height * rand(0.45, 0.9);
+                    const spin = rand(220, 540) * (Math.random() < 0.7 ? 1 : -1);
+                    const at = function(x, y, turn) {
+                        return 'translate(' + x.toFixed(1) + 'px, ' + (-y).toFixed(1) + 'px) rotate(' + (spin * turn).toFixed(0) + 'deg)';
+                    };
+                    leaf.motion = self.sceneAnimate(leaf.node, [
+                        { opacity: 1, transform: at(0, 0, 0) },
+                        { opacity: 1, transform: at(4, 3, 0.06), offset: 0.1 },
+                        { opacity: 1, transform: at(reach * 0.35, peak * 0.62, 0.42), offset: 0.42 },
+                        { opacity: 1, transform: at(reach * 0.68, peak * rand(0.35, 0.6), 0.7), offset: 0.7 },
+                        { opacity: 0, transform: at(reach, leaf.y + 12, 1) }
+                    ], { duration: rand(1800, 3200), delay: delay, easing: 'ease-in', fill: 'forwards' });
+                    if (leaf.motion) {
+                        leaf.motion.onfinish = function() {
+                            if (leaf.node.isConnected) {
+                                self.sceneAfter(rand(500, 6000), function() {
+                                    drift(leaf);
+                                });
+                            }
+                        };
+                    }
+                };
+                for (let x = flyerSpacing * rand(0.2, 0.7); x < width - 8; x += flyerSpacing * rand(0.7, 1.3)) {
+                    const size = height * rand(0.32, 0.46) / leafSize;
+                    const host = el('g', {}, svg);
+                    const node = el('g', { 'class': 'theme-scene-pivot' }, host);
+                    const shape = el('g', { transform: 'rotate(' + rand(-40, 40).toFixed(0) + ') scale(' + size.toFixed(2) + ')' }, node);
+                    drawLeaf(shape, 'maple-scene-loose');
+                    const leaf = { host: host, node: node, x: 0, y: 0, resting: true, motion: null };
+                    place(leaf);
+                    loose.push(leaf);
+                }
+
+                // Each gust has its own strength and speed, reaches only part of the pile,
+                // and stirs only some of the leaves it passes
+                const gust = function() {
+                    const strength = rand(0.5, 1.5);
+                    const speed = rand(0.18, 0.5);
+                    const from = rand(-0.3, 0.45) * width;
+                    const to = from + rand(0.45, 1.3) * width;
+                    const inReach = function(x) {
+                        return x >= from && x <= to;
+                    };
+                    litter.forEach(function(leaf) {
+                        if (!inReach(leaf.x) || Math.random() > 0.3 + strength * 0.4) {
+                            return;
+                        }
+                        const turn = rand(4, 11) * strength * (Math.random() < 0.5 ? -1 : 1);
+                        const lift = rand(1, 3.2) * strength;
+                        const pose = function(turnBy, across, up) {
+                            return 'rotate(' + (turn * turnBy).toFixed(1) + 'deg) translate(' + (lift * across).toFixed(1) + 'px, ' + (-lift * up).toFixed(1) + 'px)';
+                        };
+                        self.sceneAnimate(leaf.node, [
+                            { transform: pose(0, 0, 0) },
+                            { transform: pose(1, 0.6, 1), offset: 0.25 },
+                            { transform: pose(-0.6, 0.2, 0.4), offset: 0.5 },
+                            { transform: pose(0.5, 0.5, 0.5), offset: 0.72 },
+                            { transform: pose(0, 0, 0) }
+                        ], { duration: rand(900, 1800), delay: leaf.x / speed, easing: 'ease-in-out' });
+                    });
+                    loose.forEach(function(leaf) {
+                        if (leaf.resting && inReach(leaf.x) && Math.random() < 0.3 + strength * 0.35) {
+                            carryOff(leaf, leaf.x / speed, strength);
+                        }
+                    });
+                    self.sceneAfter(width / speed + 1800 + self.scenePause(), gust);
+                };
+                self.sceneAfter(self.scenePause() * 0.4, gust);
+            });
         };
     };
     

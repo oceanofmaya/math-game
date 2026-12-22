@@ -539,3 +539,136 @@
     }
 }
 
+/* Jellyfish scene: underwater, with ribbons of kelp flowing in the current, bubbles, plankton,
+   light rippling on the sea floor, and now and then a few fish passing */
+.jellyfish-scene {
+    background: linear-gradient(to top, rgba(4, 34, 82, 0.95), rgba(8, 78, 132, 0.72) 45%, rgba(24, 120, 168, 0.28) 82%, transparent);
+}
+
+.jellyfish-scene-ray-top { stop-color: rgba(200, 240, 255, 0.26); }
+.jellyfish-scene-ray-end { stop-color: rgba(200, 240, 255, 0); }
+.jellyfish-scene-floor-top { stop-color: #2c6c8c; }
+.jellyfish-scene-floor-deep { stop-color: #0c2c52; }
+
+.jellyfish-scene-ray {
+    animation: jellyfish-scene-ray-shift 8s ease-in-out infinite;
+}
+
+.jellyfish-scene-rock {
+    fill: #1a4668;
+}
+
+.jellyfish-scene-caustic {
+    fill: none;
+    stroke: rgba(190, 236, 255, 0.6);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    animation: jellyfish-scene-caustic-shimmer 4s ease-in-out infinite;
+}
+
+.jellyfish-scene-kelp-joint {
+    transform-origin: 0 0;
+    animation: jellyfish-scene-kelp-sway 6.5s ease-in-out infinite;
+}
+
+.jellyfish-scene-kelp-blade {
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+}
+
+/* The back layer is hazed toward the colour of the water, so it reads as further away */
+.jellyfish-scene-kelp-back .jellyfish-scene-kelp-blade {
+    fill: #1f6f86;
+    stroke: #1f6f86;
+    opacity: 0.6;
+}
+
+.jellyfish-scene-kelp-front .jellyfish-scene-kelp-blade {
+    fill: #3fae92;
+    stroke: #3fae92;
+    opacity: 0.92;
+}
+
+.jellyfish-scene-fish {
+    fill: rgba(170, 214, 236, 0.55);
+}
+
+.jellyfish-scene-bubble {
+    fill: rgba(206, 236, 255, 0.14);
+    stroke: rgba(226, 246, 255, 0.75);
+    stroke-width: 0.5;
+    opacity: 0;
+    transform-origin: 0 0;
+    animation: jellyfish-scene-bubble-rise 6s ease-in infinite;
+}
+
+.jellyfish-scene-plankton {
+    fill: #c8f4ff;
+    opacity: 0.15;
+    transform-origin: 0 0;
+    animation: jellyfish-scene-plankton-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes jellyfish-scene-kelp-sway {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(6deg);
+    }
+}
+
+@keyframes jellyfish-scene-ray-shift {
+    0%, 100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes jellyfish-scene-caustic-shimmer {
+    0%, 100% {
+        opacity: 0.08;
+        transform: translateX(0);
+    }
+    50% {
+        opacity: 0.75;
+        transform: translateX(3px);
+    }
+}
+
+@keyframes jellyfish-scene-bubble-rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+    12% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate(var(--bubble-sway, 3px), calc(var(--scene-rise) * 0.5)) scale(0.9);
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(0, var(--scene-rise)) scale(1.1);
+    }
+}
+
+@keyframes jellyfish-scene-plankton-drift {
+    0% {
+        opacity: 0.12;
+        transform: translate(0, 0);
+    }
+    50% {
+        opacity: 0.9;
+        transform: translate(6px, -5px);
+    }
+    100% {
+        opacity: 0.15;
+        transform: translate(12px, -2px);
+    }
+}

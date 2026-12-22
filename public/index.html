@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.2.9" />
+    <meta name="version" content="1.3.0" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -117,13 +117,14 @@
               </p>
               <p>
                 <strong>Visual Effects:</strong> Correct answers create visual elements. They start grayscale and become
-                colorful as you progress. More correct answers unlock pulse and wave effects.
+                colorful as you progress. More correct answers unlock pulse and wave effects. Each theme also shows a
+                scene along the bottom of the Question fieldset.
               </p>
               <p>
                 <strong>Operations:</strong> Choose a specific operation (+, −, ×, ÷) or select <strong>±</strong> for
                 Mixed Operations mode, which randomly selects from all four operations for each question.
               </p>
-              <p><strong>Max / Min Number:</strong> Sets the difficulty range (1-999). Min must be less than max. Change applies both values.</p>
+              <p><strong>Min / Max Number:</strong> Sets the difficulty range (1-999). Min must be less than max. Change applies both values.</p>
               <ul class="help-list">
                 <li><strong>+</strong> and <strong>×</strong>: Both numbers from min to max</li>
                 <li><strong>−</strong>: First number from min to max, second from min to the first number (no negatives)</li>
@@ -142,6 +143,10 @@
             </div>
             <div id="helpTextSample" class="help-text hidden">
               <p><strong>Purpose:</strong> Test visual themes without playing the game.</p>
+              <p>
+                <strong>Scene:</strong> After choosing a theme, the Question fieldset shows that theme's scene along the
+                bottom.
+              </p>
               <p>
                 <strong>Controls:</strong> Select theme and element count, then use buttons to test effects: Birth
                 (create), Age (colorize), Color, Pulse, Color Wave, End (remove), Reset.
@@ -189,6 +194,15 @@
               </select>
             </fieldset>
           </div>
+          <fieldset id="sampleQuestionFieldset" class="question-fieldset">
+            <legend id="sampleQuestionLegend">Question</legend>
+            <div class="question-display" aria-hidden="true">
+              <span>12</span>
+              <span>&nbsp;×&nbsp;</span>
+              <span>8</span>
+            </div>
+            <div class="theme-scene" aria-hidden="true"></div>
+          </fieldset>
           <fieldset>
             <legend>Theme Controls</legend>
             <div class="sample-controls-container">
@@ -313,7 +327,7 @@
             </div>
           </fieldset>
           <fieldset class="max-number-fieldset">
-            <legend>Max / Min Number</legend>
+            <legend>Min / Max Number</legend>
             <div class="range-input-row">
               <div class="range-field">
                 <label for="minNumber">Min</label>
@@ -350,12 +364,13 @@
             <div id="rangeMessage" class="range-message" role="status" aria-live="polite" aria-atomic="true"></div>
           </fieldset>
           <fieldset class="question-fieldset">
-            <legend>Question</legend>
+            <legend id="questionLegend">Question</legend>
             <div class="question-display" aria-live="polite">
               <span id="number1" aria-label="First number"></span>
               <span id="operationSymbol" aria-hidden="true">&nbsp;×&nbsp;</span>
               <span id="number2" aria-label="Second number"></span>
             </div>
+            <div class="theme-scene" aria-hidden="true"></div>
           </fieldset>
           <fieldset class="answer-fieldset">
             <legend>Answer</legend>

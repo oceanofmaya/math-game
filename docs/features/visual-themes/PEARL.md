@@ -1,8 +1,16 @@
 # Pearl Visual Theme
 
-The "pearl" theme creates a serene, elegant atmosphere with iridescent pearls that roll and bounce around the screen, inspired by natural pearls found in oysters.
+The "pearl" theme creates a serene, elegant atmosphere with iridescent pearls that roll and bounce around the screen, inspired by natural pearls found in oysters. A seabed scene with an oyster and its pearl sits along the bottom of the Question fieldset.
 
 ## Visual Design
+
+### Scene
+
+- A sandy seabed sits along the bottom of the Question fieldset, with ripple marks, pebbles, and tufts of sea grass
+- An oyster rests on the sand and opens at random intervals. Sometimes it only peeks open; other times it opens wide to show a pearl that glints, stays open for a while, then closes
+- Bubbles rise from a different spot on the sand each time, and a few escape when the oyster opens wide
+- With reduced motion, the oyster stays closed
+- The scene appears when the Pearl theme is selected and stays independent of pearl Birth, End, and Reset
 
 ### Elements
 

@@ -27,6 +27,11 @@
     .game-mode-fields.play-area > fieldset.keypad-fieldset {
         max-width: none;
     }
+
+    .question-fieldset,
+    #sampleQuestionFieldset {
+        max-width: 95%;
+    }
     
     .mode-toggle-container {
         flex-wrap: wrap;

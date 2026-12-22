@@ -49,6 +49,8 @@
     --max-width-input: 240px;
     --max-width-theme-select: 320px;
     --max-width-fieldset: 400px;
+    --scene-height: 33%;
+    --question-scene-min-height: 132px;
     --operation-btn-size: 40px;
     --operation-btn-size-md: 32px;
     --operation-btn-size-sm: 28px;

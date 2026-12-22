@@ -91,13 +91,16 @@ All visual theme code must be organized by theme in dedicated folders:
 - **CSS**: Each theme's styles must be in `public/css/visual-themes/`
   - `[theme-name].css` - Theme-specific styles and animations (e.g., `whimsy.css`)
 
+Each theme also has a **scene**: a background animation that sits in the bottom third of the Question fieldset. Scene markup, styles, and animation belong in that theme's own JavaScript and CSS files. Shared scene host layout stays in `public/css/components.css`.
+
 When creating a new theme:
 
 1. Create `public/js/visual-themes/[theme-name].js` extending BaseTheme
 2. Create `public/css/visual-themes/[theme-name].css` for theme styles
-3. Register the theme in Manager's `initialize()` method
-4. Add theme CSS link and script reference in `index.html`
-5. Document the theme in `docs/features/visual-themes/[THEME_NAME].md`
+3. Implement the theme scene in that theme's JavaScript (`startScene` / `stopScene`) and CSS, mounted in the Question fieldset `.theme-scene` host
+4. Register the theme in Manager's `initialize()` method
+5. Add theme CSS link and script reference in `index.html`
+6. Document the theme, including its scene, in `docs/features/visual-themes/[THEME_NAME].md`
 
 ## Versioning and Changelog
 

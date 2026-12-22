@@ -1,8 +1,15 @@
 # Mushroom Visual Theme
 
-The "mushroom" theme creates a natural, earthy atmosphere with organic mushrooms that gently sway and grow on the screen, inspired by forest mushrooms found in nature. The theme features realistic rendering with glossy highlights, detailed gills, fiber textures, and enhanced animations.
+The "mushroom" theme creates a natural, earthy atmosphere with organic mushrooms that gently sway and grow on the screen, inspired by forest mushrooms found in nature. The theme features realistic rendering with glossy highlights, detailed gills, fiber textures, and enhanced animations. A forest floor scene sits along the bottom of the Question fieldset.
 
 ## Visual Design
+
+### Scene
+
+- A forest floor sits along the bottom of the Question fieldset, with moss, ferns, and small mushrooms
+- The ferns and mushrooms sway gently, each at its own pace, and spores drift up from the mushroom caps along a different path each time
+- A breeze passes at random intervals, each with its own strength, speed, and direction
+- The scene appears when the Mushroom theme is selected and stays independent of mushroom Birth, End, and Reset
 
 ### Elements
 
