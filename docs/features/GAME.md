@@ -53,7 +53,7 @@ Question history is automatically reset when:
 - **Theme Required**: Answer, Skip, and the Keypad stay disabled until a visual theme is selected
 - **Keypad Input**: The Keypad panel provides number keys and backspace for entering answers, especially on mobile
 - **Floating-Point Tolerance**: Uses `ANSWER_TOLERANCE` (0.0001) to handle floating-point precision issues, especially important for division operations
-- **Real-time Feedback**: Immediate feedback on correct/wrong answers
+- **Real-time Feedback**: Immediate feedback on correct/wrong answers, shown in a reserved space so the layout stays still
 - **Skip Functionality**: Allows users to skip questions they don't know
 
 ## Score Tracking

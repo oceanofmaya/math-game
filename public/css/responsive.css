@@ -254,7 +254,7 @@
     
     #answerMessage {
         font-size: var(--font-size-xs);
-        min-height: 18px;
+        min-height: calc(1em * var(--line-height-base));
         margin-top: var(--spacing-xs);
     }
     

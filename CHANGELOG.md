@@ -2,6 +2,16 @@
 
 ## Version 1
 
+### 1.3.2 - 2026-12-21
+
+#### UI/UX Improvements
+
+- Kept a reserved space for answer feedback so Correct and Oops messages do not change the layout height
+
+#### Documentation
+
+- Updated README screenshots for the current layout
+
 ### 1.3.1 - 2026-12-21
 
 #### UI/UX Improvements
