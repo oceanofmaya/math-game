@@ -546,8 +546,8 @@ h1 {
 }
 
 .play-area .answer-fieldset #answerMessage {
-    min-height: calc(1em * var(--line-height-base));
-    margin-top: var(--spacing-xs);
+    min-height: calc(1em * var(--line-height-base) + var(--spacing-lg) * 2);
+    margin-top: var(--spacing-xl);
     width: 100%;
 }
 
@@ -809,17 +809,37 @@ fieldset .button-container {
 
 /* Answer Message */
 #answerMessage {
-    min-height: calc(1em * var(--line-height-base));
+    min-height: calc(1em * var(--line-height-base) + var(--spacing-lg) * 2);
     font-size: var(--font-size-base);
-    margin-top: var(--spacing-xs);
+    font-weight: 500;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-sm) var(--spacing-xl);
     line-height: var(--line-height-base);
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+}
+
+#answerMessage.success {
+    background: linear-gradient(180deg, rgba(129, 212, 250, 0.24), rgba(129, 212, 250, 0.08));
+}
+
+#answerMessage.fail {
+    background: linear-gradient(180deg, rgba(255, 107, 107, 0.24), rgba(255, 107, 107, 0.08));
 }
 
 #answerMessage.muted {
     color: var(--color-text-muted);
+}
+
+#answerMessage.muted:not(:empty) {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+}
+
+#answerMessage .answer-message-icon {
+    margin-right: var(--spacing-sm);
 }
 
 /* Visual Hint */

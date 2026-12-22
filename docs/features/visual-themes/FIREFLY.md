@@ -41,7 +41,7 @@ Each visual element consists of a **paired set**:
 - Wrong answers or skipped questions remove fireflies from the display
 - Each wrong answer or skip removes one firefly (with its trails)
 - Firefly and trails fade out smoothly
-- When wrongCount or skipCount reaches X, all remaining fireflies are removed and counts reset
+- When wrongCount + skipCount reaches X, all remaining fireflies are removed and visual counts reset
 - Correct answers reset both wrongCount and skipCount to zero and create new fireflies
 
 #### Color (count >= 2X)

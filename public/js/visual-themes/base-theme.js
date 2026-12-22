@@ -991,7 +991,7 @@
         this.getHint = function(countCorrect, countWrong, countSkip, thresholdX) {
             const X = thresholdX || DEFAULT_THRESHOLD_X;
             const totalCount = countCorrect;
-            const wrongOrSkipAtThreshold = countWrong >= X || countSkip >= X;
+            const missCount = (countWrong || 0) + (countSkip || 0);
 
             // Calculate when next shape will color (age >= X)
             const calculateNextColorTime = function(currentCount) {
@@ -1038,26 +1038,25 @@
                 }
             };
 
-            if (wrongOrSkipAtThreshold) {
-                const remaining = X - Math.max(countWrong, countSkip);
-                const wrongOrSkip = Math.max(countWrong, countSkip);
-                
-                if (remaining === 0) {
+            if (missCount > 0) {
+                const remaining = X - missCount;
+                const progress = Math.min(missCount / X, 1);
+
+                if (remaining <= 1) {
                     return {
                         message: 'Reset Warning',
-                        description: 'Next wrong/skip resets all effects',
-                        type: 'warning',
-                        progress: 1.0
-                    };
-                } else {
-                    const progress = wrongOrSkip / X;
-                    return {
-                        message: 'Reset Warning',
-                        description: `${remaining} more until reset (${wrongOrSkip}/${X})`,
+                        description: 'Next wrong or skip clears all elements (' + missCount + '/' + X + ')',
                         type: 'warning',
                         progress: progress
                     };
                 }
+
+                return {
+                    message: 'Reset Warning',
+                    description: remaining + ' more wrong or skip until all elements disappear (' + missCount + '/' + X + ')',
+                    type: 'warning',
+                    progress: progress
+                };
             }
 
             // Calculate current state and next threshold

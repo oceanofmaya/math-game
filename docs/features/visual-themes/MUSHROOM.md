@@ -45,7 +45,7 @@ Each visual element consists of a **mushroom set**:
 - Wrong answers or skipped questions remove mushrooms from the display
 - Each wrong answer or skip removes one mushroom (cap + gills + stem + spots)
 - Mushroom fades out smoothly
-- When wrongCount or skipCount reaches X, all remaining mushrooms are removed and counts reset
+- When wrongCount + skipCount reaches X, all remaining mushrooms are removed and visual counts reset
 - Correct answers reset both wrongCount and skipCount to zero and create new mushrooms
 
 #### Color (count >= 2X)

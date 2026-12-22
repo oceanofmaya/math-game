@@ -43,7 +43,7 @@ Each visual element is a **single maple leaf**:
 - Wrong answers or skipped questions remove maple leaves from the display
 - Each wrong answer or skip removes one maple leaf
 - Maple leaf fades out smoothly with rotation
-- When wrongCount or skipCount reaches X, all remaining maple leaves are removed and counts reset
+- When wrongCount + skipCount reaches X, all remaining maple leaves are removed and visual counts reset
 - Correct answers reset both wrongCount and skipCount to zero and create new maple leaves
 
 #### Color (count >= 2X)

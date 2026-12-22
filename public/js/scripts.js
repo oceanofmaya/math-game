@@ -78,12 +78,8 @@
                 setControlDisabled(key, !playControlsEnabled);
             });
 
-            if (!playControlsEnabled && answerMessage) {
-                answerMessage.classList.remove('success', 'fail');
-                answerMessage.classList.add('muted');
-                answerMessage.textContent = '';
-            } else if (playControlsEnabled && answerMessage && !answerMessage.textContent) {
-                answerMessage.classList.remove('muted');
+            if (answerMessage && !answerMessage.classList.contains('success') && !answerMessage.classList.contains('fail')) {
+                syncIdleAnswerPrompt();
             }
         }
 
@@ -307,14 +303,27 @@
                         answer = number1 * number2;
                 }
 
-                const userAnswer = Number.parseFloat(answerInput.value);
+                const rawAnswer = (answerInput.value || '').trim();
+                if (rawAnswer === '') {
+                    showAnswerFeedback('Enter an answer', 'incomplete');
+                    answerSubmitLocked = false;
+                    if (doneButton) {
+                        doneButton.disabled = false;
+                    }
+                    focusAnswerInput();
+                    return;
+                }
+
+                const userAnswer = Number.parseFloat(rawAnswer);
 
                 // Check if answer is valid number and matches
                 if (!isNaN(userAnswer) && Math.abs(answer - userAnswer) < tolerance) {
-                    changeAnswerMessageAndUpdateCount("Correct! Good job.", true);
+                    showAnswerFeedback('Correct', 'success', '✓');
+                    updateCount(true);
                     nextQuestionAfterDelay(correctDelay, doneButton);
                 } else {
-                    changeAnswerMessageAndUpdateCount("Oops! Try again.", false);
+                    showAnswerFeedback('Not quite. Try again, or skip.', 'fail', '✕');
+                    updateCount(false);
                     answerSubmitLocked = false;
                     if (doneButton) {
                         doneButton.disabled = false;
@@ -485,6 +494,7 @@
                 }
 
                 answerInput.value = nextValue;
+                global.OceanOfMaya.MathGame.clearRetryFeedback();
             },
 
             backspaceAnswer: function () {
@@ -500,17 +510,25 @@
 
                 const currentValue = answerInput.value || '';
                 answerInput.value = currentValue.slice(0, -1);
+                global.OceanOfMaya.MathGame.clearRetryFeedback();
             },
 
             clearAnswer: function () {
                 const answerInput = document.getElementById("answer");
-                const answerMessage = document.getElementById("answerMessage");
                 
                 if (answerInput) answerInput.value = "";
-                if (answerMessage) {
-                    answerMessage.innerHTML = "";
-                    answerMessage.classList.remove("muted");
+                syncIdleAnswerPrompt();
+            },
+
+            clearRetryFeedback: function () {
+                const answerMessage = document.getElementById("answerMessage");
+                if (!answerMessage) {
+                    return;
                 }
+                if (answerMessage.classList.contains("success")) {
+                    return;
+                }
+                syncIdleAnswerPrompt();
             },
 
             toggleTimedMode: function() {
@@ -651,19 +669,40 @@
             });
         }
 
-        function changeAnswerMessageAndUpdateCount(answerMessage, isSuccess) {
-            let answerMessageElement = document.getElementById("answerMessage");
-            answerMessageElement.classList.remove("muted");
-            if (isSuccess) {
-                answerMessageElement.classList.remove("fail");
-                answerMessageElement.classList.add("success");
-            } else {
-                answerMessageElement.classList.remove("success");
-                answerMessageElement.classList.add("fail");
+        function syncIdleAnswerPrompt() {
+            const answerInput = document.getElementById("answer");
+            const rawAnswer = answerInput ? (answerInput.value || "").trim() : "";
+            if (rawAnswer === "") {
+                showAnswerFeedback("Enter an answer", "incomplete");
+                return;
+            }
+            showAnswerFeedback("Press ✓ to submit", "incomplete");
+        }
+
+        function showAnswerFeedback(message, kind, icon) {
+            const answerMessageElement = document.getElementById("answerMessage");
+            if (!answerMessageElement) {
+                return;
             }
 
-            answerMessageElement.innerHTML = answerMessage;
-            updateCount(isSuccess);
+            answerMessageElement.classList.remove("success", "fail", "muted");
+            if (kind === "success") {
+                answerMessageElement.classList.add("success");
+            } else if (kind === "fail") {
+                answerMessageElement.classList.add("fail");
+            } else {
+                answerMessageElement.classList.add("muted");
+            }
+
+            answerMessageElement.textContent = "";
+            if (icon) {
+                const iconElement = document.createElement("span");
+                iconElement.className = "answer-message-icon";
+                iconElement.setAttribute("aria-hidden", "true");
+                iconElement.textContent = icon;
+                answerMessageElement.appendChild(iconElement);
+            }
+            answerMessageElement.appendChild(document.createTextNode(message));
         }
 
         function updateCount(isSuccess) {
@@ -738,9 +777,7 @@
             const total = timedSessionCorrect + timedSessionWrong + timedSessionSkip;
             const message = 'Time\'s up! You got ' + timedSessionCorrect + ' correct out of ' + total + ' questions.';
             
-            answerMessage.classList.remove('fail', 'muted');
-            answerMessage.classList.add('success');
-            answerMessage.innerHTML = message;
+            showAnswerFeedback(message, 'success');
             
             // Announce to screen readers
             const liveRegion = document.getElementById('ariaLiveRegion');

@@ -75,8 +75,9 @@ Core files:
 
 - Removes one visual element (or element set) per wrong answer/skip
 - Elements fade out smoothly when removed
-- When the total of wrongCount + skipCount reaches X, all visuals are reset and counts reset to zero
+- When the total of wrongCount + skipCount reaches X, all visuals are reset and visual counts reset to zero
 - Correct answers reset both wrongCount and skipCount to zero (for visualization rendering only)
+- The scoreboard keeps the session totals for correct, wrong, and skipped answers
 
 ### Collision Detection
 

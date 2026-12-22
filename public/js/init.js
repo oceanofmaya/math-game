@@ -530,6 +530,11 @@ document.addEventListener('DOMContentLoaded', function () {
     answerInput.addEventListener('focus', function () {
       scrollInputIntoView(this);
     });
+    answerInput.addEventListener('input', function () {
+      if (OceanOfMaya.MathGame) {
+        OceanOfMaya.MathGame.clearRetryFeedback();
+      }
+    });
   }
 
   // Handle min and max number input focus

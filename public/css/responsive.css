@@ -254,8 +254,8 @@
     
     #answerMessage {
         font-size: var(--font-size-xs);
-        min-height: calc(1em * var(--line-height-base));
-        margin-top: var(--spacing-xs);
+        min-height: calc(1em * var(--line-height-base) + var(--spacing-lg) * 2);
+        margin-top: var(--spacing-xl);
     }
     
     .operation-selector {
