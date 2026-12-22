@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.3.3" />
+    <meta name="version" content="1.3.4" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -36,24 +36,11 @@
   <body>
     <!-- Live region for screen reader announcements -->
     <div id="ariaLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    <h1 class="sr-only">Math Game</h1>
     <form id="gameForm" onsubmit="event.preventDefault();" role="main" aria-label="Math Game">
-      <fieldset class="game-header-fieldset">
-        <legend>
-          <h1>Math Game</h1>
-        </legend>
-        <div class="flex-container count-container" role="status" aria-label="Score">
-          <div>Correct:&nbsp;<span id="countCorrect" class="success" aria-label="Correct answers">0</span></div>
-          <div>&nbsp;Wrong:&nbsp;<span id="countWrong" class="fail" aria-label="Wrong answers">0</span></div>
-          <div>&nbsp;Skipped:&nbsp;<span id="countSkip" class="skip" aria-label="Skipped questions">0</span></div>
-          <div id="timerContainer" class="hidden">
-            <span>&nbsp;Time:&nbsp;</span>
-            <span id="timerDisplay" aria-label="Time remaining">0:00</span>
-          </div>
-        </div>
-      </fieldset>
       <div class="flex-container flex-direction-column">
         <div>
-          <fieldset>
+          <fieldset class="mode-fieldset">
             <legend>Mode</legend>
             <div class="mode-toggle-container" role="toolbar" aria-label="Game controls">
               <button type="button" id="gameModeButton" class="mode-button" aria-label="Game mode" aria-pressed="true">
@@ -103,6 +90,131 @@
               </button>
             </div>
           </fieldset>
+        </div>
+        <div>
+          <fieldset class="theme-fieldset">
+            <legend>Theme</legend>
+            <label for="visualThemeSelect" class="sr-only">Select visual theme</label>
+            <select id="visualThemeSelect" aria-label="Select visual theme">
+              <option value="" selected disabled>Choose theme to start playing</option>
+              <option value="firefly">Firefly</option>
+              <option value="jellyfish">Jellyfish</option>
+              <option value="pearl">Pearl</option>
+              <option value="mushroom">Mushroom</option>
+              <option value="maple">Maple</option>
+            </select>
+          </fieldset>
+        </div>
+        <div class="game-mode-fields play-area operation-area">
+          <fieldset class="operation-fieldset">
+            <legend>Operation</legend>
+            <div class="operation-selector" role="group" aria-label="Math operation">
+              <input
+                type="button"
+                class="operation-btn"
+                id="op-add"
+                value="+"
+                title="Addition"
+                aria-label="Addition"
+                aria-pressed="false"
+              />
+              <input
+                type="button"
+                class="operation-btn"
+                id="op-subtract"
+                value="−"
+                title="Subtraction"
+                aria-label="Subtraction"
+                aria-pressed="false"
+              />
+              <input
+                type="button"
+                class="operation-btn"
+                id="op-multiply"
+                value="×"
+                title="Multiplication"
+                aria-label="Multiplication"
+                aria-pressed="false"
+              />
+              <input
+                type="button"
+                class="operation-btn"
+                id="op-divide"
+                value="÷"
+                title="Division"
+                aria-label="Division"
+                aria-pressed="false"
+              />
+              <span class="separator" aria-hidden="true"></span>
+              <input
+                type="button"
+                class="operation-btn active"
+                id="op-mixed"
+                value="±"
+                title="Mixed Operations"
+                aria-label="Mixed Operations (random)"
+                aria-pressed="true"
+              />
+              <span class="separator" aria-hidden="true"></span>
+              <input
+                type="button"
+                class="operation-btn"
+                id="op-settings"
+                value="⚙"
+                title="Min / Max Number"
+                aria-label="Show min and max number settings"
+                aria-expanded="false"
+                aria-controls="rangeFieldset"
+              />
+              <input
+                type="button"
+                class="operation-btn"
+                id="op-reset"
+                value="↺"
+                title="Reset Counts"
+                aria-label="Reset score counts"
+              />
+            </div>
+          </fieldset>
+          <fieldset id="rangeFieldset" class="max-number-fieldset hidden">
+            <legend>Min / Max Number</legend>
+            <div class="range-input-row">
+              <div class="range-field">
+                <label for="minNumber">Min</label>
+                <input
+                  id="minNumber"
+                  type="number"
+                  value="1"
+                  placeholder="Min"
+                  aria-label="Minimum number for problems"
+                  min="1"
+                  max="999"
+                />
+              </div>
+              <div class="range-field">
+                <label for="maxNumber">Max</label>
+                <input
+                  id="maxNumber"
+                  type="number"
+                  value="20"
+                  placeholder="Max"
+                  aria-label="Maximum number for problems"
+                  min="1"
+                  max="999"
+                />
+              </div>
+              <input
+                type="button"
+                id="changeNumberRange"
+                value="Change"
+                title="Change minimum and maximum numbers"
+                aria-label="Apply minimum and maximum number change"
+              />
+            </div>
+            <div id="rangeMessage" class="range-message" role="status" aria-live="polite" aria-atomic="true"></div>
+          </fieldset>
+        </div>
+        <div>
           <fieldset id="helpContent" class="help-content hidden">
             <legend id="helpLegend">How to Play</legend>
             <div id="helpTextGame" class="help-text">
@@ -111,7 +223,7 @@
                 disabled until a theme is chosen.
               </p>
               <p>
-                <strong>Keypad:</strong> Use the Keypad panel at the bottom to enter answers with keys 0–9 and backspace
+                <strong>Keypad:</strong> Use the keypad in the Answer fieldset to enter answers with keys 0–9 and backspace
                 (⌫). This is especially helpful on mobile devices. You can also type in the answer box.
               </p>
               <p>
@@ -120,10 +232,11 @@
                 scene along the bottom of the Question fieldset.
               </p>
               <p>
-                <strong>Operations:</strong> Choose a specific operation (+, −, ×, ÷) or select <strong>±</strong> for
-                Mixed Operations mode, which randomly selects from all four operations for each question.
+                <strong>Operations:</strong> On the Operation row under Theme, choose a specific operation (+, −, ×, ÷)
+                or select <strong>±</strong> for Mixed Operations mode, which randomly selects from all four operations
+                for each question. The settings icon opens Min / Max Number under Operation.
               </p>
-              <p><strong>Min / Max Number:</strong> Sets the difficulty range (1-999). Min must be less than max. Change applies both values.</p>
+              <p><strong>Min / Max Number:</strong> The Question fieldset shows the active Min and Max at the top right. Use the settings icon on the Operation row to edit the range (1-999). Min must be less than max. Change applies both values. For division, min and max apply to the divisor and quotient.</p>
               <ul class="help-list">
                 <li><strong>+</strong> and <strong>×</strong>: Both numbers from min to max</li>
                 <li><strong>−</strong>: First number from min to max, second from min to the first number (no negatives)</li>
@@ -131,8 +244,8 @@
               </ul>
               <p>
                 <strong>Answer Feedback:</strong> The answer line shows Enter an answer while the box is empty, and
-                Press ✓ to submit after digits are typed. A correct answer shows Correct. A wrong answer shows Not
-                quite and lets you try again or skip. An empty submit does not count as wrong.
+                Press ✓ to submit after digits are typed. A correct answer shows Correct for 2 seconds. A wrong answer
+                shows Not quite and lets you try again or skip. An empty submit does not count as wrong.
               </p>
               <p>
                 <strong>Skip vs Wrong:</strong> Both remove one visual element. Wrong answers and skips add together.
@@ -141,7 +254,7 @@
                 submissions.
               </p>
               <p>
-                <strong>Timed Mode:</strong> Click the ⏱ button to start a 5-minute timed session. The timer begins
+                <strong>Timed Mode:</strong> Click the ⏱ button in Mode to start a 5-minute timed session. The timer begins
                 immediately and counts down. Answer as many questions as possible before time runs out. Click the ⏱
                 button again to stop the timer and reset. Switching to Sample pauses the timer; returning to Game
                 resumes it. Your timed session results will be shown when the timer ends.
@@ -161,53 +274,54 @@
             </div>
           </fieldset>
         </div>
-        <div class="game-mode-fields">
-          <div>
-            <fieldset>
-              <legend>Theme</legend>
-              <label for="visualThemeSelect" class="sr-only">Select visual theme</label>
-              <select id="visualThemeSelect" aria-label="Select visual theme">
-                <option value="" selected disabled>Choose theme to start playing</option>
-                <option value="firefly">Firefly</option>
-                <option value="jellyfish">Jellyfish</option>
-                <option value="pearl">Pearl</option>
-                <option value="mushroom">Mushroom</option>
-                <option value="maple">Maple</option>
-              </select>
-            </fieldset>
-          </div>
+        <div class="game-mode-fields effects-score-row">
           <fieldset id="visualHint">
             <legend>Effects</legend>
-            <div class="hint-content">
-              <div class="hint-message">Starting</div>
-              <div class="hint-description">New elements appear with each correct answer</div>
-              <div class="hint-progress-container"><div class="hint-progress" style="width: 0%;"></div></div>
+            <div class="hint-panel">
+              <div class="hint-content">
+                <div class="hint-message">Starting</div>
+                <div class="hint-description">New elements appear with each correct answer</div>
+                <div class="hint-progress-container"><div class="hint-progress" style="width: 0%;"></div></div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="score-fieldset">
+            <legend>Score</legend>
+            <div class="score-panel">
+              <div class="count-container" role="status" aria-label="Score">
+                <div class="score-item">
+                  <span class="score-label">Correct</span>
+                  <span id="countCorrect" class="score-value success" aria-label="Correct answers">0</span>
+                </div>
+                <div class="score-item">
+                  <span class="score-label">Wrong</span>
+                  <span id="countWrong" class="score-value fail" aria-label="Wrong answers">0</span>
+                </div>
+                <div class="score-item">
+                  <span class="score-label">Skipped</span>
+                  <span id="countSkip" class="score-value skip" aria-label="Skipped questions">0</span>
+                </div>
+                <div id="timerContainer" class="score-item hidden">
+                  <span class="score-label">Time</span>
+                  <span id="timerDisplay" class="score-value" aria-label="Time remaining">0:00</span>
+                </div>
+              </div>
             </div>
           </fieldset>
         </div>
         <div id="sampleModeFields" class="hidden">
-          <div>
-            <fieldset>
-              <legend>Theme</legend>
-              <label for="visualThemeSelectSample" class="sr-only">Select visual theme for sample mode</label>
-              <select id="visualThemeSelectSample" aria-label="Select visual theme for sample mode">
-                <option value="" selected disabled>Choose theme to start playing</option>
-                <option value="firefly">Firefly</option>
-                <option value="jellyfish">Jellyfish</option>
-                <option value="pearl">Pearl</option>
-                <option value="mushroom">Mushroom</option>
-                <option value="maple">Maple</option>
-              </select>
-            </fieldset>
-          </div>
           <fieldset id="sampleQuestionFieldset" class="question-fieldset">
             <legend id="sampleQuestionLegend">Question</legend>
-            <div class="question-display" aria-hidden="true">
-              <span>12</span>
-              <span>&nbsp;×&nbsp;</span>
-              <span>8</span>
+            <div class="question-panel">
+              <div class="question-copy">
+                <div class="question-display" aria-hidden="true">
+                  <span>12</span>
+                  <span>&nbsp;×&nbsp;</span>
+                  <span>8</span>
+                </div>
+              </div>
+              <div class="theme-scene" aria-hidden="true"></div>
             </div>
-            <div class="theme-scene" aria-hidden="true"></div>
           </fieldset>
           <fieldset>
             <legend>Theme Controls</legend>
@@ -272,113 +386,30 @@
           </fieldset>
         </div>
         <div class="game-mode-fields play-area">
-          <fieldset class="operation-fieldset">
-            <legend>Operation</legend>
-            <div class="operation-selector" role="group" aria-label="Math operation">
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-add"
-                value="+"
-                title="Addition"
-                aria-label="Addition"
-                aria-pressed="false"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-subtract"
-                value="−"
-                title="Subtraction"
-                aria-label="Subtraction"
-                aria-pressed="false"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-multiply"
-                value="×"
-                title="Multiplication"
-                aria-label="Multiplication"
-                aria-pressed="false"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-divide"
-                value="÷"
-                title="Division"
-                aria-label="Division"
-                aria-pressed="false"
-              />
-              <span class="separator" aria-hidden="true"></span>
-              <input
-                type="button"
-                class="operation-btn active"
-                id="op-mixed"
-                value="±"
-                title="Mixed Operations"
-                aria-label="Mixed Operations (random)"
-                aria-pressed="true"
-              />
-              <span class="separator" aria-hidden="true"></span>
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-reset"
-                value="↺"
-                title="Reset Counts"
-                aria-label="Reset score counts"
-              />
-            </div>
-          </fieldset>
-          <fieldset class="max-number-fieldset">
-            <legend>Min / Max Number</legend>
-            <div class="range-input-row">
-              <div class="range-field">
-                <label for="minNumber">Min</label>
-                <input
-                  id="minNumber"
-                  type="number"
-                  value="1"
-                  placeholder="Min"
-                  aria-label="Minimum number for problems"
-                  min="1"
-                  max="999"
-                />
-              </div>
-              <div class="range-field">
-                <label for="maxNumber">Max</label>
-                <input
-                  id="maxNumber"
-                  type="number"
-                  value="20"
-                  placeholder="Max"
-                  aria-label="Maximum number for problems"
-                  min="1"
-                  max="999"
-                />
-              </div>
-              <input
-                type="button"
-                id="changeNumberRange"
-                value="Change"
-                title="Change minimum and maximum numbers"
-                aria-label="Apply minimum and maximum number change"
-              />
-            </div>
-            <div id="rangeMessage" class="range-message" role="status" aria-live="polite" aria-atomic="true"></div>
-          </fieldset>
           <fieldset class="question-fieldset">
             <legend id="questionLegend">Question</legend>
-            <div class="question-display" aria-live="polite">
-              <span id="number1" aria-label="First number"></span>
-              <span id="operationSymbol" aria-hidden="true">&nbsp;×&nbsp;</span>
-              <span id="number2" aria-label="Second number"></span>
+            <div class="question-panel">
+              <div class="question-range" role="status" aria-live="polite" aria-atomic="true">
+                <div class="question-range-item">
+                  <span class="question-range-label">Min</span>
+                  <span id="minNumberDisplay" class="question-range-value">1</span>
+                </div>
+                <div class="question-range-item">
+                  <span class="question-range-label">Max</span>
+                  <span id="maxNumberDisplay" class="question-range-value">20</span>
+                </div>
+              </div>
+              <div class="question-copy">
+                <div class="question-display" aria-live="polite">
+                  <span id="number1" aria-label="First number"></span>
+                  <span id="operationSymbol" aria-hidden="true">&nbsp;×&nbsp;</span>
+                  <span id="number2" aria-label="Second number"></span>
+                </div>
+              </div>
+              <div class="theme-scene" aria-hidden="true"></div>
             </div>
-            <div class="theme-scene" aria-hidden="true"></div>
           </fieldset>
-          <fieldset class="answer-fieldset">
+          <fieldset class="answer-fieldset" id="keypadPanel">
             <legend>Answer</legend>
             <div class="input-action-row">
               <label for="answer" class="sr-only">Enter your answer</label>
@@ -398,9 +429,6 @@
               </div>
             </div>
             <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true">Enter an answer</div>
-          </fieldset>
-          <fieldset class="keypad-fieldset" id="keypadPanel">
-            <legend>Keypad</legend>
             <div id="keypadGrid" class="keypad-grid" role="group" aria-label="Number keypad">
               <button type="button" class="keypad-key" data-digit="1" aria-label="Enter 1" disabled>1</button>
               <button type="button" class="keypad-key" data-digit="2" aria-label="Enter 2" disabled>2</button>

@@ -228,7 +228,7 @@ Sample Mode provides an interactive way to test and preview visual themes withou
 - **Scene Preview**: The Sample Question fieldset shows the active theme scene along the bottom, independent of Birth, End, and Reset
 - **Element Count**: Changing the element count requires clicking "Birth" to apply the change
 - **Game Isolation**: Game handlers (correct/wrong/skip) are disabled in sample mode
-- **UI Switching**: Game UI elements (operation, math question, answer) are hidden in sample mode. Sample Mode has its own Question fieldset for the scene preview
+- **UI Switching**: Game UI elements (Operation, Effects, Score, math question, answer) are hidden in sample mode. The Theme fieldset stays under Mode. Sample Mode has its own Question fieldset for the scene preview
 - **Mode Toggle**: Use "Game" and "Sample" buttons to switch between modes
 
 ## Testing Your Theme

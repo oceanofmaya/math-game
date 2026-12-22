@@ -2,6 +2,20 @@
 
 ## Version 1
 
+### 1.3.4 - 2026-12-22
+
+#### UI/UX Improvements
+
+- Compacted the layout: Mode, Theme, and Operation stack above Effects and Score, then Question and Answer with the keypad
+- Hid the visible Math Game heading, kept Mode as the top fieldset, and showed Math Game with the version in the footer
+- Moved Min / Max Number behind a settings icon on Operation and showed the active range in Question
+- Hid Score in Sample while keeping the current score, and kept the timer in Mode
+- Made icon buttons square and the same size, showed Enter an answer as plain hint text, and kept Correct visible for 2 seconds
+
+#### Documentation
+
+- Updated How to Play, feature docs, and README screenshots for the current layout
+
 ### 1.3.3 - 2026-12-22
 
 #### Bug Fixes

@@ -21,9 +21,10 @@
         HISTORY_SIZE_RATIO: 0.75,
         DEFAULT_OPERATION: 'mixed',
         DEFAULT_THRESHOLD_X: 5,
+        TIMED_MODE_MINUTES: 5,
         
         // Timing Constants (in milliseconds)
-        CORRECT_ANSWER_DELAY: 1000,
+        CORRECT_ANSWER_DELAY: 2000,
         DEFAULT_NEXT_QUESTION_DELAY: 3000,
         FADE_OUT_DURATION: 1500,
         
@@ -132,7 +133,7 @@
         SCENE_LITTER_FLYER_SPACING: 70,
         
         // Application Version
-        VERSION: '1.3.3'
+        VERSION: '1.3.4'
     };
 
 })(typeof window !== 'undefined' ? window : this);
