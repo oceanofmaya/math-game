@@ -58,6 +58,7 @@
     --play-input-column: minmax(0, 1fr);
     --play-action-column: max-content;
     --keypad-key-height: 28px;
+    --line-height-base: 1.5;
     
     /* Transitions - Consistent Timing */
     --transition-fast: 0.2s ease;
@@ -94,7 +95,7 @@ body {
     text-align: center;
     overflow: auto;
     box-sizing: border-box;
-    line-height: 1.5;
+    line-height: var(--line-height-base);
     position: relative;
 }
 

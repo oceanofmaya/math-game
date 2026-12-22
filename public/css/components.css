@@ -546,7 +546,7 @@ h1 {
 }
 
 .play-area .answer-fieldset #answerMessage {
-    min-height: var(--spacing-xl);
+    min-height: calc(1em * var(--line-height-base));
     margin-top: var(--spacing-xs);
     width: 100%;
 }
@@ -809,10 +809,10 @@ fieldset .button-container {
 
 /* Answer Message */
 #answerMessage {
-    min-height: calc(var(--spacing-xl) + var(--spacing-xl));
+    min-height: calc(1em * var(--line-height-base));
     font-size: var(--font-size-base);
     margin-top: var(--spacing-xs);
-    line-height: 1.5;
+    line-height: var(--line-height-base);
     display: flex;
     align-items: center;
     justify-content: center;
