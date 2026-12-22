@@ -47,7 +47,7 @@ Each visual element consists of a **jellyfish**:
 - Wrong answers or skipped questions remove jellyfish from the display
 - Each wrong answer or skip removes one jellyfish (bell + tentacles)
 - Bell and tentacles fade out smoothly
-- When wrongCount or skipCount reaches X, all remaining jellyfish are removed and counts reset
+- When wrongCount + skipCount reaches X, all remaining jellyfish are removed and visual counts reset
 - Correct answers reset both wrongCount and skipCount to zero and create new jellyfish
 
 #### Color (count >= 2X)

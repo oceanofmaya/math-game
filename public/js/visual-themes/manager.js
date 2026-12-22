@@ -54,6 +54,7 @@
         countSkip: 0,
         X: Constants.DEFAULT_THRESHOLD_X || 5,
         colorsActivated: false, // Track if colors have been activated
+        visualsJustReset: false, // Track a full visual reset from wrong + skip
         sampleMode: false, // Track if we're in sample mode
         sampleElementBirthCount: 0, // Track birth count for sample element
 
@@ -67,10 +68,8 @@
                     this.currentTheme.reset();
                 }
             }
-            this.countCorrect = 0;
-            this.countWrong = 0;
-            this.countSkip = 0;
-            this.colorsActivated = false;
+            this.resetVisualCounts();
+            this.visualsJustReset = false;
             
             // Use theme registry for dynamic theme creation
             const themeConfig = ThemeRegistry[themeName];
@@ -180,21 +179,22 @@
             }
         },
 
-        syncCounts: function() {
-            if (global.OceanOfMaya && global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.getCounts) {
-                const counts = global.OceanOfMaya.MathGame.getCounts();
-                this.countCorrect = counts.correct || 0;
-                this.countWrong = counts.wrong || 0;
-                this.countSkip = counts.skip || 0;
-            }
+        // Scoreboard totals stay in MathGame. Visual counts are a separate streak:
+        // correct answers reset wrong/skip for rendering, and a full reset starts over.
+        resetVisualCounts: function() {
+            this.countCorrect = 0;
+            this.countWrong = 0;
+            this.countSkip = 0;
+            this.colorsActivated = false;
         },
 
         handleCorrectAnswer: function() {
             // Don't process if in sample mode
             if (this.sampleMode) return;
-            
-            // Sync counts from MathGame (which already incremented correct)
-            this.syncCounts();
+
+            this.visualsJustReset = false;
+            this.countCorrect++;
+            // Correct answers reset both wrongCount and skipCount to zero (visualization only)
             this.countWrong = 0;
             this.countSkip = 0;
 
@@ -239,61 +239,43 @@
         handleWrongAnswer: function() {
             // Don't process if in sample mode
             if (this.sampleMode) return;
-            
-            // Sync counts from MathGame (which already incremented wrong)
-            this.syncCounts();
+
+            this.visualsJustReset = false;
+            this.countWrong++;
 
             if (!this.currentTheme) return;
 
             this.currentTheme.end(1);
-
-            // Reset when total wrong + skip reaches X (not when either individually reaches X)
-            if ((this.countWrong + this.countSkip) >= this.X) {
-                this.currentTheme.reset();
-                this.countCorrect = 0;
-                this.countWrong = 0;
-                this.countSkip = 0;
-                this.colorsActivated = false;
-                // Force hint update after reset to show starting state
-                this.updateHint();
-                return;
-            }
-
-            this.updateHint();
+            this.resetVisualsIfMissLimitReached();
         },
 
         handleSkip: function() {
             // Don't process if in sample mode
             if (this.sampleMode) return;
-            
-            // Sync counts from MathGame (which already incremented skip)
-            this.syncCounts();
+
+            this.visualsJustReset = false;
+            this.countSkip++;
 
             if (!this.currentTheme) return;
 
             this.currentTheme.end(1);
+            this.resetVisualsIfMissLimitReached();
+        },
 
+        resetVisualsIfMissLimitReached: function() {
             // Reset when total wrong + skip reaches X (not when either individually reaches X)
             if ((this.countWrong + this.countSkip) >= this.X) {
                 this.currentTheme.reset();
-                this.countCorrect = 0;
-                this.countWrong = 0;
-                this.countSkip = 0;
-                this.colorsActivated = false;
-                // Force hint update after reset to show starting state
-                this.updateHint();
-                return;
+                this.resetVisualCounts();
+                this.visualsJustReset = true;
             }
 
             this.updateHint();
         },
 
         handleFactorChange: function() {
-            this.syncCounts();
-            this.countCorrect = 0;
-            this.countWrong = 0;
-            this.countSkip = 0;
-            this.colorsActivated = false;
+            this.resetVisualCounts();
+            this.visualsJustReset = false;
 
             if (this.currentTheme) {
                 this.currentTheme.reset();
@@ -314,7 +296,17 @@
                 this.hintSource = new global.OceanOfMaya.VisualThemes.BaseTheme();
             }
             const hintTheme = this.currentTheme || this.hintSource;
-            const hint = hintTheme.getHint(this.countCorrect, this.countWrong, this.countSkip, this.X);
+            let hint;
+            if (this.visualsJustReset) {
+                hint = {
+                    message: 'Elements Cleared',
+                    description: 'Wrong and skipped answers reached ' + this.X + '. New elements appear with correct answers.',
+                    type: 'warning',
+                    progress: 1
+                };
+            } else {
+                hint = hintTheme.getHint(this.countCorrect, this.countWrong, this.countSkip, this.X);
+            }
             
             // Get or create hint content container
             let hintContent = hintElement.querySelector('.hint-content');
@@ -379,8 +371,6 @@
 
         // Sample Mode Methods
         restoreGameVisuals: function() {
-            this.syncCounts();
-
             if (!this.currentTheme) {
                 this.updateHint();
                 return;
@@ -459,7 +449,6 @@
                     sampleFields.classList.add('visible');
                 }
                 // Keep the current score visible while sample mode is active
-                this.syncCounts();
                 if (global.OceanOfMaya.MathGame && global.OceanOfMaya.MathGame.refreshCount) {
                     global.OceanOfMaya.MathGame.refreshCount();
                 }

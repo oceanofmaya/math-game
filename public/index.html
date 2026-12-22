@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.3.2" />
+    <meta name="version" content="1.3.3" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -130,8 +130,15 @@
                 <li><strong>÷</strong>: Divisor and quotient from min to max, dividend is their product (whole numbers only)</li>
               </ul>
               <p>
-                <strong>Skip vs Wrong:</strong> Both remove visual elements. Use Skip when you don't know the answer;
-                Wrong is for incorrect submissions.
+                <strong>Answer Feedback:</strong> The answer line shows Enter an answer while the box is empty, and
+                Press ✓ to submit after digits are typed. A correct answer shows Correct. A wrong answer shows Not
+                quite and lets you try again or skip. An empty submit does not count as wrong.
+              </p>
+              <p>
+                <strong>Skip vs Wrong:</strong> Both remove one visual element. Wrong answers and skips add together.
+                After 5 combined wrong or skipped answers, every visual element disappears. A correct answer resets
+                that combined count. Your score stays. Use Skip when you don't know the answer; Wrong is for incorrect
+                submissions.
               </p>
               <p>
                 <strong>Timed Mode:</strong> Click the ⏱ button to start a 5-minute timed session. The timer begins
@@ -390,7 +397,7 @@
                 <input type="button" id="skipQuestion" value="⏭" title="Skip question" aria-label="Skip this question" disabled />
               </div>
             </div>
-            <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true">Enter an answer</div>
           </fieldset>
           <fieldset class="keypad-fieldset" id="keypadPanel">
             <legend>Keypad</legend>

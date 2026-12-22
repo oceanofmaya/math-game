@@ -168,19 +168,18 @@
                     return;
                 }
                 
-                const bellRect = bell.getBoundingClientRect();
-                // Only position tentacles if bell has valid dimensions (not at scale 0)
-                if (bellRect.width === 0 || bellRect.height === 0) {
+                // Use the same page coordinates as the bell. Viewport rectangles drift
+                // when the page is scrolled, which leaves tentacles sitting on the bell.
+                const bellLeft = Number.parseFloat(bell.style.left);
+                const bellTop = Number.parseFloat(bell.style.top);
+                const bellWidth = bell.offsetWidth;
+                const bellHeight = bell.offsetHeight;
+                if (!Number.isFinite(bellLeft) || !Number.isFinite(bellTop) || bellWidth === 0 || bellHeight === 0) {
                     if (tentaclePositioningActive) {
                         requestAnimationFrame(updateTentaclePositions);
                     }
                     return;
                 }
-                
-                const bellLeft = bellRect.left;
-                const bellTop = bellRect.top;
-                const bellHeight = bellRect.height;
-                const bellWidth = bellRect.width;
                 
                 tentacles.forEach((tentacle, index) => {
                     if (tentacle.parentNode && tentacleOffsets[index] !== undefined) {

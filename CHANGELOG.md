@@ -2,6 +2,23 @@
 
 ## Version 1
 
+### 1.3.3 - 2026-12-22
+
+#### Bug Fixes
+
+- Made combined wrong and skip counts reset visuals at 5, and kept a correct answer from carrying those misses forward
+- Kept jellyfish tentacles attached below the bell when the page is scrolled
+
+#### UI/UX Improvements
+
+- Explained visual reset in How to Play and showed Effects warnings as misses approach that reset
+- Updated answer feedback to Correct, Not quite, Enter an answer, and Press ✓ to submit
+- Gave the answer message more space above it and a tinted gradient background
+
+#### Documentation
+
+- Added a root AGENTS.md that points to the repository coding guidelines
+
 ### 1.3.2 - 2026-12-21
 
 #### UI/UX Improvements

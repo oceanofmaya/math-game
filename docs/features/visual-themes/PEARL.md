@@ -46,7 +46,7 @@ Each visual element consists of a **single pearl**:
 - Wrong answers or skipped questions remove pearls from the display
 - Each wrong answer or skip removes one pearl
 - Marbles fade out smoothly with rotation animation
-- When wrongCount or skipCount reaches X, all remaining pearls are removed and counts reset
+- When wrongCount + skipCount reaches X, all remaining pearls are removed and visual counts reset
 - Correct answers reset both wrongCount and skipCount to zero and create new pearls
 
 #### Color (count >= 2X)
