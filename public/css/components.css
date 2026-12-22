@@ -387,50 +387,6 @@ h1 {
     justify-content: center;
 }
 
-.keypad-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    margin-bottom: var(--spacing-md);
-}
-
-.keypad-fieldset.keypad-collapsed .keypad-toolbar {
-    margin-bottom: 0;
-}
-
-.keypad-toggle {
-    min-height: var(--keypad-key-height);
-    height: var(--keypad-key-height);
-    padding: 0 var(--spacing-xl);
-    margin: 0;
-    background-color: transparent;
-    color: var(--color-text-secondary);
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--radius-lg);
-    font-size: var(--font-size-xs);
-    font-weight: 400;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.keypad-toggle:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: var(--color-text-secondary);
-    color: var(--color-text-primary);
-}
-
-.keypad-toggle:focus-visible {
-    outline: var(--focus-outline-width) solid var(--focus-outline-color);
-    outline-offset: var(--focus-outline-offset);
-}
-
 .keypad-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -446,8 +402,8 @@ h1 {
     padding: 0;
     margin: 0;
     background-color: transparent;
-    color: var(--color-text-primary);
-    border: 1px solid var(--color-gray-300);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-gray-400);
     border-radius: var(--radius-lg);
     font-size: var(--font-size-md);
     font-weight: 400;
@@ -462,10 +418,20 @@ h1 {
     -webkit-tap-highlight-color: transparent;
 }
 
+.keypad-key[data-digit] {
+    color: var(--color-text-tertiary);
+    border-color: var(--color-gray-500);
+}
+
 .keypad-key:hover:not(:disabled) {
     background-color: rgba(255, 255, 255, 0.1);
     border-color: var(--color-text-secondary);
     color: var(--color-text-primary);
+}
+
+.keypad-key[data-digit]:hover:not(:disabled) {
+    color: var(--color-text-secondary);
+    border-color: var(--color-gray-400);
 }
 
 .keypad-key:focus-visible {

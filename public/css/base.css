@@ -119,8 +119,7 @@ body.suppress-scrollbars {
     button:hover,
     .operation-btn:hover,
     .mode-button:hover,
-    .keypad-key:hover,
-    .keypad-toggle:hover {
+    .keypad-key:hover {
         transform: none;
     }
 }

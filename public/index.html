@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.3.0" />
+    <meta name="version" content="1.3.1" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -112,8 +112,7 @@
               </p>
               <p>
                 <strong>Keypad:</strong> Use the Keypad panel at the bottom to enter answers with keys 0–9 and backspace
-                (⌫). This is especially helpful on mobile devices. You can also type in the answer box. The Keypad starts
-                hidden; use Show to open it and Hide to collapse it again.
+                (⌫). This is especially helpful on mobile devices. You can also type in the answer box.
               </p>
               <p>
                 <strong>Visual Effects:</strong> Correct answers create visual elements. They start grayscale and become
@@ -393,22 +392,9 @@
             </div>
             <div id="answerMessage" class="muted" role="status" aria-live="polite" aria-atomic="true"></div>
           </fieldset>
-          <fieldset class="keypad-fieldset keypad-collapsed" id="keypadPanel">
+          <fieldset class="keypad-fieldset" id="keypadPanel">
             <legend>Keypad</legend>
-            <div class="keypad-toolbar">
-              <button
-                type="button"
-                id="keypadToggle"
-                class="keypad-toggle"
-                title="Show keypad"
-                aria-label="Show keypad"
-                aria-expanded="false"
-                aria-controls="keypadGrid"
-              >
-                Show
-              </button>
-            </div>
-            <div id="keypadGrid" class="keypad-grid hidden" role="group" aria-label="Number keypad">
+            <div id="keypadGrid" class="keypad-grid" role="group" aria-label="Number keypad">
               <button type="button" class="keypad-key" data-digit="1" aria-label="Enter 1" disabled>1</button>
               <button type="button" class="keypad-key" data-digit="2" aria-label="Enter 2" disabled>2</button>
               <button type="button" class="keypad-key" data-digit="3" aria-label="Enter 3" disabled>3</button>

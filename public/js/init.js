@@ -261,36 +261,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  const keypadPanel = document.getElementById('keypadPanel');
-  const keypadGrid = document.getElementById('keypadGrid');
-  const keypadToggle = document.getElementById('keypadToggle');
-
-  function setKeypadVisible(isVisible) {
-    if (!keypadPanel || !keypadGrid || !keypadToggle) {
-      return;
-    }
-    keypadPanel.classList.toggle('keypad-collapsed', !isVisible);
-    keypadGrid.classList.toggle('hidden', !isVisible);
-    keypadToggle.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
-    keypadToggle.textContent = isVisible ? 'Hide' : 'Show';
-    keypadToggle.title = isVisible ? 'Hide keypad' : 'Show keypad';
-    keypadToggle.setAttribute('aria-label', isVisible ? 'Hide keypad' : 'Show keypad');
-  }
-
-  if (keypadToggle) {
-    setKeypadVisible(false);
-    keypadToggle.addEventListener('click', function () {
-      const isVisible = keypadToggle.getAttribute('aria-expanded') !== 'true';
-      setKeypadVisible(isVisible);
-    });
-    keypadToggle.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        keypadToggle.click();
-      }
-    });
-  }
-
   if (changeNumberRange) {
     changeNumberRange.addEventListener('click', function () {
       if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.changeNumberRange();

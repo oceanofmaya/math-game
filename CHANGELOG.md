@@ -2,6 +2,17 @@
 
 ## Version 1
 
+### 1.3.1 - 2026-12-21
+
+#### UI/UX Improvements
+
+- Always showed the Keypad and removed Show/Hide so the panel is shorter
+- Muted the Keypad number keys
+
+#### Documentation
+
+- Updated README screenshots for the current layout
+
 ### 1.3.0 - 2026-12-21
 
 #### Features
