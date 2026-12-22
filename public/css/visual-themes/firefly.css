@@ -180,3 +180,71 @@
         0 0 24px rgba(255,200,100,0.5);
 }
 
+/* Firefly scene: a layered dusk meadow with wind moving through the grass */
+.firefly-scene {
+    background: linear-gradient(to top, rgba(14, 38, 20, 0.72), rgba(22, 54, 30, 0.2) 60%, transparent);
+}
+
+.firefly-scene-back-root { stop-color: #10291a; }
+.firefly-scene-back-tip { stop-color: #2b5a30; }
+.firefly-scene-mid-root { stop-color: #173f1f; }
+.firefly-scene-mid-tip { stop-color: #4f8f3c; }
+.firefly-scene-front-root { stop-color: #215a25; }
+.firefly-scene-front-tip { stop-color: #a6d56a; }
+
+.firefly-scene-clump,
+.firefly-scene-reed {
+    transform-origin: 0 0;
+    animation: firefly-scene-sway 4.2s ease-in-out infinite;
+}
+
+.firefly-scene-clump-back {
+    opacity: 0.85;
+}
+
+.firefly-scene-reed {
+    animation-name: firefly-scene-reed-sway;
+}
+
+.firefly-scene-reed-stem {
+    fill: none;
+    stroke: #5f7d3c;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+.firefly-scene-reed-head {
+    fill: #c7a46a;
+}
+
+/* A light idle stir, at a different pace for every clump; gusts are added by the scene script */
+@keyframes firefly-scene-sway {
+    0%, 100% {
+        transform: rotate(-2deg) skewX(1.5deg);
+    }
+    30% {
+        transform: rotate(2.5deg) skewX(-3deg);
+    }
+    52% {
+        transform: rotate(0.5deg) skewX(0deg);
+    }
+    74% {
+        transform: rotate(3.5deg) skewX(-4deg);
+    }
+}
+
+@keyframes firefly-scene-reed-sway {
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+    30% {
+        transform: rotate(2deg);
+    }
+    52% {
+        transform: rotate(0.5deg);
+    }
+    74% {
+        transform: rotate(3deg);
+    }
+}
+

@@ -1,21 +1,21 @@
 # Visual Themes System
 
-The Visual Themes system provides a framework for adding visual effects to the multiplication game based on player performance. Visual effects are triggered by correct and incorrect answers, with different effects at various count thresholds.
+The Visual Themes system provides a framework for adding visual effects to the multiplication game based on player performance. Visual effects are triggered by correct and incorrect answers, with different effects at various count thresholds. Each theme also has a scene: a background animation in the bottom third of the Question fieldset.
 
 ## Architecture
 
 ### Components
 
-1. **Base Theme** (`OceanOfMaya.VisualThemes.BaseTheme`): A base class providing common functionality for managing visual elements
-2. **Visual Theme Implementations**: Specific visual themes (e.g., `Jellyfish`, `Firefly`) that extend the base functionality
-3. **Visual Manager** (`OceanOfMaya.VisualThemes.Manager`): Orchestrates visual effects based on game state
+1. **Base Theme** (`OceanOfMaya.VisualThemes.BaseTheme`): A base class providing common functionality for managing visual elements and scene lifecycle
+2. **Visual Theme Implementations**: Specific visual themes (e.g., `Jellyfish`, `Firefly`) that extend the base functionality, including a theme scene
+3. **Visual Manager** (`OceanOfMaya.VisualThemes.Manager`): Orchestrates visual effects based on game state and mounts the active theme scene
 
 ### File Structure
 
 Visual theme files are organized as follows:
 
-- **JavaScript**: `public/js/visual-themes/[theme-name].js` - Theme implementations extending BaseTheme
-- **CSS**: `public/css/visual-themes/[theme-name].css` - Theme-specific styles and animations
+- **JavaScript**: `public/js/visual-themes/[theme-name].js` - Theme implementations extending BaseTheme, including the theme scene
+- **CSS**: `public/css/visual-themes/[theme-name].css` - Theme-specific styles, animations, and scene
 - **Music**: `public/sounds/music/[theme-name]-theme.mp3` - Optional theme music files
 - **Documentation**: `docs/features/visual-themes/[THEME_NAME].md` - Theme documentation
 
@@ -26,6 +26,16 @@ Core files:
 - `style.css` - Shared styles (UI, hints, etc.)
 
 ## Rules and Behavior
+
+### Scene
+
+- Each theme has an associated scene that appears as soon as the theme is selected
+- The scene sits in the bottom third of the Question fieldset, behind the question text
+- The Game Question legend stays `Question`. In Sample, the Question legend adds the theme scene in parentheses after a theme is selected, such as `Question (Firefly scene)`
+- Scene animation is independent of Birth, Age, Color, Pulse, End, and Reset for floating theme elements
+- Switching themes stops the previous scene and starts the new one
+- Sample Mode shows the same scene in its Question fieldset
+- Scene markup, styles, and animation live in that theme's JavaScript and CSS files
 
 ### Default Threshold
 
@@ -121,8 +131,10 @@ To create a new visual theme:
    - `color(count, currentCount, thresholdX)` - Apply color to aged elements only
    - `pulse(count, currentCount, thresholdX)` - Apply pulse to aged elements only
    - `getHint()` - Provide theme-specific hints
+   - `startScene(container)` - Build and start the theme scene in the Question fieldset host
+   - `stopScene()` - Stop the scene and clear timers (BaseTheme provides the default cleanup)
 
-3. Create `public/css/visual-themes/[theme-name].css` for theme-specific styles and animations
+3. Create `public/css/visual-themes/[theme-name].css` for theme-specific styles, animations, and scene
 
 4. Register theme in `ThemeRegistry` in `public/js/visual-themes/manager.js`:
 
@@ -165,7 +177,7 @@ To create a new visual theme:
 
     **Note**: If you add theme music, place the music file in `public/sounds/music/` and ensure it's properly licensed (CC0, CC-BY, or public domain). See `docs/features/sounds/README.md` for music sources and licensing information.
 
-8. Create documentation in `docs/features/visual-themes/MYTHEME.md`
+8. Create documentation in `docs/features/visual-themes/MYTHEME.md`, including the theme scene
 
 ## Integration
 
@@ -196,7 +208,7 @@ Sample Mode provides an interactive way to test and preview visual themes withou
 ### Using Sample Mode
 
 1. **Enable Sample Mode**: Click the "Sample" button at the top of the interface
-2. **Select Theme**: Choose a theme from the dropdown (works in both game and sample mode)
+2. **Select Theme**: Choose a theme from the dropdown (works in both game and sample mode). The Question fieldset then shows that theme's scene
 3. **Set Element Count**: Use the "Elements" dropdown to select how many elements to create (1-20)
 4. **Test Effects**: Use the sample control buttons to test each lifecycle stage:
    - **Birth**: Creates elements (grayscale) - click this after changing the element count to apply changes
@@ -211,19 +223,21 @@ Sample Mode provides an interactive way to test and preview visual themes withou
 
 - **Multiple Elements**: Can display 1-20 elements simultaneously (controlled by "Elements" dropdown)
 - **Independent Testing**: Each button can be clicked independently to test specific effects
-- **Theme Switching**: Changing themes in sample mode automatically resets all elements and plays the new theme's music
+- **Theme Switching**: Changing themes in sample mode automatically resets all elements, starts the new theme scene, and plays the new theme's music
+- **Scene Preview**: The Sample Question fieldset shows the active theme scene along the bottom, independent of Birth, End, and Reset
 - **Element Count**: Changing the element count requires clicking "Birth" to apply the change
 - **Game Isolation**: Game handlers (correct/wrong/skip) are disabled in sample mode
-- **UI Switching**: Game UI elements (counts, operation, math question) are hidden in sample mode
+- **UI Switching**: Game UI elements (operation, math question, answer) are hidden in sample mode. Sample Mode has its own Question fieldset for the scene preview
 - **Mode Toggle**: Use "Game" and "Sample" buttons to switch between modes
 
 ## Testing Your Theme
 
 1. Add your theme to the dropdown in `index.html`
 2. Enable **Sample Mode** to test individual effects
-3. Use sample mode buttons to test each lifecycle stage:
+3. Confirm the Question fieldset shows the theme scene after selecting the theme
+4. Use sample mode buttons to test each lifecycle stage:
    - Birth, Age, Color, Pulse, Color Wave, End
-4. Switch back to game mode to test full integration:
+5. Switch back to game mode to test full integration:
    - Answer questions to trigger visual effects at different thresholds
    - Test wrong answers and skips to verify end behavior
    - Test factor changes to verify reset behavior

@@ -1,22 +1,32 @@
 # Maple Visual Theme
 
-The "maple" theme creates an autumnal, magical atmosphere with maple leaves that float gracefully in a varied breeze, swirling and dancing throughout the screen like autumn leaves caught in a gentle wind.
+The "maple" theme creates an autumnal, magical atmosphere with maple leaves that float gracefully in a varied breeze, swirling and dancing throughout the screen like autumn leaves caught in a gentle wind. A scene of fallen leaves sits along the bottom of the Question fieldset.
 
 ## Visual Design
+
+### Scene
+
+- A bed of fallen maple leaves lies along the bottom of the Question fieldset
+- Gusts cross from left to right at random intervals. Each gust has its own strength and speed, reaches only part of the pile, and rustles only some of the leaves it passes
+- A gust may carry off some of the loose leaves resting on the pile. New leaves later drift down and settle somewhere else
+- The scene leaves and the floating maple leaves share one leaf shape
+- The scene appears when the Maple theme is selected and stays independent of maple leaf Birth, End, and Reset
 
 ### Elements
 
 Each visual element is a **single maple leaf**:
 
-- **Maple Leaf**: Classic 5-lobed maple leaf shape (40-95px) with natural autumn colors
-- **SVG-Based Design**: Inline SVG with refined path data for authentic maple leaf silhouette
-- **Natural Proportions**: Leaves are 20% wider than tall (1.2:1 ratio) for realistic appearance
-- **Enhanced Detail**: Radial gradients, texture overlays, and detailed vein structure create depth and realism
+- **Maple Leaf**: Pointed maple leaf shape (40-95px) with natural autumn colors, the same shape as the leaves in the scene
+- **SVG-Based Design**: Inline SVG with a pointed outline, a dark edge, and three veins (midrib and two side veins)
+- **Proportions**: Leaves are as wide as they are tall
+- **Colour Blend**: A radial gradient blends the leaf's two autumn colours from the centre outwards
 - **Color Palette**: Autumn, natural colors:
-  - Reds (`#DC143C`, `#CD5C5C`, `#B22222`)
-  - Oranges (`#FF8C00`, `#FF7F50`, `#FF6347`)
-  - Yellows (`#FFD700`, `#FFA500`, `#FFD700`)
-  - Browns (`#8B4513`, `#A0522D`, `#CD853F`)
+  - Red (`#c4412b`)
+  - Orange (`#df7a26`)
+  - Gold (`#e6b03c`)
+  - Brown (`#a3562b`)
+  - Russet (`#8c3020`)
+  - These are the same five colours as the leaves in the scene
 
 ### Behaviors
 
@@ -80,8 +90,8 @@ Each visual element is a **single maple leaf**:
 ### Styling
 
 - **Maple Leaf Size**: Large (40-95px) - highly visible and impactful
-- **SVG-Based Shape**: Inline SVG with refined 5-lobed path for authentic maple leaf silhouette
-- **Natural Texture**: Radial gradients, texture overlays, and detailed vein structure (primary midrib + 8 branching veins)
+- **SVG-Based Shape**: Inline SVG with the pointed maple leaf outline shared with the scene
+- **Edge and Veins**: Dark outline with a midrib and two side veins
 - **Enhanced Shadows**: Multiple drop-shadow layers create depth and warm glow
 - **Grayscale Start**: All new maple leaves begin in grayscale (50% opacity)
 - **Autumn Effect**: Warm, seasonal colors with dynamic RGB mixing for natural color distribution
@@ -102,8 +112,8 @@ Each visual element is a **single maple leaf**:
 
 ## Technical Details
 
-- **SVG Rendering**: Inline SVG with viewBox (0 0 1000 1000) for scalable, crisp rendering
-- **Multi-layered Gradients**: Radial gradients for depth, texture overlays for natural appearance
+- **SVG Rendering**: Inline SVG with the leaf outline in a 20 x 20 box, for scalable, crisp rendering
+- **Gradient**: One radial gradient driven by the leaf's colour variables
 - **Physics Simulation**: Sophisticated multi-layered breeze system with 5 vertical and 5 horizontal force layers
 - **RequestAnimationFrame**: Smooth 60fps animations for all movement and rotation
 - **Elements are removed from DOM**: When ended to prevent memory leaks

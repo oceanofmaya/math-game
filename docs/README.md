@@ -34,13 +34,14 @@ Core game functionality and question generation:
 
 ### Visual Themes
 
-The visual themes system provides extensible visual feedback based on player performance:
+The visual themes system provides extensible visual feedback based on player performance. Each theme includes floating elements and a scene in the Question fieldset:
 
 - [Visual Themes Framework](features/visual-themes/README.md) - Complete guide to the visual themes system
 - [Jellyfish Theme](features/visual-themes/JELLYFISH.md) - Documentation for the Jellyfish theme implementation
 - [Firefly Theme](features/visual-themes/FIREFLY.md) - Documentation for the Firefly theme implementation
 - [Pearl Theme](features/visual-themes/PEARL.md) - Documentation for the Pearl theme implementation
 - [Mushroom Theme](features/visual-themes/MUSHROOM.md) - Documentation for the Mushroom theme implementation
+- [Maple Theme](features/visual-themes/MAPLE.md) - Documentation for the Maple theme implementation
 
 ### Sound System
 

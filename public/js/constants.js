@@ -102,8 +102,37 @@
         // Below this width, theme padding is reduced proportionally or capped
         VISUAL_ELEMENT_MIN_VIEWPORT_WIDTH_FOR_FULL_PADDING: 768,
         
+        // Theme Scene
+        // Scenes are drawn for a reference height (px) and scaled within these limits
+        SCENE_SIZE_REFERENCE: 80,
+        SCENE_SCALE_MIN: 0.6,
+        SCENE_SCALE_MAX: 1.25,
+        // Random pause between scene events such as gusts, currents, and the oyster opening
+        SCENE_EVENT_PAUSE_MIN_MS: 1500,
+        SCENE_EVENT_PAUSE_MAX_MS: 7000,
+        // Firefly meadow: px between grass clumps and between reeds
+        SCENE_MEADOW_CLUMP_SPACING: 7,
+        SCENE_MEADOW_REED_SPACING: 58,
+        // Pearl seabed: sand height ratio, shell radius ratio, shell position ratio, px between bubbles
+        SCENE_SEABED_SAND_RATIO: 0.3,
+        SCENE_SEABED_SHELL_RATIO: 0.4,
+        SCENE_SEABED_SHELL_POSITION: 0.66,
+        SCENE_SEABED_BUBBLE_SPACING: 46,
+        // Jellyfish underwater: px between kelp clumps, bubbles, and plankton specks
+        SCENE_KELP_SPACING: 30,
+        SCENE_KELP_SEGMENTS: 6,
+        SCENE_KELP_SEGMENT_LAG_S: 0.5,
+        SCENE_KELP_BUBBLE_SPACING: 60,
+        SCENE_PLANKTON_SPACING: 12,
+        // Mushroom forest floor: px between ferns and between mushrooms
+        SCENE_FOREST_FERN_SPACING: 84,
+        SCENE_FOREST_MUSHROOM_SPACING: 52,
+        // Maple leaf litter: px between leaves and between loose leaves
+        SCENE_LITTER_LEAF_SPACING: 7,
+        SCENE_LITTER_FLYER_SPACING: 70,
+        
         // Application Version
-        VERSION: '1.2.9'
+        VERSION: '1.3.0'
     };
 
 })(typeof window !== 'undefined' ? window : this);

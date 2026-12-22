@@ -1,8 +1,15 @@
 # Firefly Visual Theme
 
-The "firefly" theme creates a warm, nostalgic atmosphere with small glowing orbs that drift organically and pulse with gentle bioluminescent light.
+The "firefly" theme creates a warm, nostalgic atmosphere with small glowing orbs that drift organically and pulse with gentle bioluminescent light. A dusk meadow scene, with wind moving through layered grass, sits along the bottom of the Question fieldset.
 
 ## Visual Design
+
+### Scene
+
+- A dusk meadow fills the bottom third of the Question fieldset, with three layers of grass (darker behind, lighter in front) and a few taller reeds
+- The grass sways gently at rest, each clump at its own pace
+- Gusts arrive at random intervals. Each gust has its own strength, speed, and direction, and bends the grass in a wave as it crosses
+- The scene appears when the Firefly theme is selected and stays independent of firefly Birth, End, and Reset
 
 ### Elements
 

@@ -59,8 +59,13 @@
 
         initialize: function(themeName) {
             // Reset current theme before switching to new one
-            if (this.currentTheme && this.currentTheme.reset) {
-                this.currentTheme.reset();
+            if (this.currentTheme) {
+                if (this.currentTheme.stopScene) {
+                    this.currentTheme.stopScene();
+                }
+                if (this.currentTheme.reset) {
+                    this.currentTheme.reset();
+                }
             }
             this.countCorrect = 0;
             this.countWrong = 0;
@@ -84,6 +89,57 @@
             
             // Update sample element dropdown to reflect current capacity
             this.updateSampleElementDropdown();
+            this.updateQuestionLegend(themeName);
+            this.mountScene();
+        },
+
+        getThemeDisplayName: function(themeName) {
+            if (!themeName) {
+                return '';
+            }
+            return themeName.charAt(0).toUpperCase() + themeName.slice(1);
+        },
+
+        updateQuestionLegend: function(themeName) {
+            const displayName = this.getThemeDisplayName(themeName);
+            const gameLegend = document.getElementById('questionLegend');
+            const sampleLegend = document.getElementById('sampleQuestionLegend');
+            if (gameLegend) {
+                gameLegend.textContent = 'Question';
+            }
+            if (sampleLegend) {
+                sampleLegend.textContent = displayName ? 'Question (' + displayName + ' scene)' : 'Question';
+            }
+        },
+
+        clearSceneHosts: function() {
+            document.querySelectorAll('.theme-scene').forEach(function(host) {
+                host.innerHTML = '';
+                host.removeAttribute('data-scene');
+            });
+        },
+
+        getSceneHost: function() {
+            if (this.sampleMode) {
+                const sampleFieldset = document.getElementById('sampleQuestionFieldset');
+                return sampleFieldset ? sampleFieldset.querySelector('.theme-scene') : null;
+            }
+            const gameFieldset = document.querySelector('.play-area .question-fieldset');
+            return gameFieldset ? gameFieldset.querySelector('.theme-scene') : null;
+        },
+
+        mountScene: function() {
+            if (this.currentTheme && this.currentTheme.stopScene) {
+                this.currentTheme.stopScene();
+            }
+            this.clearSceneHosts();
+            if (!this.currentTheme || !this.currentTheme.startScene) {
+                return;
+            }
+            const host = this.getSceneHost();
+            if (host) {
+                this.currentTheme.startScene(host);
+            }
         },
 
         setX: function(value) {
@@ -436,6 +492,8 @@
                     global.OceanOfMaya.MathGame.resumeTimer();
                 }
             }
+
+            this.mountScene();
         },
 
         toggleSampleMode: function() {

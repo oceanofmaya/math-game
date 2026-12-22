@@ -708,3 +708,103 @@
         inset 0 2px 3px rgba(255,255,255,0.15);
 }
 
+/* Mushroom scene: a forest floor with moss, ferns, small mushrooms, and drifting spores */
+.mushroom-scene {
+    background: linear-gradient(to top, rgba(34, 44, 22, 0.72), rgba(52, 60, 30, 0.2) 62%, transparent);
+}
+
+.mushroom-scene-moss-top { stop-color: #7fa044; }
+.mushroom-scene-moss-deep { stop-color: #2c3f1c; }
+
+.mushroom-scene-moss-back {
+    fill: #34491f;
+}
+
+.mushroom-scene-frond {
+    transform-origin: 0 0;
+    animation: mushroom-scene-frond-sway 6s ease-in-out infinite;
+}
+
+.mushroom-scene-frond-stem {
+    fill: none;
+    stroke: #3f6a2a;
+    stroke-width: 0.8;
+    stroke-linecap: round;
+}
+
+.mushroom-scene-pinna {
+    fill: #5c9440;
+}
+
+.mushroom-scene-shroom {
+    transform-origin: 0 0;
+    animation: mushroom-scene-shroom-sway 6s ease-in-out infinite;
+}
+
+.mushroom-scene-stalk {
+    fill: #ece1c8;
+}
+
+.mushroom-scene-gills {
+    fill: #b79c78;
+}
+
+.mushroom-scene-top-red {
+    fill: #b8402e;
+}
+
+.mushroom-scene-top-tan {
+    fill: #c99a5c;
+}
+
+.mushroom-scene-top-brown {
+    fill: #8a5634;
+}
+
+.mushroom-scene-dot {
+    fill: rgba(255, 246, 226, 0.85);
+}
+
+.mushroom-scene-spore {
+    fill: #f3e9b8;
+    opacity: 0;
+    transform-origin: 0 0;
+    animation: mushroom-scene-spore-drift 8s ease-out infinite;
+}
+
+@keyframes mushroom-scene-frond-sway {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3.5deg);
+    }
+}
+
+@keyframes mushroom-scene-shroom-sway {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+    50% {
+        transform: rotate(2.5deg);
+    }
+}
+
+@keyframes mushroom-scene-spore-drift {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    15% {
+        opacity: 0.85;
+    }
+    60% {
+        opacity: 0.6;
+        transform: translate(var(--spore-sway, 8px), calc(var(--scene-rise) * 0.4));
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--spore-drift, -4px), calc(var(--scene-rise) * 0.8));
+    }
+}
+

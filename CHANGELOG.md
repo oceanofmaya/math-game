@@ -2,6 +2,23 @@
 
 ## Version 1
 
+### 1.3.0 - 2026-12-21
+
+#### Features
+
+- Added a scene for each visual theme in the Question fieldset, with varied timing so the scenes do not repeat in a fixed loop
+
+#### UI/UX Improvements
+
+- Matched the Maple theme leaves to the Maple scene
+- Shortened the play controls so they fit better on phones
+- Removed fieldset borders
+- Added a Question fieldset in Sample to preview the theme scene
+
+#### Documentation
+
+- Updated README screenshots for the current layout
+
 ### 1.2.9 - 2026-12-21
 
 #### UI/UX Improvements

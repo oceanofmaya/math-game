@@ -90,13 +90,13 @@ Or simply double-click `public/index.html` in your file manager.
 - **Keypad**: On-screen number keys at the bottom for entering answers, especially helpful on mobile; hidden by default with Show/Hide
 - **Configurable Difficulty**: Adjust the minimum and maximum number range (1-999)
 - **Duplicate Prevention**: Intelligent question generation ensures variety by avoiding recently asked questions
-- **Visual Feedback**: Five engaging visual themes that respond to your performance:
-  - **Jellyfish**: Organic jellyfish with flowing tentacles and graceful floating motion
-  - **Firefly**: Warm, bioluminescent orbs with organic wandering movement
-  - **Pearl**: Iridescent pearls with rolling and bouncing physics
-  - **Mushroom**: Natural, earthy mushrooms with gentle swaying motion
-  - **Maple**: Autumnal maple leaves with sophisticated breeze physics
-- **Sample Mode**: Interactive testing mode for visual themes - test visual effects without playing the game
+- **Visual Feedback**: Five engaging visual themes that respond to your performance. Each theme also shows a scene along the bottom of the Question fieldset:
+  - **Jellyfish**: Organic jellyfish with flowing tentacles and graceful floating motion, with an underwater scene of swaying kelp, rising bubbles, and passing fish
+  - **Firefly**: Warm, bioluminescent orbs with organic wandering movement, with a dusk meadow scene of grass moving in the wind
+  - **Pearl**: Iridescent pearls with rolling and bouncing physics, with a seabed scene where an oyster opens on a pearl
+  - **Mushroom**: Natural, earthy mushrooms with gentle swaying motion, with a forest floor scene of moss, ferns, and drifting spores
+  - **Maple**: Autumnal maple leaves with sophisticated breeze physics, with a scene of fallen leaves stirred by gusts
+- **Sample Mode**: Interactive testing mode for visual themes - test visual effects without playing the game, including a Question fieldset that previews the theme scene
 - **Theme Music**: Unique ambient music tracks for each visual theme that play automatically
 - **Score Tracking**: Track correct, wrong, and skipped answers
 
