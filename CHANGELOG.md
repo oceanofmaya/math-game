@@ -9,6 +9,10 @@
 - Reduced the maximum size of visual theme elements so they cover questions less, especially on phones with many elements
 - Made floating theme elements slightly more transparent so questions stay easier to read
 
+#### Documentation
+
+- Updated theme docs and README screenshots for the smaller, slightly more transparent elements
+
 ### 1.3.7 - 2026-12-23
 
 #### UI/UX Improvements
