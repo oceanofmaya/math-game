@@ -94,6 +94,7 @@ Each visual element is a **single maple leaf**:
 - **Edge and Veins**: Dark outline with a midrib and two side veins
 - **Enhanced Shadows**: Multiple drop-shadow layers create depth and warm glow
 - **Grayscale Start**: All new maple leaves begin in grayscale (50% opacity)
+- **Soft Opacity**: Aged maple leaves rest at 0.78 opacity so questions stay easier to read
 - **Autumn Effect**: Warm, seasonal colors with dynamic RGB mixing for natural color distribution
 - **No Container Artifacts**: Pure SVG rendering with no background, borders, or clipping
 

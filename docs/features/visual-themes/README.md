@@ -37,6 +37,11 @@ Core files:
 - Preview shows the same scene in its Question fieldset
 - Scene markup, styles, and animation live in that theme's JavaScript and CSS files
 
+### Size and Opacity
+
+- Each theme caps floating element size so questions stay easier to read, especially on phones with many elements
+- Floating elements rest at 0.78 opacity. Jellyfish bells use 0.7. Maple leaves start at 0.5 while grayscale. Firefly trails use 0.5
+
 ### Default Threshold
 
 - **X = 5** (default value, can be configured)

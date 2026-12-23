@@ -88,6 +88,7 @@ Each visual element consists of a **single pearl**:
 - **3D Depth**: Inset shadows and highlights create spherical appearance
 - **Patterns**: Three distinct pearl types (solid, swirl, cat's eye)
 - **Grayscale Start**: All new pearls begin in grayscale
+- **Soft Opacity**: Pearls rest at 0.78 opacity so questions stay easier to read
 - **Glass Highlights**: Bright highlight on top creates glass-like reflection
 
 ## User Experience

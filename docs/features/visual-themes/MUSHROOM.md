@@ -121,6 +121,7 @@ Each visual element consists of a **mushroom set**:
 - **Gills**: Realistic pattern visible underneath cap
 - **Spots**: Irregularly shaped dark spots on cap surface with varied sizes
 - **Grayscale Start**: All new mushrooms begin in grayscale
+- **Soft Opacity**: Mushrooms rest at 0.78 opacity so questions stay easier to read
 - **Natural Effect**: Earthy, organic appearance accurately simulates real forest mushrooms
 - **Pulse Animation**: Refined, natural pulse (1.18x scale) with subtle brightness transitions (1.0 → 1.08)
 - **Gentle Movement**: Slow, swaying motion creates a calming, natural feel

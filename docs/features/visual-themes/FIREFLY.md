@@ -83,8 +83,9 @@ Each visual element consists of a **paired set**:
 
 - **Firefly Size**: Small (8-16px) - compact and subtle
 - **Firefly Shape**: Perfect circle with radial gradient glow
-- **Trails**: Small circular particles (4-8px) with soft fade that trail behind
+- **Trails**: Small circular particles (4-8px) with soft fade that trail behind, at 0.5 opacity
 - **Grayscale Start**: All new fireflies begin in grayscale
+- **Soft Opacity**: Fireflies rest at 0.78 opacity so questions stay easier to read
 - **Bioluminescent Effect**: Warm, organic glow simulates natural firefly light
 - **Fast Movement**: Quick, darting motion creates a dynamic, energetic feel
 

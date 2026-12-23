@@ -36,7 +36,7 @@ Each visual element consists of a **jellyfish**:
 - Bell fades in with a scale animation from below
 - Tentacles appear with staggered timing (40ms delay between each)
 - Each jellyfish has a random size (bell: 25-45px)
-- Tentacles hang down from the bell and sway with water-like motion
+- Tentacles hang down from the bell (50-115px) and sway with water-like motion
 - Bell and tentacles move together as a paired unit
 - **Maximum capacity**: 3X jellyfish (oldest are removed when capacity is reached)
 - **Grayscale aging**: New jellyfish always start in grayscale and remain grayscale until X correct answers after their birth
@@ -95,7 +95,7 @@ Each visual element consists of a **jellyfish**:
 ### Styling
 
 - **Bell Shape**: Elliptical with flattened profile, creating a more subtle umbrella appearance without excessive depth
-- **Tentacles**: Thin, vertical lines with gradient opacity from top to bottom
+- **Tentacles**: Thin, vertical lines (50-115px) with gradient opacity from top to bottom, resting at 0.78 opacity
 - **Grayscale Start**: All new jellyfish begin in grayscale
 - **Bioluminescence**: Colorful jellyfish have enhanced glow effects simulating bioluminescence
 - **Reduced Opacity**: Bell uses 0.7 opacity (0.5-0.4 for pseudo-elements) for a more transparent, ethereal appearance while maintaining visibility
