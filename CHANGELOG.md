@@ -2,6 +2,12 @@
 
 ## Version 1
 
+### 1.3.6 - 2026-12-22
+
+#### UI/UX Improvements
+
+- Kept Score at the top on phones so it lines up with Effects
+
 ### 1.3.5 - 2026-12-22
 
 #### UI/UX Improvements
