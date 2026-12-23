@@ -133,7 +133,7 @@
         SCENE_LITTER_FLYER_SPACING: 70,
         
         // Application Version
-        VERSION: '1.3.6'
+        VERSION: '1.3.7'
     };
 
 })(typeof window !== 'undefined' ? window : this);

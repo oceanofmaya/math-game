@@ -2,6 +2,23 @@
 
 ## Version 1
 
+### 1.3.7 - 2026-12-23
+
+#### UI/UX Improvements
+
+- Compacted the layout: operations sit in Question, Min / Max uses a pencil icon, and a small Math Game heading sits above Mode
+- Restyled Mode as a Game / Preview choice, with How to Play behind ? on the right
+- Moved ♪ next to the Theme dropdown, and stacked the timed clock and Reset on the right of Score
+- Restyled the Theme dropdown and control icons, and kept the Theme dropdown from stretching on phones
+
+#### Accessibility Improvements
+
+- Raised text and control contrast to WCAG AA, and made questions, score, and timer easier for screen readers
+
+#### Documentation
+
+- Updated README screenshots for the current layout
+
 ### 1.3.6 - 2026-12-22
 
 #### UI/UX Improvements

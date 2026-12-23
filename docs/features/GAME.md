@@ -62,12 +62,13 @@ Question history is automatically reset when:
 - **Wrong Answers**: Counted independently
 - **Skipped Questions**: Tracked separately
 - **Visual Feedback**: Counts are displayed prominently and trigger visual theme effects
-- **Timed Mode**: The ⏱ button sits in the Mode fieldset. It starts a 5-minute session and shows Time in Score while the timer runs
+- **Reset**: The outlined eraser under the clock on the right of Score clears the correct, wrong, and skipped counts
+- **Timed Mode**: In Game, the outlined clock on the right of Score starts a 5-minute session and shows Time with the counts while the timer runs
 
 ## Configuration
 
-- **Number Range**: The Question fieldset shows the active Min and Max at the top right. The settings icon on the Operation row opens Min / Max Number. Min must be less than max.
-- **Operation Selection**: Switch between addition, subtraction, multiplication, and division from the Operation row under Theme. The settings icon on that row opens Min / Max Number under Operation
+- **Number Range**: The Question fieldset shows the active Min and Max at the top right, next to a pencil icon. The icon opens Min / Max Number under Question. Min must be less than max.
+- **Operation Selection**: Switch between addition, subtraction, multiplication, division, and mixed operations from the outlined icons on the left of Question
 - **Visual Themes**: Choose a visual theme from the Theme fieldset under Mode before playing (Jellyfish, Firefly, Pearl, Mushroom, Maple). Each theme shows a scene along the bottom of the Question fieldset
-- **Layout**: Mode holds Game, Sample, music, help, and the timer. Theme and Operation sit under it, then Effects and Score side by side, then Question and Answer with the keypad. The footer shows Math Game with the version
-- **Sample Mode**: Test visual themes without playing the game; switching modes keeps the current score and pauses/resumes an active timed session. The Theme fieldset stays under Mode. Operation, Effects, and Score are hidden in Sample. Sample Mode includes a Question fieldset to preview the theme scene
+- **Layout**: Mode holds the Game / Preview choice and the outlined help icon on the right. How to Play opens inside Mode. Theme sits under it with the music toggle next to the dropdown, then Effects and Score side by side, then Question and Answer with the keypad. Score holds the outlined timed clock on the right, with the eraser Reset stacked under it. Question holds the outlined operation icons on the left and Min / Max with a pencil icon on the right. A small Math Game heading sits above Mode, and the footer shows the version
+- **Preview**: Test visual themes without playing the game; switching modes keeps the current score and pauses/resumes an active timed session. The Theme fieldset stays under Mode. Effects, Score, and the Game Question fieldset are hidden in Preview. Preview includes a Question fieldset to preview the theme scene. The timer is hidden in Preview

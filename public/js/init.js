@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
         helpTextGame.classList.add('hidden');
         helpTextSample.classList.remove('hidden');
         if (helpLegend) {
-          helpLegend.textContent = 'Sample Mode';
+          helpLegend.textContent = 'Preview';
         }
       } else {
         helpTextGame.classList.remove('hidden');
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const opMultiply = document.getElementById('op-multiply');
   const opDivide = document.getElementById('op-divide');
   const opMixed = document.getElementById('op-mixed');
-  const opReset = document.getElementById('op-reset');
+  const resetCounts = document.getElementById('resetCounts');
 
   if (opAdd)
     opAdd.addEventListener('click', function () {
@@ -176,8 +176,8 @@ document.addEventListener('DOMContentLoaded', function () {
     opMixed.addEventListener('click', function () {
       if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.setOperation('mixed');
     });
-  if (opReset)
-    opReset.addEventListener('click', function () {
+  if (resetCounts)
+    resetCounts.addEventListener('click', function () {
       if (OceanOfMaya.MathGame) OceanOfMaya.MathGame.resetCounts();
     });
 
@@ -256,18 +256,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   const rangeFieldset = document.getElementById('rangeFieldset');
-  const opSettings = document.getElementById('op-settings');
+  const rangeSettings = document.getElementById('rangeSettings');
 
   const setRangeEditorOpen = function (isOpen) {
-    if (!rangeFieldset || !opSettings) {
+    if (!rangeFieldset || !rangeSettings) {
       return;
     }
     rangeFieldset.classList.toggle('hidden', !isOpen);
-    opSettings.classList.toggle('active', isOpen);
-    opSettings.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    opSettings.setAttribute(
+    rangeSettings.classList.toggle('active', isOpen);
+    rangeSettings.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    rangeSettings.setAttribute(
       'aria-label',
-      isOpen ? 'Hide min and max number settings' : 'Show min and max number settings'
+      isOpen ? 'Close min and max number editor' : 'Edit min and max numbers'
     );
     if (!isOpen && OceanOfMaya.MathGame && OceanOfMaya.MathGame.syncNumberRangeInputs) {
       OceanOfMaya.MathGame.syncNumberRangeInputs();
@@ -293,8 +293,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  if (opSettings && rangeFieldset) {
-    opSettings.addEventListener('click', function () {
+  if (rangeSettings && rangeFieldset) {
+    rangeSettings.addEventListener('click', function () {
       setRangeEditorOpen(rangeFieldset.classList.contains('hidden'));
     });
   }
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Display version
   const versionDisplay = document.getElementById('version-display');
   if (versionDisplay && Constants.VERSION) {
-    versionDisplay.textContent = `Math Game · v${Constants.VERSION}`;
+    versionDisplay.textContent = `v${Constants.VERSION}`;
   }
 
   // Help toggle button
@@ -333,21 +333,16 @@ document.addEventListener('DOMContentLoaded', function () {
   const helpContent = document.getElementById('helpContent');
 
   if (helpToggle && helpContent) {
-    // Initialize help button to inactive (greyed out) since content is hidden by default
-    helpToggle.classList.add('inactive');
-
     helpToggle.addEventListener('click', function () {
       const isHidden = helpContent.classList.toggle('hidden');
-      // Toggle active state: blue when shown, grey when hidden
       if (isHidden) {
         helpToggle.classList.remove('active');
-        helpToggle.classList.add('inactive');
         helpToggle.setAttribute('aria-expanded', 'false');
+        helpToggle.setAttribute('aria-label', 'Show help information');
       } else {
-        helpToggle.classList.remove('inactive');
         helpToggle.classList.add('active');
         helpToggle.setAttribute('aria-expanded', 'true');
-        // Update content based on current mode when showing
+        helpToggle.setAttribute('aria-label', 'Hide help information');
         updateHelpContent();
       }
     });
@@ -405,14 +400,23 @@ document.addEventListener('DOMContentLoaded', function () {
       // Initialize button state based on current mute status
       if (OceanOfMaya.Sound.Manager.isMuted) {
         musicToggleButton.classList.add('inactive');
+        musicToggleButton.classList.remove('active');
+        musicToggleButton.title = 'Enable theme music';
+        musicToggleButton.setAttribute('aria-label', 'Enable theme music');
+        musicToggleButton.setAttribute('aria-pressed', 'false');
       } else {
         musicToggleButton.classList.add('active');
+        musicToggleButton.classList.remove('inactive');
+        musicToggleButton.title = 'Disable theme music';
+        musicToggleButton.setAttribute('aria-label', 'Disable theme music');
+        musicToggleButton.setAttribute('aria-pressed', 'true');
       }
 
       // Define the click handler function
       const handleMusicToggle = function () {
         const isMuted = OceanOfMaya.Sound.Manager.toggleMute();
         musicToggleButton.title = isMuted ? 'Enable theme music' : 'Disable theme music';
+        musicToggleButton.setAttribute('aria-label', isMuted ? 'Enable theme music' : 'Disable theme music');
         musicToggleButton.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
         // Update button styling based on mute state (colors indicate state, icon stays the same)
         if (isMuted) {

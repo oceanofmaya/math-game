@@ -14,13 +14,17 @@
     --color-gray-300: #888888;
     --color-gray-400: #666666;
     --color-gray-500: #555555;
+    --color-border: #909090;
     --color-fieldset-bg: rgba(224, 224, 224, 0.08);
     
     /* Accent Colors - Colorblind Safe */
     --color-primary: #2196F3;
     --color-primary-hover: #1976D2;
+    --color-primary-strong: #1565C0;
+    --color-primary-strong-hover: #0D47A1;
     --color-success: #81D4FA; /* WCAG AA compliant: 5.5:1 contrast ratio on dark background (#2e2e2e) */
-    --color-error: #ff6b6b; /* WCAG AA compliant: 5.1:1 contrast ratio on dark background (#2e2e2e) */
+    --color-error: #ff8a8a; /* WCAG AA: 4.86:1 on fieldset background (#3c3c3c) */
+    --color-skip: #c5c5c5;
     
     /* Spacing Scale - Consistent */
     --spacing-xs: 2px;
@@ -48,6 +52,10 @@
     /* Layout Constraints - Consistent Max Widths */
     --max-width-input: 240px;
     --max-width-theme-select: 320px;
+    --icon-button-size: 24px;
+    --icon-button-glyph: 18px;
+    --theme-select-chevron-size: 16px;
+    --border-width: 1px;
     --max-width-fieldset: 400px;
     --question-panel-height: 132px;
     --effects-score-min-height: 187px;
@@ -121,7 +129,6 @@ body.suppress-scrollbars {
     input[type=submit]:hover,
     input[type=button]:hover,
     button:hover,
-    .operation-btn:hover,
     .mode-button:hover,
     .keypad-key:hover {
         transform: none;
@@ -131,6 +138,29 @@ body.suppress-scrollbars {
 /* General utility class for hiding elements */
 .hidden {
     display: none !important;
+}
+
+main {
+    width: 100%;
+}
+
+.skip-link {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: var(--spacing-lg);
+    z-index: 10000;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+    outline: var(--focus-outline-width) solid var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
 }
 
 /* Screen reader only class */

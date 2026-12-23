@@ -431,6 +431,15 @@
                     sampleButton.classList.remove('active');
                 }
             }
+
+            const timedButton = document.getElementById('timedModeButton');
+            if (timedButton) {
+                if (isSampleMode) {
+                    timedButton.classList.add('hidden');
+                } else {
+                    timedButton.classList.remove('hidden');
+                }
+            }
             
             // Show/hide appropriate UI elements using CSS classes only (no inline styles)
             const gameFields = document.querySelectorAll('.game-mode-fields');
