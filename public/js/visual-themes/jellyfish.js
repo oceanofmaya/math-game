@@ -43,7 +43,7 @@
             const container = document.body;
             const Constants = global.OceanOfMaya.Constants || {};
             const bellSizeMin = Constants.JELLYFISH_BELL_SIZE_MIN || 25;
-            const bellSizeMax = Constants.JELLYFISH_BELL_SIZE_MAX || 70;
+            const bellSizeMax = Constants.JELLYFISH_BELL_SIZE_MAX || 45;
             const bellSize = bellSizeMin + Math.random() * (bellSizeMax - bellSizeMin);
             const numTentacles = Math.max(2, 4 + Math.floor(Math.random() * 5)); // Minimum 2, typically 4-8 tentacles
 
@@ -69,9 +69,8 @@
             const boundaryPadding = baseBoundaryPadding + themeExtraPadding;
             const adjustedWidth = Math.max(0, window.innerWidth - boundaryPadding * 2);
             const adjustedHeight = Math.max(0, window.innerHeight - boundaryPadding * 2);
-            // Account for tentacles extending below: tentacles can be 60-140px long
-            // Use maximum tentacle length (140px) plus bell height for positioning
-            const maxTentacleLength = 140; // Maximum tentacle length
+            // Account for tentacles extending below the bell
+            const maxTentacleLength = Constants.JELLYFISH_TENTACLE_LENGTH_MAX || 115;
             const bellTotalHeight = bellHeight + maxTentacleLength;
             // Account for birth animation translateY - add extra padding to prevent scrollbars during birth
             // Reduced from 20px to 10px to minimize overshoot during birth animation
@@ -94,11 +93,15 @@
 
             // Create tentacles (stored as secondaryElements)
             const tentacles = [];
+            const tentacleLengths = [];
+            const tentacleLengthMin = Constants.JELLYFISH_TENTACLE_LENGTH_MIN || 50;
+            const tentacleLengthMax = Constants.JELLYFISH_TENTACLE_LENGTH_MAX || 115;
             for (let i = 0; i < numTentacles; i++) {
                 const tentacle = document.createElement('div');
                 tentacle.className = 'jellyfish-tentacle';
                 tentacle.style.position = 'absolute';
-                const tentacleLength = 60 + Math.random() * 80; // 60-140px
+                const tentacleLength = tentacleLengthMin + Math.random() * (tentacleLengthMax - tentacleLengthMin);
+                tentacleLengths.push(tentacleLength);
                 
                 // Create unique wave pattern for each tentacle
                 const waveAmplitude = 2 + Math.random() * 3; // 2-5px variation
@@ -155,7 +158,7 @@
                 // Store jellyfish-specific data
                 bellSize: bellSize,
                 tentacleOffsets: tentacleOffsets,
-                tentacleLengths: tentacles.map(() => 60 + Math.random() * 80),
+                tentacleLengths: tentacleLengths,
                 isJellyfish: true, // Flag to identify jellyfish in physics loop
                 rotationSpeed: rotationSpeed // Rotation speed in degrees per frame
             };
@@ -206,7 +209,7 @@
                 void bell.offsetWidth;
                 
                 // Animate bell in first
-                bell.style.opacity = '1';
+                bell.style.opacity = (Constants.JELLYFISH_BELL_OPACITY || 0.7).toString();
                 bell.style.transform = 'scale(1) translateY(0)';
                 
                 // Start tentacle positioning after bell animation begins (wait for scale to be applied)
@@ -218,7 +221,7 @@
                     tentacles.forEach((tentacle, index) => {
                         setTimeout(() => {
                             if (tentacle.parentNode) {
-                                tentacle.style.opacity = '1';
+                                tentacle.style.opacity = (Constants.VISUAL_ELEMENT_OPACITY || 0.78).toString();
                             }
                         }, index * 40);
                     });

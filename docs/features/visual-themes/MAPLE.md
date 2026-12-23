@@ -16,7 +16,7 @@ The "maple" theme creates an autumnal, magical atmosphere with maple leaves that
 
 Each visual element is a **single maple leaf**:
 
-- **Maple Leaf**: Pointed maple leaf shape (40-95px) with natural autumn colors, the same shape as the leaves in the scene
+- **Maple Leaf**: Pointed maple leaf shape (40-80px) with natural autumn colors, the same shape as the leaves in the scene
 - **SVG-Based Design**: Inline SVG with a pointed outline, a dark edge, and three veins (midrib and two side veins)
 - **Proportions**: Leaves are as wide as they are tall
 - **Colour Blend**: A radial gradient blends the leaf's two autumn colours from the centre outwards
@@ -33,7 +33,7 @@ Each visual element is a **single maple leaf**:
 #### Birth (Every Correct Answer)
 
 - Creates new maple leaves on **every correct answer**
-- Each maple leaf has a random size (40-95px) and initial rotation
+- Each maple leaf has a random size (40-80px) and initial rotation
 - Maple leaves start in grayscale (50% opacity) and gradually gain color as they age
 - **Maximum capacity**: 3X maple leaves (oldest are removed when capacity is reached)
 - **Grayscale aging**: New maple leaves always start in grayscale and remain grayscale until X correct answers after their birth
@@ -89,7 +89,7 @@ Each visual element is a **single maple leaf**:
 
 ### Styling
 
-- **Maple Leaf Size**: Large (40-95px) - highly visible and impactful
+- **Maple Leaf Size**: Large (40-80px) - highly visible and impactful
 - **SVG-Based Shape**: Inline SVG with the pointed maple leaf outline shared with the scene
 - **Edge and Veins**: Dark outline with a midrib and two side veins
 - **Enhanced Shadows**: Multiple drop-shadow layers create depth and warm glow

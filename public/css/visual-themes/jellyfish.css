@@ -21,7 +21,7 @@
         inset 0 -15px 40px rgba(100,120,180,0.2),
         /* Edge rim */
         inset 0 0 0 1px rgba(255,255,255,0.15);
-    opacity: 0.7;
+    opacity: var(--jellyfish-bell-opacity);
     pointer-events: none;
     z-index: 1000;
     animation: jellyfish-float 14s ease-in-out infinite, jellyfish-pulse-bell 5s ease-in-out infinite;
@@ -375,7 +375,7 @@
             0 0 6px rgba(255,255,255,0.7),
             0 0 12px rgba(220,240,255,0.5),
             0 0 18px rgba(200,230,255,0.3);
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
     }
     12.5% {
         transform: rotate(8deg) scaleY(1.01);
@@ -384,7 +384,7 @@
             0 0 8px rgba(255,255,255,0.8),
             0 0 15px rgba(220,240,255,0.6),
             0 0 22px rgba(200,230,255,0.4);
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-mid);
     }
     25% {
         transform: rotate(0deg) scaleY(0.99);
@@ -394,7 +394,7 @@
             0 0 20px rgba(255,255,255,0.8),
             0 0 28px rgba(220,240,255,0.6),
             0 0 35px rgba(200,230,255,0.4);
-        opacity: 1;
+        opacity: var(--visual-element-opacity-pulse-max);
     }
     37.5% {
         transform: rotate(-8deg) scaleY(1.01);
@@ -403,7 +403,7 @@
             0 0 8px rgba(255,255,255,0.8),
             0 0 15px rgba(220,240,255,0.6),
             0 0 22px rgba(200,230,255,0.4);
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-mid);
     }
     50% {
         transform: rotate(0deg) scaleY(1);
@@ -412,7 +412,7 @@
             0 0 6px rgba(255,255,255,0.7),
             0 0 12px rgba(220,240,255,0.5),
             0 0 18px rgba(200,230,255,0.3);
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
     }
     62.5% {
         transform: rotate(-8deg) scaleY(1.01);
@@ -421,7 +421,7 @@
             0 0 8px rgba(255,255,255,0.8),
             0 0 15px rgba(220,240,255,0.6),
             0 0 22px rgba(200,230,255,0.4);
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-mid);
     }
     75% {
         transform: rotate(0deg) scaleY(0.99);
@@ -431,7 +431,7 @@
             0 0 20px rgba(255,255,255,0.8),
             0 0 28px rgba(220,240,255,0.6),
             0 0 35px rgba(200,230,255,0.4);
-        opacity: 1;
+        opacity: var(--visual-element-opacity-pulse-max);
     }
     87.5% {
         transform: rotate(8deg) scaleY(1.01);
@@ -440,7 +440,7 @@
             0 0 8px rgba(255,255,255,0.8),
             0 0 15px rgba(220,240,255,0.6),
             0 0 22px rgba(200,230,255,0.4);
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-mid);
     }
 }
 
@@ -477,7 +477,7 @@
 /* Enhanced styling for colored jellyfish (when grayscale is removed) */
 .jellyfish-bell[style*="background"] {
     backdrop-filter: blur(1px);
-    opacity: 0.7 !important;
+    opacity: var(--jellyfish-bell-opacity) !important;
     box-shadow: 
         0 0 10px rgba(255,255,255,0.25),
         0 0 18px rgba(200,220,255,0.18),
@@ -644,7 +644,7 @@
         transform: translate(0, 0) scale(0.5);
     }
     12% {
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-mid);
     }
     50% {
         transform: translate(var(--bubble-sway, 3px), calc(var(--scene-rise) * 0.5)) scale(0.9);
@@ -664,7 +664,7 @@
         transform: translate(0, 0);
     }
     50% {
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: translate(6px, -5px);
     }
     100% {

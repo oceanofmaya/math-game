@@ -26,7 +26,7 @@
             const container = document.body;
             const Constants = global.OceanOfMaya.Constants || {};
             const fireflySizeMin = Constants.FIREFLY_SIZE_MIN || 8;
-            const fireflySizeMax = Constants.FIREFLY_SIZE_MAX || 20;
+            const fireflySizeMax = Constants.FIREFLY_SIZE_MAX || 16;
             const fireflySize = fireflySizeMin + Math.random() * (fireflySizeMax - fireflySizeMin);
             const numTrails = 1 + Math.floor(Math.random() * 2); // 1-2 trailing particles
 
@@ -101,12 +101,12 @@
 
             // Animate in
             requestAnimationFrame(() => {
-                firefly.style.opacity = '1';
+                firefly.style.opacity = (Constants.VISUAL_ELEMENT_OPACITY || 0.78).toString();
                 firefly.style.transform = 'scale(1)';
                 setTimeout(() => {
                     trails.forEach((trail, index) => {
                         setTimeout(() => {
-                            trail.style.opacity = '0.6';
+                            trail.style.opacity = (Constants.FIREFLY_TRAIL_OPACITY || 0.5).toString();
                         }, index * 100);
                     });
                 }, 150);

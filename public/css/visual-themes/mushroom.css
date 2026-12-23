@@ -324,14 +324,14 @@
         transform: scale(0) translateY(10px);
     }
     to {
-        opacity: 1;
+        opacity: var(--visual-element-opacity);
         transform: scale(1) translateY(0);
     }
 }
 
 @keyframes mushroom-end {
     from {
-        opacity: 1;
+        opacity: var(--visual-element-opacity);
         transform: scale(1) translateY(0);
     }
     to {
@@ -355,7 +355,7 @@
     /* Pulse at 0%, 3s, 6s, 9s, 12s, 15s, 18s, 21s (every 3s) */
     /* Sway at 0%, 8s, 16s (every 8s) */
     0%, 100% {
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         transform: translate(0, 0) scale(1) scaleY(1) rotateZ(0deg);
         box-shadow: 
             0 2px 8px rgba(0,0,0,0.3),
@@ -366,7 +366,7 @@
         filter: brightness(1);
     }
     4.17% { /* 1s / 24s - pulse 25% */
-        opacity: 0.90;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: translate(0.5px, -0.25px) scale(1.05) scaleY(1.08) rotateZ(0.1deg);
         box-shadow: 
             0 2px 9px rgba(0,0,0,0.32),
@@ -377,7 +377,7 @@
         filter: brightness(1.03);
     }
     6.25% { /* 1.5s / 24s - pulse 50% */
-        opacity: 0.95;
+        opacity: var(--visual-element-opacity-pulse-max);
         transform: translate(0.75px, -0.5px) scale(1.12) scaleY(1.18) rotateZ(0.2deg);
         box-shadow: 
             0 3px 12px rgba(0,0,0,0.38),
@@ -389,7 +389,7 @@
         filter: brightness(1.08);
     }
     8.33% { /* 2s / 24s - pulse 75% */
-        opacity: 0.90;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: translate(1px, -0.75px) scale(1.05) scaleY(1.08) rotateZ(0.3deg);
         box-shadow: 
             0 2px 9px rgba(0,0,0,0.32),
@@ -400,7 +400,7 @@
         filter: brightness(1.03);
     }
     12.5% { /* 3s / 24s - pulse cycle complete, sway continues */
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         transform: translate(4px, -2px) scale(1) scaleY(1) rotateZ(0.5deg);
         box-shadow: 
             0 2px 8px rgba(0,0,0,0.3),
@@ -411,7 +411,7 @@
         filter: brightness(1);
     }
     25% { /* 6s / 24s - pulse cycle 2 */
-        opacity: 0.90;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: translate(5px, -3px) scale(1.05) scaleY(1.08) rotateZ(1deg);
         box-shadow: 
             0 2px 9px rgba(0,0,0,0.32),
@@ -422,7 +422,7 @@
         filter: brightness(1.03);
     }
     33.33% { /* 8s / 24s - sway cycle complete */
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         transform: translate(2px, 1px) scale(1) scaleY(1) rotateZ(0.8deg);
         box-shadow: 
             0 2px 8px rgba(0,0,0,0.3),
@@ -433,7 +433,7 @@
         filter: brightness(1);
     }
     50% { /* 12s / 24s - pulse + sway midpoint */
-        opacity: 0.95;
+        opacity: var(--visual-element-opacity-pulse-max);
         transform: translate(-4px, 4px) scale(1.12) scaleY(1.18) rotateZ(-0.5deg);
         box-shadow: 
             0 3px 12px rgba(0,0,0,0.38),
@@ -445,7 +445,7 @@
         filter: brightness(1.08);
     }
     66.67% { /* 16s / 24s - sway cycle 2 */
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         transform: translate(-3px, 2px) scale(1) scaleY(1) rotateZ(-0.8deg);
         box-shadow: 
             0 2px 8px rgba(0,0,0,0.3),
@@ -456,7 +456,7 @@
         filter: brightness(1);
     }
     75% { /* 18s / 24s - pulse cycle 6 */
-        opacity: 0.90;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: translate(3px, 5px) scale(1.05) scaleY(1.08) rotateZ(0.3deg);
         box-shadow: 
             0 2px 9px rgba(0,0,0,0.32),
@@ -467,7 +467,7 @@
         filter: brightness(1.03);
     }
     87.5% { /* 21s / 24s - near end */
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         transform: translate(1px, 2px) scale(1) scaleY(1) rotateZ(0.2deg);
         box-shadow: 
             0 2px 8px rgba(0,0,0,0.3),
@@ -481,7 +481,7 @@
 
 @keyframes mushroom-pulse-enhanced {
     0%, 100% {
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         transform: scale(1) scaleY(1);
         box-shadow: 
             0 2px 8px rgba(0,0,0,0.3),
@@ -492,7 +492,7 @@
         filter: brightness(1);
     }
     25% {
-        opacity: 0.90;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: scale(1.05) scaleY(1.08);
         box-shadow: 
             0 2px 9px rgba(0,0,0,0.32),
@@ -503,7 +503,7 @@
         filter: brightness(1.03);
     }
     50% {
-        opacity: 0.95;
+        opacity: var(--visual-element-opacity-pulse-max);
         transform: scale(1.12) scaleY(1.18);
         box-shadow: 
             0 3px 12px rgba(0,0,0,0.38),
@@ -515,7 +515,7 @@
         filter: brightness(1.08);
     }
     75% {
-        opacity: 0.90;
+        opacity: var(--visual-element-opacity-pulse-mid);
         transform: scale(1.05) scaleY(1.08);
         box-shadow: 
             0 2px 9px rgba(0,0,0,0.32),
@@ -575,28 +575,28 @@
 @keyframes mushroom-spot-pulse {
     0%, 100% {
         transform: scale(1) rotate(var(--spot-rotation, 0deg));
-        opacity: 0.9;
+        opacity: var(--visual-element-opacity-pulse-min);
         box-shadow: 
             0 1px 3px rgba(0,0,0,0.4),
             inset 0 1px 2px rgba(255,255,255,0.1);
     }
     25% {
         transform: scale(1.1) rotate(var(--spot-rotation, 0deg));
-        opacity: 0.95;
+        opacity: var(--visual-element-opacity-pulse-max);
         box-shadow: 
             0 1px 4px rgba(0,0,0,0.45),
             inset 0 1px 3px rgba(255,255,255,0.12);
     }
     50% {
         transform: scale(1.2) rotate(var(--spot-rotation, 0deg));
-        opacity: 1;
+        opacity: var(--visual-element-opacity-pulse-max);
         box-shadow: 
             0 2px 5px rgba(0,0,0,0.5),
             inset 0 2px 4px rgba(255,255,255,0.15);
     }
     75% {
         transform: scale(1.1) rotate(var(--spot-rotation, 0deg));
-        opacity: 0.95;
+        opacity: var(--visual-element-opacity-pulse-max);
         box-shadow: 
             0 1px 4px rgba(0,0,0,0.45),
             inset 0 1px 3px rgba(255,255,255,0.12);
@@ -667,7 +667,7 @@
 
 /* Enhanced styling for colored mushrooms (when grayscale is removed) */
 .mushroom-cap[style*="background"] {
-    opacity: 0.85 !important;
+    opacity: var(--visual-element-opacity) !important;
 }
 
 .mushroom-cap[style*="background"]::before {

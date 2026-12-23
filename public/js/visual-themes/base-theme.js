@@ -53,7 +53,7 @@
         this.createShapeSet = function(birthCount) {
             const container = document.body;
             const primarySizeMin = Constants.DEFAULT_PRIMARY_SIZE_MIN || 30;
-            const primarySizeMax = Constants.DEFAULT_PRIMARY_SIZE_MAX || 130;
+            const primarySizeMax = Constants.DEFAULT_PRIMARY_SIZE_MAX || 110;
             const primarySize = primarySizeMin + Math.random() * (primarySizeMax - primarySizeMin);
             const numSecondaries = 2 + Math.floor(Math.random() * 3); // 2-4 secondary elements
 
@@ -104,12 +104,13 @@
 
                 // Animate in
             requestAnimationFrame(() => {
-                primary.style.opacity = '1';
+                const restingOpacity = (Constants.VISUAL_ELEMENT_OPACITY || 0.78).toString();
+                primary.style.opacity = restingOpacity;
                 primary.style.transform = 'scale(1)';
                 setTimeout(() => {
                     secondaries.forEach((secondary, index) => {
                         setTimeout(() => {
-                            secondary.style.opacity = '1';
+                            secondary.style.opacity = restingOpacity;
                         }, index * 50);
                     });
                 }, 100);
@@ -141,9 +142,8 @@
                     const bellWidth = set.bellSize * 1.2; // bellWidth calculation from creation
                     const bellHeight = set.bellSize * 0.7; // bellHeight calculation from creation
                     checkWidth = bellWidth;
-                    // Account for tentacles extending below: tentacles can be 60-140px long
-                    // Use maximum tentacle length (140px) plus bell height for bottom boundary check
-                    const maxTentacleLength = 140; // Maximum tentacle length from jellyfish.js
+                    // Account for tentacles extending below the bell
+                    const maxTentacleLength = Constants.JELLYFISH_TENTACLE_LENGTH_MAX || 115;
                     checkHeight = bellHeight + maxTentacleLength;
                 } else {
                     // For other themes, use actual rendered size
@@ -490,8 +490,8 @@
             });
 
             // Set opacity for colored shapes to be visible but not overwhelming
-            const primaryOpacity = Constants.COLORED_PRIMARY_OPACITY || 0.85;
-            const secondaryOpacity = Constants.COLORED_SECONDARY_OPACITY || 0.9;
+            const primaryOpacity = Constants.COLORED_PRIMARY_OPACITY || 0.78;
+            const secondaryOpacity = Constants.COLORED_SECONDARY_OPACITY || 0.78;
             primary.style.opacity = primaryOpacity.toString();
             secondaries.forEach(secondary => {
                 secondary.style.opacity = secondaryOpacity.toString();
