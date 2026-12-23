@@ -2,6 +2,13 @@
 
 ## Version 1
 
+### 1.3.5 - 2026-12-22
+
+#### UI/UX Improvements
+
+- Fixed uneven padding and stretched keypad keys on phones
+- Shortened the Question panel and centered Score on small screens
+
 ### 1.3.4 - 2026-12-22
 
 #### UI/UX Improvements
