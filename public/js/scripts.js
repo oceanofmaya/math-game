@@ -47,6 +47,13 @@
             'mixed': '±'
         };
 
+        const operationNames = {
+            'add': 'plus',
+            'subtract': 'minus',
+            'multiply': 'times',
+            'divide': 'divided by'
+        };
+
         const availableOperations = ['add', 'subtract', 'multiply', 'divide'];
 
         function getRangeSize(min, max) {
@@ -256,6 +263,10 @@
                 
                 number1Element.innerHTML = number1;
                 number2Element.innerHTML = number2;
+                const questionText = document.getElementById("questionText");
+                if (questionText) {
+                    questionText.textContent = number1 + " " + (operationNames[questionOp] || "") + " " + number2;
+                }
                 global.OceanOfMaya.MathGame.updateRangeSummary();
                 
                 // Focus the answer input for new problem
@@ -580,6 +591,8 @@
                 
                 if (timedButton) {
                     timedButton.setAttribute('aria-pressed', isTimedMode ? 'true' : 'false');
+                    timedButton.setAttribute('aria-label', isTimedMode ? 'Stop timed mode' : 'Start timed mode');
+                    timedButton.title = isTimedMode ? 'Stop timed mode' : 'Start timed mode';
                     if (isTimedMode) {
                         timedButton.classList.add('active');
                         timedButton.classList.remove('inactive');
@@ -782,6 +795,15 @@
                 updateTimerDisplay();
 
                 if (timeRemaining <= 0) {
+                    isTimedMode = false;
+                    const timedButton = document.getElementById('timedModeButton');
+                    if (timedButton) {
+                        timedButton.classList.remove('active');
+                        timedButton.classList.add('inactive');
+                        timedButton.setAttribute('aria-pressed', 'false');
+                        timedButton.setAttribute('aria-label', 'Start timed mode');
+                        timedButton.title = 'Start timed mode';
+                    }
                     global.OceanOfMaya.MathGame.stopTimer();
                     showTimedResults();
                 }
@@ -795,9 +817,6 @@
             const minutes = Math.floor(timeRemaining / 60);
             const seconds = timeRemaining % 60;
             timerDisplay.textContent = minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
-            
-            // Update aria label for screen readers
-            timerDisplay.setAttribute('aria-label', 'Time remaining: ' + minutes + ' minute' + (minutes !== 1 ? 's' : '') + ' ' + seconds + ' second' + (seconds !== 1 ? 's' : ''));
         }
 
         function showTimedResults() {

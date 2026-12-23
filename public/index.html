@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="EN" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="version" content="1.3.6" />
+    <meta name="version" content="1.3.7" />
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
@@ -36,241 +36,170 @@
   <body>
     <!-- Live region for screen reader announcements -->
     <div id="ariaLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
-    <h1 class="sr-only">Math Game</h1>
-    <form id="gameForm" onsubmit="event.preventDefault();" role="main" aria-label="Math Game">
+    <a class="skip-link" href="#visualThemeSelect">Skip to theme selection</a>
+    <main aria-label="Math Game">
+    <form id="gameForm" onsubmit="event.preventDefault();">
+      <h1 class="game-title">Math Game</h1>
       <div class="flex-container flex-direction-column">
         <div>
           <fieldset class="mode-fieldset">
             <legend>Mode</legend>
-            <div class="mode-toggle-container" role="toolbar" aria-label="Game controls">
-              <button type="button" id="gameModeButton" class="mode-button" aria-label="Game mode" aria-pressed="true">
-                Game
-              </button>
-              <button
-                type="button"
-                id="sampleModeButton"
-                class="mode-button inactive"
-                aria-label="Sample mode"
-                aria-pressed="false"
-              >
-                Sample
-              </button>
-              <span class="separator" aria-hidden="true">|</span>
-              <button
-                type="button"
-                id="musicToggleButton"
-                class="mode-button"
-                title="Toggle theme music"
-                aria-label="Toggle theme music"
-                aria-pressed="false"
-              >
-                ♪
-              </button>
+            <div class="mode-toggle-container" role="group" aria-label="Game controls">
+              <div class="mode-choice" role="group" aria-label="Play mode">
+                <button type="button" id="gameModeButton" class="mode-button" aria-label="Game mode" aria-pressed="true">
+                  Game
+                </button>
+                <button
+                  type="button"
+                  id="sampleModeButton"
+                  class="mode-button inactive"
+                  aria-label="Preview mode"
+                  aria-pressed="false"
+                >
+                  Preview
+                </button>
+              </div>
               <button
                 type="button"
                 id="helpToggle"
-                class="mode-button help-toggle-button"
+                class="icon-button help-toggle-button"
                 title="Show/Hide How to Play"
                 aria-label="Show help information"
                 aria-expanded="false"
                 aria-controls="helpContent"
               >
-                ?
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    d="M7.7 7.55a4.3 4.3 0 1 1 6.2 3.85c-1.25.7-2.05 1.55-2.05 3.15"
+                  />
+                  <circle cx="12" cy="19.35" r="1.15" fill="currentColor" />
+                </svg>
               </button>
-              <span class="separator" aria-hidden="true">|</span>
-              <button
-                type="button"
-                id="timedModeButton"
-                class="mode-button inactive"
-                title="Toggle timed mode"
-                aria-label="Toggle timed mode"
-                aria-pressed="false"
-              >
-                ⏱
-              </button>
+            </div>
+            <div id="helpContent" class="help-content mode-help hidden">
+              <p class="mode-help-title" id="helpLegend">How to Play</p>
+              <div id="helpTextGame" class="help-text">
+                <p>
+                  <strong>Quick Start:</strong> Select a theme before playing. Answer, Submit, Skip, and the Keypad stay
+                  disabled until a theme is chosen.
+                </p>
+                <p>
+                  <strong>Keypad:</strong> Use the keypad in the Answer fieldset to enter answers with keys 0–9 and backspace
+                  (⌫). This is especially helpful on mobile devices. You can also type in the answer box.
+                </p>
+                <p>
+                  <strong>Visual Effects:</strong> Correct answers create visual elements. They start grayscale and become
+                  colorful as you progress. More correct answers unlock pulse and wave effects. Each theme also shows a
+                  scene along the bottom of the Question fieldset.
+                </p>
+                <p>
+                  <strong>Operations:</strong> In Question, choose a specific operation (+, −, ×, ÷)
+                  or select <strong>±</strong> for Mixed Operations mode, which randomly selects from all four operations
+                  for each question.
+                </p>
+                <p><strong>Min / Max Number:</strong> The Question fieldset shows the active Min and Max at the top right, next to a pencil icon. The icon opens Min / Max Number under Question. Min must be less than max. Change applies both values. For division, min and max apply to the divisor and quotient. The outlined clock on the right of Score starts a timed session, and Time appears with the counts while it runs. The outlined eraser under the clock clears the correct, wrong, and skipped counts.</p>
+                <ul class="help-list">
+                  <li><strong>+</strong> and <strong>×</strong>: Both numbers from min to max</li>
+                  <li><strong>−</strong>: First number from min to max, second from min to the first number (no negatives)</li>
+                  <li><strong>÷</strong>: Divisor and quotient from min to max, dividend is their product (whole numbers only)</li>
+                </ul>
+                <p>
+                  <strong>Answer Feedback:</strong> The answer line shows Enter an answer while the box is empty, and
+                  Press ✓ to submit after digits are typed. A correct answer shows Correct for 2 seconds. A wrong answer
+                  shows Not quite and lets you try again or skip. An empty submit does not count as wrong.
+                </p>
+                <p>
+                  <strong>Skip vs Wrong:</strong> Both remove one visual element. Wrong answers and skips add together.
+                  After 5 combined wrong or skipped answers, every visual element disappears. A correct answer resets
+                  that combined count. Your score stays. Use Skip when you don't know the answer; Wrong is for incorrect
+                  submissions.
+                </p>
+                <p>
+                  <strong>Timed Mode:</strong> In Game, click the outlined clock in Score to start a 5-minute timed session. The timer begins
+                  immediately and counts down. Answer as many questions as possible before time runs out. Click the clock
+                  again to stop the timer and reset. Switching to Preview pauses the timer; returning to Game
+                  resumes it. Your timed session results will be shown when the timer ends.
+                </p>
+              </div>
+              <div id="helpTextSample" class="help-text hidden">
+                <p><strong>Purpose:</strong> Test visual themes without playing the game.</p>
+                <p>
+                  <strong>Scene:</strong> After choosing a theme, the Question fieldset shows that theme's scene along the
+                  bottom.
+                </p>
+                <p>
+                  <strong>Controls:</strong> Select theme and element count, then use buttons to test effects: Birth
+                  (create), Age (colorize), Color, Pulse, Color Wave, End (remove), Reset.
+                </p>
+                <p><strong>Tip:</strong> Click "Birth" after changing element count to apply changes.</p>
+              </div>
             </div>
           </fieldset>
         </div>
         <div>
           <fieldset class="theme-fieldset">
             <legend>Theme</legend>
-            <label for="visualThemeSelect" class="sr-only">Select visual theme</label>
-            <select id="visualThemeSelect" aria-label="Select visual theme">
-              <option value="" selected disabled>Choose theme to start playing</option>
-              <option value="firefly">Firefly</option>
-              <option value="jellyfish">Jellyfish</option>
-              <option value="pearl">Pearl</option>
-              <option value="mushroom">Mushroom</option>
-              <option value="maple">Maple</option>
-            </select>
-          </fieldset>
-        </div>
-        <div class="game-mode-fields play-area operation-area">
-          <fieldset class="operation-fieldset">
-            <legend>Operation</legend>
-            <div class="operation-selector" role="group" aria-label="Math operation">
-              <input
+            <div class="theme-panel">
+              <label for="visualThemeSelect" class="sr-only">Select visual theme</label>
+              <div class="theme-select">
+                <select id="visualThemeSelect" aria-label="Select visual theme">
+                  <option value="" selected disabled>Choose theme to start playing</option>
+                  <option value="firefly">Firefly</option>
+                  <option value="jellyfish">Jellyfish</option>
+                  <option value="pearl">Pearl</option>
+                  <option value="mushroom">Mushroom</option>
+                  <option value="maple">Maple</option>
+                </select>
+                <svg class="theme-select-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6.5 9.5L12 15l5.5-5.5"
+                  />
+                </svg>
+              </div>
+              <button
                 type="button"
-                class="operation-btn"
-                id="op-add"
-                value="+"
-                title="Addition"
-                aria-label="Addition"
-                aria-pressed="false"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-subtract"
-                value="−"
-                title="Subtraction"
-                aria-label="Subtraction"
-                aria-pressed="false"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-multiply"
-                value="×"
-                title="Multiplication"
-                aria-label="Multiplication"
-                aria-pressed="false"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-divide"
-                value="÷"
-                title="Division"
-                aria-label="Division"
-                aria-pressed="false"
-              />
-              <span class="separator" aria-hidden="true"></span>
-              <input
-                type="button"
-                class="operation-btn active"
-                id="op-mixed"
-                value="±"
-                title="Mixed Operations"
-                aria-label="Mixed Operations (random)"
+                id="musicToggleButton"
+                class="icon-button theme-music-button active"
+                title="Disable theme music"
+                aria-label="Disable theme music"
                 aria-pressed="true"
-              />
-              <span class="separator" aria-hidden="true"></span>
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-settings"
-                value="⚙"
-                title="Min / Max Number"
-                aria-label="Show min and max number settings"
-                aria-expanded="false"
-                aria-controls="rangeFieldset"
-              />
-              <input
-                type="button"
-                class="operation-btn"
-                id="op-reset"
-                value="↺"
-                title="Reset Counts"
-                aria-label="Reset score counts"
-              />
-            </div>
-          </fieldset>
-          <fieldset id="rangeFieldset" class="max-number-fieldset hidden">
-            <legend>Min / Max Number</legend>
-            <div class="range-input-row">
-              <div class="range-field">
-                <label for="minNumber">Min</label>
-                <input
-                  id="minNumber"
-                  type="number"
-                  value="1"
-                  placeholder="Min"
-                  aria-label="Minimum number for problems"
-                  min="1"
-                  max="999"
-                />
-              </div>
-              <div class="range-field">
-                <label for="maxNumber">Max</label>
-                <input
-                  id="maxNumber"
-                  type="number"
-                  value="20"
-                  placeholder="Max"
-                  aria-label="Maximum number for problems"
-                  min="1"
-                  max="999"
-                />
-              </div>
-              <input
-                type="button"
-                id="changeNumberRange"
-                value="Change"
-                title="Change minimum and maximum numbers"
-                aria-label="Apply minimum and maximum number change"
-              />
-            </div>
-            <div id="rangeMessage" class="range-message" role="status" aria-live="polite" aria-atomic="true"></div>
-          </fieldset>
-        </div>
-        <div>
-          <fieldset id="helpContent" class="help-content hidden">
-            <legend id="helpLegend">How to Play</legend>
-            <div id="helpTextGame" class="help-text">
-              <p>
-                <strong>Quick Start:</strong> Select a theme before playing. Answer, Submit, Skip, and the Keypad stay
-                disabled until a theme is chosen.
-              </p>
-              <p>
-                <strong>Keypad:</strong> Use the keypad in the Answer fieldset to enter answers with keys 0–9 and backspace
-                (⌫). This is especially helpful on mobile devices. You can also type in the answer box.
-              </p>
-              <p>
-                <strong>Visual Effects:</strong> Correct answers create visual elements. They start grayscale and become
-                colorful as you progress. More correct answers unlock pulse and wave effects. Each theme also shows a
-                scene along the bottom of the Question fieldset.
-              </p>
-              <p>
-                <strong>Operations:</strong> On the Operation row under Theme, choose a specific operation (+, −, ×, ÷)
-                or select <strong>±</strong> for Mixed Operations mode, which randomly selects from all four operations
-                for each question. The settings icon opens Min / Max Number under Operation.
-              </p>
-              <p><strong>Min / Max Number:</strong> The Question fieldset shows the active Min and Max at the top right. Use the settings icon on the Operation row to edit the range (1-999). Min must be less than max. Change applies both values. For division, min and max apply to the divisor and quotient.</p>
-              <ul class="help-list">
-                <li><strong>+</strong> and <strong>×</strong>: Both numbers from min to max</li>
-                <li><strong>−</strong>: First number from min to max, second from min to the first number (no negatives)</li>
-                <li><strong>÷</strong>: Divisor and quotient from min to max, dividend is their product (whole numbers only)</li>
-              </ul>
-              <p>
-                <strong>Answer Feedback:</strong> The answer line shows Enter an answer while the box is empty, and
-                Press ✓ to submit after digits are typed. A correct answer shows Correct for 2 seconds. A wrong answer
-                shows Not quite and lets you try again or skip. An empty submit does not count as wrong.
-              </p>
-              <p>
-                <strong>Skip vs Wrong:</strong> Both remove one visual element. Wrong answers and skips add together.
-                After 5 combined wrong or skipped answers, every visual element disappears. A correct answer resets
-                that combined count. Your score stays. Use Skip when you don't know the answer; Wrong is for incorrect
-                submissions.
-              </p>
-              <p>
-                <strong>Timed Mode:</strong> Click the ⏱ button in Mode to start a 5-minute timed session. The timer begins
-                immediately and counts down. Answer as many questions as possible before time runs out. Click the ⏱
-                button again to stop the timer and reset. Switching to Sample pauses the timer; returning to Game
-                resumes it. Your timed session results will be shown when the timer ends.
-              </p>
-            </div>
-            <div id="helpTextSample" class="help-text hidden">
-              <p><strong>Purpose:</strong> Test visual themes without playing the game.</p>
-              <p>
-                <strong>Scene:</strong> After choosing a theme, the Question fieldset shows that theme's scene along the
-                bottom.
-              </p>
-              <p>
-                <strong>Controls:</strong> Select theme and element count, then use buttons to test effects: Birth
-                (create), Age (colorize), Color, Pulse, Color Wave, End (remove), Reset.
-              </p>
-              <p><strong>Tip:</strong> Click "Birth" after changing element count to apply changes.</p>
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <ellipse
+                    cx="8.4"
+                    cy="17.1"
+                    rx="3.5"
+                    ry="2.55"
+                    transform="rotate(-22 8.4 17.1)"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    d="M11.5 16.15V5.1"
+                  />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    d="M11.5 5.1c3.4.35 5.7 2.15 6.05 5.35"
+                  />
+                </svg>
+              </button>
             </div>
           </fieldset>
         </div>
@@ -288,23 +217,95 @@
           <fieldset class="score-fieldset">
             <legend>Score</legend>
             <div class="score-panel">
-              <div class="count-container" role="status" aria-label="Score">
+              <div class="score-actions">
+                <button
+                  type="button"
+                  id="timedModeButton"
+                  class="icon-button score-timed-button inactive"
+                  title="Start timed mode"
+                  aria-label="Start timed mode"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="13.2" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      d="M12 13.2V8.7"
+                    />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      d="M12 13.2h3.8"
+                    />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      d="M12 4.7V3.2"
+                    />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      d="M9.1 3.2h5.8"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="resetCounts"
+                  class="icon-button score-reset-button"
+                  title="Reset Counts"
+                  aria-label="Reset score counts"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <g transform="rotate(-30 12 12)">
+                      <rect
+                        x="2.8"
+                        y="7.6"
+                        width="18.4"
+                        height="8.8"
+                        rx="1.6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      />
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        d="M8.8 7.6v8.8"
+                      />
+                    </g>
+                  </svg>
+                </button>
+              </div>
+              <div class="count-container" role="status" aria-label="Score" aria-live="polite" aria-atomic="true">
                 <div class="score-item">
                   <span class="score-label">Correct</span>
-                  <span id="countCorrect" class="score-value success" aria-label="Correct answers">0</span>
+                  <span id="countCorrect" class="score-value success">0</span>
                 </div>
                 <div class="score-item">
                   <span class="score-label">Wrong</span>
-                  <span id="countWrong" class="score-value fail" aria-label="Wrong answers">0</span>
+                  <span id="countWrong" class="score-value fail">0</span>
                 </div>
                 <div class="score-item">
                   <span class="score-label">Skipped</span>
-                  <span id="countSkip" class="score-value skip" aria-label="Skipped questions">0</span>
+                  <span id="countSkip" class="score-value skip">0</span>
                 </div>
-                <div id="timerContainer" class="score-item hidden">
-                  <span class="score-label">Time</span>
-                  <span id="timerDisplay" class="score-value" aria-label="Time remaining">0:00</span>
-                </div>
+              </div>
+              <div id="timerContainer" class="score-timer hidden" aria-live="off">
+                <span class="score-label">Time</span>
+                <span id="timerDisplay" class="score-value">0:00</span>
+                <span class="sr-only">remaining</span>
               </div>
             </div>
           </fieldset>
@@ -389,25 +390,147 @@
           <fieldset class="question-fieldset">
             <legend id="questionLegend">Question</legend>
             <div class="question-panel">
-              <div class="question-range" role="status" aria-live="polite" aria-atomic="true">
-                <div class="question-range-item">
-                  <span class="question-range-label">Min</span>
-                  <span id="minNumberDisplay" class="question-range-value">1</span>
+              <div class="operation-selector" role="group" aria-label="Math operation">
+                <button
+                  type="button"
+                  class="icon-button operation-btn"
+                  id="op-add"
+                  title="Addition"
+                  aria-label="Addition"
+                  aria-pressed="false"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  class="icon-button operation-btn"
+                  id="op-subtract"
+                  title="Subtraction"
+                  aria-label="Subtraction"
+                  aria-pressed="false"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  class="icon-button operation-btn"
+                  id="op-multiply"
+                  title="Multiplication"
+                  aria-label="Multiplication"
+                  aria-pressed="false"
+                >
+                  ×
+                </button>
+                <button
+                  type="button"
+                  class="icon-button operation-btn"
+                  id="op-divide"
+                  title="Division"
+                  aria-label="Division"
+                  aria-pressed="false"
+                >
+                  ÷
+                </button>
+                <span class="separator" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="icon-button operation-btn active"
+                  id="op-mixed"
+                  title="Mixed Operations"
+                  aria-label="Mixed Operations (random)"
+                  aria-pressed="true"
+                >
+                  ±
+                </button>
+              </div>
+              <div class="question-range">
+                <div class="question-range-values" role="status" aria-live="polite" aria-atomic="true">
+                  <div class="question-range-item">
+                    <span class="question-range-label">Min</span>
+                    <span id="minNumberDisplay" class="question-range-value">1</span>
+                  </div>
+                  <div class="question-range-item">
+                    <span class="question-range-label">Max</span>
+                    <span id="maxNumberDisplay" class="question-range-value">20</span>
+                  </div>
                 </div>
-                <div class="question-range-item">
-                  <span class="question-range-label">Max</span>
-                  <span id="maxNumberDisplay" class="question-range-value">20</span>
-                </div>
+                <button
+                  type="button"
+                  id="rangeSettings"
+                  class="icon-button"
+                  title="Edit Min / Max Number"
+                  aria-label="Edit min and max numbers"
+                  aria-expanded="false"
+                  aria-controls="rangeFieldset"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.2 16.6V19.8h3.2L18.7 8.5 15.5 5.3 4.2 16.6z"
+                    />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      d="M13.8 7l3.2 3.2"
+                    />
+                  </svg>
+                </button>
               </div>
               <div class="question-copy">
-                <div class="question-display" aria-live="polite">
-                  <span id="number1" aria-label="First number"></span>
-                  <span id="operationSymbol" aria-hidden="true">&nbsp;×&nbsp;</span>
-                  <span id="number2" aria-label="Second number"></span>
+                <div class="question-display" aria-live="polite" aria-atomic="true">
+                  <span id="questionText" class="sr-only"></span>
+                  <span aria-hidden="true">
+                    <span id="number1"></span>
+                    <span id="operationSymbol">&nbsp;×&nbsp;</span>
+                    <span id="number2"></span>
+                  </span>
                 </div>
               </div>
               <div class="theme-scene" aria-hidden="true"></div>
             </div>
+          </fieldset>
+          <fieldset id="rangeFieldset" class="max-number-fieldset hidden">
+            <legend>Min / Max Number</legend>
+            <div class="range-input-row">
+              <div class="range-field">
+                <label for="minNumber">Min</label>
+                <input
+                  id="minNumber"
+                  type="number"
+                  value="1"
+                  placeholder="Min"
+                  aria-label="Minimum number for problems"
+                  min="1"
+                  max="999"
+                />
+              </div>
+              <div class="range-field">
+                <label for="maxNumber">Max</label>
+                <input
+                  id="maxNumber"
+                  type="number"
+                  value="20"
+                  placeholder="Max"
+                  aria-label="Maximum number for problems"
+                  min="1"
+                  max="999"
+                />
+              </div>
+              <input
+                type="button"
+                id="changeNumberRange"
+                value="Change"
+                title="Change minimum and maximum numbers"
+                aria-label="Apply minimum and maximum number change"
+              />
+            </div>
+            <div id="rangeMessage" class="range-message" role="status" aria-live="polite" aria-atomic="true"></div>
           </fieldset>
           <fieldset class="answer-fieldset" id="keypadPanel">
             <legend>Answer</legend>
@@ -448,6 +571,7 @@
         </div>
       </div>
     </form>
-    <div id="version-display" class="version-display" aria-hidden="true"></div>
+    </main>
+    <div id="version-display" class="version-display"></div>
   </body>
 </html>

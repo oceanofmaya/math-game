@@ -31,10 +31,10 @@ Core files:
 
 - Each theme has an associated scene that appears as soon as the theme is selected
 - The scene sits in the bottom third of the Question fieldset, behind the question text
-- The Game Question legend stays `Question`. In Sample, the Question legend adds the theme scene in parentheses after a theme is selected, such as `Question (Firefly scene)`
+- The Game Question legend stays `Question`. In Preview, the Question legend adds the theme scene in parentheses after a theme is selected, such as `Question (Firefly scene)`
 - Scene animation is independent of Birth, Age, Color, Pulse, End, and Reset for floating theme elements
 - Switching themes stops the previous scene and starts the new one
-- Sample Mode shows the same scene in its Question fieldset
+- Preview shows the same scene in its Question fieldset
 - Scene markup, styles, and animation live in that theme's JavaScript and CSS files
 
 ### Default Threshold
@@ -198,18 +198,18 @@ Set the threshold value X:
 OceanOfMaya.VisualThemes.Manager.setX(25);
 ```
 
-## Sample Mode
+## Preview
 
-Sample Mode provides an interactive way to test and preview visual themes without playing the game. This is especially useful for:
+Preview provides an interactive way to test and preview visual themes without playing the game. This is especially useful for:
 
 - **Theme Development**: Testing new themes and their visual effects
 - **Theme Preview**: Seeing how each theme looks and behaves
 - **Effect Testing**: Testing individual lifecycle stages independently
 
-### Using Sample Mode
+### Using Preview
 
-1. **Enable Sample Mode**: Click the "Sample" button at the top of the interface
-2. **Select Theme**: Choose a theme from the dropdown (works in both game and sample mode). The Question fieldset then shows that theme's scene
+1. **Enable Preview**: Click the "Preview" button at the top of the interface
+2. **Select Theme**: Choose a theme from the dropdown (works in both Game and Preview). The Question fieldset then shows that theme's scene
 3. **Set Element Count**: Use the "Elements" dropdown to select how many elements to create (1-20)
 4. **Test Effects**: Use the sample control buttons to test each lifecycle stage:
    - **Birth**: Creates elements (grayscale) - click this after changing the element count to apply changes
@@ -220,21 +220,21 @@ Sample Mode provides an interactive way to test and preview visual themes withou
    - **End**: Removes elements with fade-out effect
    - **Reset**: Resets everything and removes all elements
 
-### Sample Mode Behavior
+### Preview Behavior
 
 - **Multiple Elements**: Can display 1-20 elements simultaneously (controlled by "Elements" dropdown)
 - **Independent Testing**: Each button can be clicked independently to test specific effects
-- **Theme Switching**: Changing themes in sample mode automatically resets all elements, starts the new theme scene, and plays the new theme's music
-- **Scene Preview**: The Sample Question fieldset shows the active theme scene along the bottom, independent of Birth, End, and Reset
+- **Theme Switching**: Changing themes in Preview automatically resets all elements, starts the new theme scene, and plays the new theme's music
+- **Scene Preview**: The Preview Question fieldset shows the active theme scene along the bottom, independent of Birth, End, and Reset
 - **Element Count**: Changing the element count requires clicking "Birth" to apply the change
-- **Game Isolation**: Game handlers (correct/wrong/skip) are disabled in sample mode
-- **UI Switching**: Game UI elements (Operation, Effects, Score, math question, answer) are hidden in sample mode. The Theme fieldset stays under Mode. Sample Mode has its own Question fieldset for the scene preview
-- **Mode Toggle**: Use "Game" and "Sample" buttons to switch between modes
+- **Game Isolation**: Game handlers (correct/wrong/skip) are disabled in Preview
+- **UI Switching**: Game UI elements (Effects, Score, math question, operations, answer) are hidden in Preview. The Theme fieldset stays under Mode. Preview has its own Question fieldset for the scene preview. The timed clock is hidden in Preview with Score
+- **Mode Toggle**: Use "Game" and "Preview" buttons to switch between modes
 
 ## Testing Your Theme
 
 1. Add your theme to the dropdown in `index.html`
-2. Enable **Sample Mode** to test individual effects
+2. Enable **Preview** to test individual effects
 3. Confirm the Question fieldset shows the theme scene after selecting the theme
 4. Use sample mode buttons to test each lifecycle stage:
    - Birth, Age, Color, Pulse, Color Wave, End

@@ -32,17 +32,24 @@
         max-width: min(95%, calc(var(--max-width-fieldset) * 0.95));
     }
 
-    .game-mode-fields.play-area > fieldset.operation-fieldset,
     .game-mode-fields.play-area > fieldset.question-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset,
     .game-mode-fields.play-area > fieldset.answer-fieldset {
         max-width: none;
     }
 
+    .theme-select {
+        width: 100%;
+        max-width: min(
+            var(--max-width-theme-select),
+            calc(100% - 2 * (var(--icon-button-size) + var(--spacing-lg)))
+        );
+    }
+
     #visualThemeSelect {
         width: 100%;
         max-width: none;
-        padding: var(--spacing-sm) var(--spacing-lg);
+        padding: var(--spacing-sm) calc(var(--spacing-lg) + var(--theme-select-chevron-size) + var(--spacing-md)) var(--spacing-sm) var(--spacing-lg);
         font-size: var(--font-size-sm);
         margin: 0;
     }
@@ -72,27 +79,13 @@
     .mode-button.inactive {
         padding: var(--spacing-md) var(--spacing-lg);
     }
-    
-    /* Keep Mode icon buttons square and the same size as Operation at 768px */
-    #musicToggleButton.mode-button,
-    #helpToggle.mode-button,
-    #timedModeButton.mode-button,
-    #musicToggleButton.mode-button.active,
-    #musicToggleButton.mode-button.inactive,
-    #helpToggle.mode-button.active,
-    #helpToggle.mode-button.inactive,
-    #timedModeButton.mode-button.active,
-    #timedModeButton.mode-button.inactive {
-        width: var(--operation-btn-size);
-        min-width: var(--operation-btn-size);
-        max-width: var(--operation-btn-size);
-        height: var(--operation-btn-size);
-        min-height: var(--operation-btn-size);
-        max-height: var(--operation-btn-size);
-        padding: 0;
-        font-size: var(--font-size-xl);
+
+    .mode-choice .mode-button,
+    .mode-choice .mode-button.active,
+    .mode-choice .mode-button.inactive {
+        padding: var(--spacing-md) var(--spacing-lg);
+        border: none;
     }
-    
     
     .separator {
         font-size: var(--font-size-lg);
@@ -157,7 +150,6 @@
         gap: var(--spacing-xs);
     }
 
-    .game-mode-fields.play-area > fieldset.operation-fieldset,
     .game-mode-fields.play-area > fieldset.question-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset,
     .game-mode-fields.play-area > fieldset.answer-fieldset {
@@ -165,10 +157,18 @@
         padding: var(--spacing-md) var(--spacing-lg);
     }
 
+    .theme-select {
+        width: 100%;
+        max-width: min(
+            var(--max-width-theme-select),
+            calc(100% - 2 * (var(--icon-button-size) + var(--spacing-lg)))
+        );
+    }
+
     #visualThemeSelect {
         width: 100%;
         max-width: none;
-        padding: var(--spacing-sm) var(--spacing-lg);
+        padding: var(--spacing-sm) calc(var(--spacing-lg) + var(--theme-select-chevron-size) + var(--spacing-md)) var(--spacing-sm) var(--spacing-lg);
         margin: 0;
     }
 
@@ -189,6 +189,10 @@
     fieldset legend {
         font-size: var(--font-size-sm);
         padding: 0 var(--spacing-sm);
+    }
+
+    .game-title {
+        font-size: var(--font-size-sm);
     }
     
     input {
@@ -230,9 +234,14 @@
         padding: var(--spacing-xs);
     }
 
-    .score-fieldset .count-container {
+    .score-fieldset .count-container,
+    .score-fieldset .score-timer {
         padding-top: var(--spacing-xs);
         padding-bottom: var(--spacing-xs);
+    }
+
+    .score-fieldset:has(.score-timer:not(.hidden)) .count-container {
+        padding-bottom: 0;
     }
     
     .hint-message {
@@ -267,35 +276,13 @@
 
     .operation-selector .separator {
         width: var(--spacing-xs);
-        height: var(--operation-btn-size-md);
+        height: var(--icon-button-size);
     }
     
     :root {
         --play-action-button-size: var(--operation-btn-size);
     }
 
-    .operation-btn {
-        width: var(--operation-btn-size-md) !important;
-        height: var(--operation-btn-size-md) !important;
-        min-width: var(--operation-btn-size-md) !important;
-        min-height: var(--operation-btn-size-md) !important;
-        font-size: var(--font-size-lg);
-        border: 2px solid transparent;
-        box-sizing: border-box;
-        padding: 0 !important;
-        flex-shrink: 0;
-    }
-    
-    .operation-btn.active {
-        width: var(--operation-btn-size-md) !important;
-        height: var(--operation-btn-size-md) !important;
-        min-width: var(--operation-btn-size-md) !important;
-        min-height: var(--operation-btn-size-md) !important;
-        padding: 0 !important;
-        flex-shrink: 0;
-    }
-    
-    
     .mode-toggle-container {
         gap: var(--spacing-sm);
     }
@@ -311,27 +298,13 @@
     .mode-button.inactive {
         padding: var(--spacing-sm) var(--spacing-md);
     }
-    
-    /* Keep Mode icon buttons square and the same size as Operation at 480px */
-    #musicToggleButton.mode-button,
-    #helpToggle.mode-button,
-    #timedModeButton.mode-button,
-    #musicToggleButton.mode-button.active,
-    #musicToggleButton.mode-button.inactive,
-    #helpToggle.mode-button.active,
-    #helpToggle.mode-button.inactive,
-    #timedModeButton.mode-button.active,
-    #timedModeButton.mode-button.inactive {
-        width: var(--operation-btn-size);
-        min-width: var(--operation-btn-size);
-        max-width: var(--operation-btn-size);
-        height: var(--operation-btn-size);
-        min-height: var(--operation-btn-size);
-        max-height: var(--operation-btn-size);
-        padding: 0;
-        font-size: var(--font-size-lg);
+
+    .mode-choice .mode-button,
+    .mode-choice .mode-button.active,
+    .mode-choice .mode-button.inactive {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: none;
     }
-    
     
     .separator {
         font-size: var(--font-size-md);
@@ -380,8 +353,9 @@
         font-size: var(--font-size-sm);
     }
     
-    .count-container {
-        font-size: 10px;
+    .count-container,
+    .score-timer {
+        font-size: var(--font-size-xs);
         gap: var(--spacing-xs);
         margin: 0;
     }
@@ -409,13 +383,27 @@
         max-width: none;
     }
 
-    .game-mode-fields.play-area > fieldset.operation-fieldset,
     .game-mode-fields.play-area > fieldset.question-fieldset,
     .game-mode-fields.play-area > fieldset.max-number-fieldset,
     .game-mode-fields.play-area > fieldset.answer-fieldset {
         margin: 0;
         max-width: none;
         padding: var(--spacing-sm) var(--spacing-lg);
+    }
+
+    .operation-selector {
+        gap: var(--spacing-xs);
+    }
+
+    .question-range {
+        gap: var(--spacing-sm);
+    }
+
+    .theme-select {
+        max-width: min(
+            var(--max-width-theme-select),
+            calc(100% - 2 * (var(--icon-button-size) + var(--spacing-xs)))
+        );
     }
 
     .keypad-key {
@@ -427,10 +415,14 @@
     fieldset legend {
         font-size: 11px;
     }
+
+    .game-title {
+        font-size: 11px;
+    }
     
     .mode-button {
         padding: var(--spacing-xs) var(--spacing-sm);
-        font-size: 10px;
+        font-size: var(--font-size-xs);
         border: 2px solid transparent;
         box-sizing: border-box;
     }
@@ -438,6 +430,13 @@
     .mode-button.active,
     .mode-button.inactive {
         padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .mode-choice .mode-button,
+    .mode-choice .mode-button.active,
+    .mode-choice .mode-button.inactive {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border: none;
     }
     
     .separator {
@@ -463,7 +462,7 @@
     
     .operation-selector .separator {
         width: var(--spacing-xs);
-        height: var(--operation-btn-size-sm);
+        height: var(--icon-button-size);
     }
 
     :root {
@@ -471,49 +470,8 @@
         --play-action-button-size: var(--operation-btn-size);
     }
 
-    .operation-btn {
-        width: var(--operation-btn-size-sm) !important;
-        height: var(--operation-btn-size-sm) !important;
-        min-width: var(--operation-btn-size-sm) !important;
-        min-height: var(--operation-btn-size-sm) !important;
-        padding: 0 !important;
-        border: 2px solid transparent;
-        flex-shrink: 0;
-        box-sizing: border-box;
-    }
-    
-    .operation-btn.active {
-        width: var(--operation-btn-size-sm) !important;
-        height: var(--operation-btn-size-sm) !important;
-        min-width: var(--operation-btn-size-sm) !important;
-        min-height: var(--operation-btn-size-sm) !important;
-        padding: 0 !important;
-        flex-shrink: 0;
-    }
-
     .question-display {
         font-size: var(--font-size-lg);
-    }
-    
-    
-    /* Keep Mode icon buttons square and the same size as Operation at 360px */
-    #musicToggleButton.mode-button,
-    #helpToggle.mode-button,
-    #timedModeButton.mode-button,
-    #musicToggleButton.mode-button.active,
-    #musicToggleButton.mode-button.inactive,
-    #helpToggle.mode-button.active,
-    #helpToggle.mode-button.inactive,
-    #timedModeButton.mode-button.active,
-    #timedModeButton.mode-button.inactive {
-        width: var(--operation-btn-size);
-        min-width: var(--operation-btn-size);
-        max-width: var(--operation-btn-size);
-        height: var(--operation-btn-size);
-        min-height: var(--operation-btn-size);
-        max-height: var(--operation-btn-size);
-        padding: 0;
-        font-size: var(--font-size-sm);
     }
     
 }

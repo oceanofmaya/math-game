@@ -25,7 +25,7 @@ All tracks are licensed under [Creative Commons: By Attribution 4.0 License](htt
 - Each theme has its own unique music track
 - Music plays at 30% volume by default
 - Music loops seamlessly when a theme is selected
-- Users can toggle music on/off using the ♪ button
+- Users can toggle music on/off using the ♪ next to the Theme dropdown
 
 ## Attribution
 

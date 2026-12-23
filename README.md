@@ -84,11 +84,11 @@ Or simply double-click `public/index.html` in your file manager.
 
 #### Game Features
 
-- **Operations**: Choose from addition, subtraction, multiplication, division, or **Mixed Operations** mode (±) on the Operation row under Theme
-- **Timed Mode** (⏱): Start a 5-minute session from the timer button in Mode and answer as many questions as possible before time runs out
+- **Operations**: Choose from addition, subtraction, multiplication, division, or **Mixed Operations** mode (±) with the outlined icons on the left of Question
+- **Timed Mode**: In Game, start a 5-minute session from the outlined clock in Score and answer as many questions as possible before time runs out
 - **Theme First**: Choose a visual theme before playing; Answer and Skip stay disabled until a theme is selected
 - **Keypad**: On-screen number keys in the Answer fieldset for entering answers, especially helpful on mobile
-- **Configurable Difficulty**: Use the settings icon on the Operation row to adjust the minimum and maximum number range (1-999)
+- **Configurable Difficulty**: Use the pencil icon next to Min and Max in Question to adjust the minimum and maximum number range (1-999)
 - **Duplicate Prevention**: Intelligent question generation ensures variety by avoiding recently asked questions
 - **Visual Feedback**: Five engaging visual themes that respond to your performance. Each theme also shows a scene along the bottom of the Question fieldset:
   - **Jellyfish**: Organic jellyfish with flowing tentacles and graceful floating motion, with an underwater scene of swaying kelp, rising bubbles, and passing fish
@@ -96,15 +96,15 @@ Or simply double-click `public/index.html` in your file manager.
   - **Pearl**: Iridescent pearls with rolling and bouncing physics, with a seabed scene where an oyster opens on a pearl
   - **Mushroom**: Natural, earthy mushrooms with gentle swaying motion, with a forest floor scene of moss, ferns, and drifting spores
   - **Maple**: Autumnal maple leaves with sophisticated breeze physics, with a scene of fallen leaves stirred by gusts
-- **Sample Mode**: Interactive testing mode for visual themes - test visual effects without playing the game, including a Question fieldset that previews the theme scene
-- **Theme Music**: Unique ambient music tracks for each visual theme that play automatically
-- **Score Tracking**: Track correct, wrong, and skipped answers
+- **Preview**: Test visual themes without playing the game, including a Question fieldset that previews the theme scene
+- **Theme Music**: Unique ambient music tracks for each visual theme that play automatically. The ♪ next to the Theme dropdown turns music on or off
+- **Score Tracking**: Track correct, wrong, and skipped answers. The outlined clock on the right of Score starts a timed session. The outlined eraser under the clock clears those counts
 
 #### Screenshots
 
 ![Pearl Theme - Game Mode](screenshot-math-game-pearl-theme.png?raw=true "Pearl Theme - Game Mode")
 
-![Jellyfish Theme - Sample Mode](screenshot-math-game-jellyfish-theme.png?raw=true "Jellyfish Theme - Sample Mode")
+![Jellyfish Theme - Preview](screenshot-math-game-jellyfish-theme.png?raw=true "Jellyfish Theme - Preview")
 
 ## Contributing
 
