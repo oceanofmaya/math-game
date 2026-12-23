@@ -47,16 +47,6 @@
         margin: 0;
     }
 
-    .score-panel {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .score-fieldset .count-container {
-        width: 100%;
-    }
-
     .question-fieldset,
     #sampleQuestionFieldset {
         max-width: 95%;
