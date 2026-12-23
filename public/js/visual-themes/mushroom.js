@@ -26,7 +26,7 @@
             const container = document.body;
             const Constants = global.OceanOfMaya.Constants || {};
             const capSizeMin = Constants.MUSHROOM_CAP_SIZE_MIN || 30;
-            const capSizeMax = Constants.MUSHROOM_CAP_SIZE_MAX || 80;
+            const capSizeMax = Constants.MUSHROOM_CAP_SIZE_MAX || 65;
             const capSize = capSizeMin + Math.random() * (capSizeMax - capSizeMin);
             const numSpots = 2 + Math.floor(Math.random() * 4); // 2-5 spots on cap
 
@@ -171,13 +171,14 @@
 
             // Animate in
             requestAnimationFrame(() => {
-                cap.style.opacity = '1';
+                const restingOpacity = (Constants.VISUAL_ELEMENT_OPACITY || 0.78).toString();
+                cap.style.opacity = restingOpacity;
                 cap.style.transform = 'scale(1)';
                 setTimeout(() => {
-                    stem.style.opacity = '1';
+                    stem.style.opacity = restingOpacity;
                     spots.forEach((spot, index) => {
                         setTimeout(() => {
-                            spot.style.opacity = '1';
+                            spot.style.opacity = restingOpacity;
                         }, index * 50);
                     });
                 }, 100);

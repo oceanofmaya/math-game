@@ -35,22 +35,28 @@
         MAX_CAPACITY_MULTIPLIER: 3,          // 3X
         
         // Opacity Values
-        COLORED_PRIMARY_OPACITY: 0.85,
-        COLORED_SECONDARY_OPACITY: 0.9,
+        VISUAL_ELEMENT_OPACITY: 0.78,
+        MAPLE_LEAF_GRAYSCALE_OPACITY: 0.5,
+        JELLYFISH_BELL_OPACITY: 0.7,
+        FIREFLY_TRAIL_OPACITY: 0.5,
+        COLORED_PRIMARY_OPACITY: 0.78,
+        COLORED_SECONDARY_OPACITY: 0.78,
         
         // Size Ranges (in pixels)
         DEFAULT_PRIMARY_SIZE_MIN: 30,
-        DEFAULT_PRIMARY_SIZE_MAX: 130,
+        DEFAULT_PRIMARY_SIZE_MAX: 110,
         JELLYFISH_BELL_SIZE_MIN: 25,
-        JELLYFISH_BELL_SIZE_MAX: 55,
+        JELLYFISH_BELL_SIZE_MAX: 45,
+        JELLYFISH_TENTACLE_LENGTH_MIN: 50,
+        JELLYFISH_TENTACLE_LENGTH_MAX: 115,
         FIREFLY_SIZE_MIN: 8,
-        FIREFLY_SIZE_MAX: 20,
+        FIREFLY_SIZE_MAX: 16,
         PEARL_SIZE_MIN: 25,
-        PEARL_SIZE_MAX: 60,
+        PEARL_SIZE_MAX: 50,
         MUSHROOM_CAP_SIZE_MIN: 30,
-        MUSHROOM_CAP_SIZE_MAX: 80,
+        MUSHROOM_CAP_SIZE_MAX: 65,
         MAPLE_LEAF_SIZE_MIN: 40,
-        MAPLE_LEAF_SIZE_MAX: 95,
+        MAPLE_LEAF_SIZE_MAX: 80,
         
         // Animation Delays (in seconds)
         JELLYFISH_BELL_ANIMATION_DELAY_MAX: 8,
@@ -133,7 +139,7 @@
         SCENE_LITTER_FLYER_SPACING: 70,
         
         // Application Version
-        VERSION: '1.3.7'
+        VERSION: '1.3.8'
     };
 
 })(typeof window !== 'undefined' ? window : this);

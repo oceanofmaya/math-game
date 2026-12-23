@@ -24,7 +24,7 @@
             const container = document.body;
             const Constants = global.OceanOfMaya.Constants || {};
             const pearlSizeMin = Constants.PEARL_SIZE_MIN || 25;
-            const pearlSizeMax = Constants.PEARL_SIZE_MAX || 60;
+            const pearlSizeMax = Constants.PEARL_SIZE_MAX || 50;
             const pearlSize = pearlSizeMin + Math.random() * (pearlSizeMax - pearlSizeMin);
             const pearlTypes = ['solid', 'swirl', 'catseye'];
             const pearlType = pearlTypes[Math.floor(Math.random() * pearlTypes.length)];
@@ -89,7 +89,7 @@
             // Animate in
             requestAnimationFrame(() => {
                 void pearl.offsetWidth; // Trigger reflow
-                pearl.style.opacity = '1';
+                pearl.style.opacity = (Constants.VISUAL_ELEMENT_OPACITY || 0.78).toString();
                 pearl.style.transform = `scale(1) rotate(${initialRotation}deg)`;
             });
 

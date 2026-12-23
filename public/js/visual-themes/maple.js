@@ -26,7 +26,7 @@
             const container = document.body;
             const Constants = global.OceanOfMaya.Constants || {};
             const leafSizeMin = Constants.MAPLE_LEAF_SIZE_MIN || 25;
-            const leafSizeMax = Constants.MAPLE_LEAF_SIZE_MAX || 70;
+            const leafSizeMax = Constants.MAPLE_LEAF_SIZE_MAX || 80;
             const leafSize = leafSizeMin + Math.random() * (leafSizeMax - leafSizeMin);
 
             const leaf = document.createElement('div');
@@ -46,7 +46,7 @@
             leaf.style.left = (boundaryPadding + Math.random() * Math.max(0, adjustedWidth - leafWidth)) + 'px';
             leaf.style.top = (boundaryPadding + Math.random() * Math.max(0, adjustedHeight - leafHeight)) + 'px';
             leaf.style.filter = 'none';
-            leaf.style.opacity = '1';
+            leaf.style.opacity = (Constants.MAPLE_LEAF_GRAYSCALE_OPACITY || 0.5).toString();
             leaf.style.transition = 'transform 0.5s';
 
             const svgNS = 'http://www.w3.org/2000/svg';
@@ -94,7 +94,7 @@
             leaf.style.zIndex = '2000';
             // Start in grayscale - theme lifecycle will remove filter when leaf ages
             leaf.style.filter = 'grayscale(1)';
-            leaf.style.opacity = '0.5';
+            leaf.style.opacity = (Constants.MAPLE_LEAF_GRAYSCALE_OPACITY || 0.5).toString();
             
             container.appendChild(leaf);
 

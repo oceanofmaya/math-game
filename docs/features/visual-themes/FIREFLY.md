@@ -15,7 +15,7 @@ The "firefly" theme creates a warm, nostalgic atmosphere with small glowing orbs
 
 Each visual element consists of a **paired set**:
 
-- **Firefly**: Small glowing orb (8-20px) with warm, organic light
+- **Firefly**: Small glowing orb (8-16px) with warm, organic light
 - **Trails**: 1-2 soft trailing particles that follow behind the firefly
 - Both elements move together as a unit, with trails appearing to trail behind
 - **Color Palette**: Warm, bioluminescent colors:
@@ -30,7 +30,7 @@ Each visual element consists of a **paired set**:
 - Creates new fireflies on **every correct answer**
 - Firefly fades in with a gentle scale animation
 - Trailing particles appear with staggered timing
-- Each firefly has a random size (8-20px)
+- Each firefly has a random size (8-16px)
 - Individual pulsing rhythm for each firefly (1.5-3.5s cycle)
 - Fireflies move with organic, wandering patterns
 - **Maximum capacity**: 3X fireflies (oldest are removed when capacity is reached)
@@ -81,7 +81,7 @@ Each visual element consists of a **paired set**:
 
 ### Styling
 
-- **Firefly Size**: Small (8-20px) - compact and subtle
+- **Firefly Size**: Small (8-16px) - compact and subtle
 - **Firefly Shape**: Perfect circle with radial gradient glow
 - **Trails**: Small circular particles (4-8px) with soft fade that trail behind
 - **Grayscale Start**: All new fireflies begin in grayscale

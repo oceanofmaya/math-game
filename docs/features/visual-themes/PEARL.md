@@ -16,7 +16,7 @@ The "pearl" theme creates a serene, elegant atmosphere with iridescent pearls th
 
 Each visual element consists of a **single pearl**:
 
-- **Pearl**: Iridescent sphere (25-60px) with various patterns, inspired by natural pearls
+- **Pearl**: Iridescent sphere (25-50px) with various patterns, inspired by natural pearls
 - **No additional particles**: Each set is a single pearl
 - Pearls roll and bounce with realistic physics
 - **Pearl Types**:
@@ -35,7 +35,7 @@ Each visual element consists of a **single pearl**:
 
 - Creates new pearls on **every correct answer**
 - Marble fades in with a scale and rotation animation
-- Each pearl has a random size (25-60px) and type (solid, swirl, or cat's eye)
+- Each pearl has a random size (25-50px) and type (solid, swirl, or cat's eye)
 - Random initial rotation
 - Marbles move with rolling/bouncing physics
 - **Maximum capacity**: 3X pearls (oldest are removed when capacity is reached)

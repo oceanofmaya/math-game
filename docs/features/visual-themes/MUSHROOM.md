@@ -15,7 +15,7 @@ The "mushroom" theme creates a natural, earthy atmosphere with organic mushrooms
 
 Each visual element consists of a **mushroom set**:
 
-- **Mushroom Cap**: Flattened dome shape (30-80px) with earthy, natural colors and realistic lighting
+- **Mushroom Cap**: Flattened dome shape (30-65px) with earthy, natural colors and realistic lighting
 - **Gills**: Detailed pattern underneath the cap with progressive darkening
 - **Stem**: Cylindrical stem below the cap with fiber texture, growth rings, and optional ring (annulus)
 - **Spots**: 2-5 dark spots on the cap surface with varied sizes and irregular shapes
@@ -35,7 +35,7 @@ Each visual element consists of a **mushroom set**:
 - Gills become visible below the cap
 - Stem appears below the cap
 - Spots appear on the cap surface with staggered timing
-- Each mushroom has a random cap size (30-80px)
+- Each mushroom has a random cap size (30-65px)
 - Mushrooms move with gentle, organic swaying patterns
 - **Maximum capacity**: 3X mushrooms (oldest are removed when capacity is reached)
 - **Grayscale aging**: New mushrooms always start in grayscale and remain grayscale until X correct answers after their birth
@@ -115,7 +115,7 @@ Each visual element consists of a **mushroom set**:
 
 ### Styling
 
-- **Mushroom Cap Size**: Medium (30-80px) - substantial and visible
+- **Mushroom Cap Size**: Medium (30-65px) - substantial and visible
 - **Mushroom Cap Shape**: Flattened dome with slight randomized variations for organic feel (±5%)
 - **Stem**: Cylindrical with subtle shape variations, light beige/cream colored
 - **Gills**: Realistic pattern visible underneath cap

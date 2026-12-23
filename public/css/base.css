@@ -82,6 +82,14 @@
     --focus-outline-offset: 2px;
     --focus-outline-color: var(--color-primary);
     --play-control-gap: calc(var(--focus-outline-width) + var(--focus-outline-offset) + var(--spacing-lg));
+
+    /* Floating theme elements: slightly transparent so questions stay readable */
+    --visual-element-opacity: 0.78;
+    --visual-element-opacity-pulse-min: 0.70;
+    --visual-element-opacity-pulse-mid: 0.78;
+    --visual-element-opacity-pulse-max: 0.84;
+    --maple-leaf-grayscale-opacity: 0.5;
+    --jellyfish-bell-opacity: 0.7;
 }
 
 html {

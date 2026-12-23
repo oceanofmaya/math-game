@@ -35,7 +35,7 @@ Each visual element consists of a **jellyfish**:
 - Creates new jellyfish on **every correct answer**
 - Bell fades in with a scale animation from below
 - Tentacles appear with staggered timing (40ms delay between each)
-- Each jellyfish has a random size (bell: 25-55px)
+- Each jellyfish has a random size (bell: 25-45px)
 - Tentacles hang down from the bell and sway with water-like motion
 - Bell and tentacles move together as a paired unit
 - **Maximum capacity**: 3X jellyfish (oldest are removed when capacity is reached)

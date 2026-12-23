@@ -25,14 +25,14 @@
         transform: rotate(90deg) scale(0.8) translateY(5px) translateX(3px);
     }
     to {
-        opacity: 1;
+        opacity: var(--maple-leaf-grayscale-opacity);
         transform: rotate(180deg) scale(1) translateY(0) translateX(0);
     }
 }
 
 @keyframes maple-end {
     from {
-        opacity: 1;
+        opacity: var(--visual-element-opacity);
         transform: rotate(0deg) scale(1) translateY(0) translateX(0);
     }
     50% {
@@ -53,19 +53,19 @@
 
 @keyframes maple-pulse-enhanced {
     0%, 100% {
-        opacity: 0.85;
+        opacity: var(--visual-element-opacity-pulse-min);
         filter: brightness(1) grayscale(0);
     }
     25% {
-        opacity: 0.92;
+        opacity: var(--visual-element-opacity-pulse-mid);
         filter: brightness(1.06) grayscale(0);
     }
     50% {
-        opacity: 1;
+        opacity: var(--visual-element-opacity-pulse-max);
         filter: brightness(1.12) grayscale(0);
     }
     75% {
-        opacity: 0.92;
+        opacity: var(--visual-element-opacity-pulse-mid);
         filter: brightness(1.06) grayscale(0);
     }
 }
