@@ -53,7 +53,7 @@ Question history is automatically reset when:
 - **Theme Required**: Answer, Skip, and the Keypad stay disabled until a visual theme is selected
 - **Keypad Input**: The keypad in the Answer fieldset provides number keys and backspace for entering answers, especially on mobile
 - **Floating-Point Tolerance**: Uses `ANSWER_TOLERANCE` (0.0001) to handle floating-point precision issues, especially important for division operations
-- **Real-time Feedback**: The reserved answer line shows “Enter an answer” while the box is empty, and “Press ✓ to submit” after digits are typed. Correct shows “Correct” for 2 seconds. A wrong answer shows “Not quite. Try again, or skip.” An empty submit does not count as wrong. Feedback stays in that reserved space so the layout stays still
+- **Real-time Feedback**: The reserved answer line shows “Enter an answer” while the box is empty, and “Press ✓ to submit” after digits are typed. Correct shows “Correct” for 2 seconds. A wrong answer shows “Not quite. Try again, or skip.” and clears the previous input so the player can retry or skip. An empty submit does not count as wrong. Feedback stays in that reserved space so the layout stays still
 - **Skip Functionality**: Allows users to skip questions they don't know. Skip and wrong answers each remove one visual element. After 5 combined wrong or skipped answers, all visual elements disappear. A correct answer resets that combined count. The scoreboard keeps the session totals
 
 ## Score Tracking

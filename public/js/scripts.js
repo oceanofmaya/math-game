@@ -334,17 +334,15 @@
                     updateCount(true);
                     nextQuestionAfterDelay(correctDelay, doneButton);
                 } else {
+                    answerInput.value = "";
                     showAnswerFeedback('Not quite. Try again, or skip.', 'fail', '✕');
                     updateCount(false);
                     answerSubmitLocked = false;
                     if (doneButton) {
                         doneButton.disabled = false;
                     }
-                    // Keep focus on answer input for retry
+                    // Keep focus on the empty answer input so the player can retry
                     focusAnswerInput();
-                    if (!answerInput.disabled) {
-                        answerInput.select();
-                    }
                 }
             },
 
