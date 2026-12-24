@@ -2,6 +2,12 @@
 
 ## Version 1
 
+### 1.3.9 - 2026-12-23
+
+#### UI/UX Improvements
+
+- Cleared the previous answer after a wrong submission so the player can try again or skip
+
 ### 1.3.8 - 2026-12-23
 
 #### UI/UX Improvements
